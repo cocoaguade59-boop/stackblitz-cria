@@ -1,0 +1,61 @@
+# Criaturas del Reino — guía para continuar el proyecto
+
+## Cómo hablar con el usuario (importante)
+- **Siempre en español** (el usuario no domina el inglés), también en los avisos cortos mientras trabajas.
+- El proyecto es **peruano**: usar **tuteo peruano** ("puedes", "mira", "tú"), nunca voseo argentino.
+- Explicar los cambios en lenguaje simple, sin jerga técnica.
+
+## Reglas sobre el material del usuario
+- **Nunca borrar ni modificar los dibujos originales del usuario.** Trabajar siempre sobre copias.
+  Los originales están en `segunda-temporada/assets/personajes/originales/` y
+  `segunda-temporada/assets/criaturas/originales/`.
+- Garsawx lo dibujó **Alonso** (amigo del usuario); mencionarlo con respeto.
+
+## Qué hay en el repo
+- Juego original (referencia, no tocar): raíz del repo (`game.js`, `src/`).
+- **Juego nuevo: `segunda-temporada/`** ("Criaturas del Reino: Segunda Temporada").
+  - RPG de criaturas estilo DS (dos pantallas, 256x192 cada una), en JavaScript puro con
+    scripts clásicos (sin módulos ni build) para que `index.html` abra con doble clic.
+  - Ver `segunda-temporada/README.md` para controles, recorrido y estructura de archivos.
+  - Estilo visual: Pokémon HeartGold/SoulSilver (contornos oscuros, cabezas grandes, placas de PS claras).
+  - 18 tipos con tabla clásica, tipos dobles, estado veneno, 100 especies
+    (`js/data.js` + `js/data_expansion.js`).
+
+## Mundo y reparto (decisiones ya tomadas por el usuario)
+- Regiones con estética de época: **Aldea Pitch** feudal de clase trabajadora;
+  **Villa Storyboard, Cantera Rodaje y Feria Última Toma** vikingas; **Prados Montaje** con pueblos
+  nativos y soldados de la colonia inglesa conviviendo en armonía; **Ruta 5 y Castillo Difusión** incas.
+- Personajes basados en personas reales del entorno del usuario, de **20 a 27 años**
+  (salvo los Proas y el Rey Navarrete). Juego para adultos jóvenes, sano pero con humor pícaro.
+- **Alejandro** es nativo en la vida real: tratarlo con respeto (está en Prados Montaje; su hermano Nahuel en la Feria).
+- **Nicole**: habla con muchísimas muletillas e insultos peruanos; vive en un **barril** con un techito de una tabla.
+- **Claudia**: productora de Entretres (cuentas y planes de rodaje), le gusta el anime, corta el pelo (peluquería en Storyboard).
+- **Luis**: chambeador, rapero, habla siempre en rima. **Fabiana**: reservada, duda de la carrera,
+  mano derecha de Gabriela en dirección de arte. El jugador vive en casa de Luis (personaje chico) o
+  de Fabiana (personaje chica).
+- **David**: vendedor de todas las tiendas. Muletillas: "cierto {jugador}" antes de una noticia,
+  "pero {jugador}" antes de corregir, "vava" en vez de "sí", "¿coooomo?", "goty" ante una buena
+  elección y "diavlo" ante un rechazo.
+- Criaturas nuevas: inspiradas en cine y audiovisual, cultura peruana, mitología andina y amazónica,
+  y fauna peruana, marina, de ciudad y rara. Primeras etapas tiernas, evoluciones imponentes.
+
+## Sprites dibujados por el usuario
+- Personajes (hojas 4x4: abajo, izquierda, derecha, arriba): copiar a
+  `segunda-temporada/assets/personajes/originales/<nombre>.png` y correr `python3 tools/importar_sprites.py`.
+- Criaturas (frente y espalda, aceptan JPG con fondo negro y ampliadas): copiar a
+  `segunda-temporada/assets/criaturas/originales/<id>_frente.*` / `<id>_espalda.*` y correr
+  `python3 tools/importar_criaturas.py`.
+- Pendiente: el usuario quiere que se usen sus **tilesets y autotiles de RPG Maker XP**. Todavía no
+  los subió (están en su PC; no hay acceso remoto). Pedirle que los suba al chat o a
+  `segunda-temporada/assets/`, explicar qué hay y cómo se usarán **antes** de cambiar nada.
+
+## Flujo de trabajo (desde `segunda-temporada/`)
+1. Pruebas con Playwright (ya instalado; usar `NODE_PATH=$(npm root -g)`):
+   - `node tools/play.cjs /tmp tools/flow-bfs.cjs` → mapas conectados (lo del Rey "inalcanzable" es intencional: está tras la puerta con llave).
+   - `node tools/play.cjs /tmp tools/flow-start.cjs` → comienzo, primer combate y captura.
+   - `node tools/play.cjs /tmp tools/flow-freeze.cjs` → que el juego no se trabe.
+2. Versión de un archivo: `node tools/bundle.cjs dist/CriaturasSegundaTemporada.html`
+   y `node tools/bundle.cjs <scratchpad>/segunda-temporada.html --fragment` para publicar.
+3. Publicar en el mismo enlace del usuario: artifact https://claude.ai/artifact/4a3Lyg1jZuLpxkC9Hz3K2w
+   (actualizarlo con `url`, no crear uno nuevo).
+4. Commit y push a la rama `claude/gallant-thompson-4t35ro`.
