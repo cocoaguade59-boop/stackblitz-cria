@@ -296,6 +296,7 @@ class Mon {
     this.id = id; this.lv = lv; this.xp = xpFor(lv);
     this.iv = o.iv || [rnd(8), rnd(8), rnd(8), rnd(8)];
     this.nick = o.nick || null;
+    this.sexo = o.sexo || (Math.random() < 0.5 ? 'm' : 'h'); // macho / hembra
     this.status = null; this.slp = 0;
     this.moves = [];
     for (const [l, m] of this.sp.ls) if (l <= lv && !this.moves.some((x) => x.id === m)) {
@@ -307,6 +308,8 @@ class Mon {
   }
   get sp() { return SPECIES[this.id]; }
   get name() { return this.nick || this.sp.n; }
+  // evolución según sexo (si la especie tiene evoSexo); si no, la de siempre
+  get evo() { const e = this.sp.evoSexo; return e ? e[this.sexo] : this.sp.evo; }
   get type() { return this.sp.t; }
   get types() { return typesOf(this); }
   calc() {
@@ -321,6 +324,6 @@ class Mon {
   heal() { this.hp = this.maxhp; this.status = null; this.slp = 0; for (const m of this.moves) m.pp = MOVES[m.id].pp; }
   get fainted() { return this.hp <= 0; }
   movesAt(lv) { return this.sp.ls.filter(([l]) => l === lv).map(([, m]) => m); }
-  toJSON() { return { id: this.id, lv: this.lv, xp: this.xp, iv: this.iv, nick: this.nick, hp: this.hp, status: this.status, slp: this.slp, moves: this.moves }; }
-  static from(o) { const m = new Mon(); Object.assign(m, o); m.moves = o.moves.map((x) => ({ ...x })); m.calc(); m.hp = clamp(o.hp, 0, m.maxhp); return m; }
+  toJSON() { return { id: this.id, lv: this.lv, xp: this.xp, iv: this.iv, nick: this.nick, sexo: this.sexo, hp: this.hp, status: this.status, slp: this.slp, moves: this.moves }; }
+  static from(o) { const m = new Mon(); Object.assign(m, o); if (!m.sexo) m.sexo = Math.random() < 0.5 ? 'm' : 'h'; m.moves = o.moves.map((x) => ({ ...x })); m.calc(); m.hp = clamp(o.hp, 0, m.maxhp); return m; }
 }

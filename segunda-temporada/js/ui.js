@@ -160,7 +160,8 @@ function drawMonInfo(ctx, m, o = {}) {
   const need = xpFor(m.lv + 1) - xpFor(m.lv), have = m.xp - xpFor(m.lv);
   txt(ctx, 'EXP', x0, 94, '#4870c8');
   ctx.fillStyle = '#303040'; ctx.fillRect(x0 + 28, 96, 118, 4); ctx.fillStyle = '#58b8f8'; ctx.fillRect(x0 + 29, 97, Math.round(116 * clamp(have / need, 0, 1)), 2);
-  const ev = m.sp.evo; if (ev) txt(ctx, 'Evoluciona Nv' + ev[1], x0, 106, COL.dim, null);
+  const ev = m.evo; if (ev) txt(ctx, 'Evoluciona Nv' + ev[1], x0, 106, COL.dim, null);
+  if (m.sp.evoSexo) txt(ctx, m.sexo === 'm' ? 'Macho' : 'Hembra', W - 8, 106, m.sexo === 'm' ? '#4870c8' : '#d05080', null, 'right');
   m.moves.forEach((mv, i) => {
     const M = MOVES[mv.id], x = 4 + (i % 2) * 126, y = 134 + Math.floor(i / 2) * 28;
     pill(ctx, x, y, 122, 26, TYPES[M.t].c, null);

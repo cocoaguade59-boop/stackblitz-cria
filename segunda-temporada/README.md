@@ -34,7 +34,7 @@ La partida se guarda en el navegador (menú → GUARDAR).
    Edison, revanchas y nuevos diálogos.
 
 Extras: hallazgos ocultos (brillitos en el suelo), taller de cristales en la Proa,
-inciensos de tipo, criaturario de 100 especies con 18 tipos y tipos dobles, evoluciones,
+inciensos de tipo, criaturario de 101 especies con 18 tipos y tipos dobles, evoluciones,
 quemadura/parálisis/sueño/veneno,
 noche y atardecer según tu reloj.
 

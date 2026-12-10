@@ -548,7 +548,7 @@ class EvoScene {
 }
 async function checkEvolutions(list) {
   for (const m of list) {
-    const ev = m.sp.evo;
+    const ev = m.evo;
     if (!ev || m.lv < ev[1] || m.fainted) continue;
     Sound.stop();
     const sc = new EvoScene(m, ev[0]);

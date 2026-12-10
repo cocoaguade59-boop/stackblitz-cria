@@ -188,7 +188,8 @@ const NUEVAS = [
   ['garsaw', 'Garsaw', 'dragon', 'flying', 'dragon', ['#3c3c4a', '#d83850', '#f0c030'], ['wings', 'spikes'], 0.85, 'a', 'garsawx', 48, 'Ya le salieron púas en las alas. Vuela de noche sobre los sets y se lleva los reflectores que brillan mucho.'],
   ['garsawx', 'Garsawx', 'dragon', 'flying', 'dragon', ['#3c3c4a', '#d83850', '#f0c030'], ['wings', 'spikes', 'horns'], 1, 'a', null, 0, 'Dragón de las tormentas, con alas como sierras. Lo dibujó Alonso, y desde entonces nadie lo ha podido alcanzar en el cielo.'],
   ['inkolin', 'Runanka', 'plant', 'electric', 'jelly', ['#f0c020', '#2848c0', '#e8f0f0'], [], 0.6, 's', null, 0, 'Botellita de la bebida dorada del Perú. Sus burbujas dan toques eléctricos y su chorro riega las chacras. Combina con todo, sobre todo con un buen cebiche.'],
-  ['chiunki', 'Chiunki', 'normal', 'flying', 'bird', ['#d06850', '#c0bcb8', '#f0a040'], [], 0.55, 'd', null, 0, 'Pichón de gallito de las rocas. Es asustadizo y llora cuando se separa de su mamá, pero su huevo de piedra lo protege hasta que madura.'],
+  ['chiunki', 'Chiunki', 'normal', 'flying', 'bird', ['#d06850', '#c0bcb8', '#f0a040'], [], 0.55, 'd', 'tunkinti', 21, 'Pichón de gallito de las rocas. Es asustadizo y llora cuando se separa de su mamá, pero su huevo de piedra lo protege hasta que madura.'],
+  ['tunkinti', 'Tunkinti', 'rock', 'flying', 'bird', ['#d83828', '#282830', '#f0c020'], [], 1, 'a', null, 0, 'Gallito de las rocas macho, ya adulto. Su cresta arde como el sol del amanecer en la selva alta y baila en las peñas para impresionar. Nadie le dice que no.'],
   ['nebulon', 'Nebulón', 'psychic', 'ghost', 'jelly', ['#5838a0', '#b8a8f0', '#f8e070'], ['crown'], 1, 'r', null, 0, 'Criatura de las estrellas. Dicen que ya vio todas las películas que todavía no se filman.'],
 ];
 const RARAS = new Set(['nebulon', 'amaru', 'garsawx']);
@@ -202,5 +203,7 @@ for (const [id, n, t, t2, a, c, f, s, perf, evo, evoLv, d] of NUEVAS) {
     evo: evo ? [evo, evoLv] : undefined, ls: autoLearnset(t, t2), d, art: { a, c, f, s },
   };
 }
+// líneas que evolucionan distinto según sea macho o hembra (la de la hembra aún no está dibujada)
+SPECIES.chiunki.evoSexo = { m: ['tunkinti', 21], h: null };
 // el criaturario: primero las de antes, después las nuevas en su orden
 for (const [id] of NUEVAS) if (!DEX_ORDER.includes(id)) DEX_ORDER.push(id);

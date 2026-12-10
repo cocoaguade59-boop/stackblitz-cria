@@ -18,7 +18,7 @@
     scripts clásicos (sin módulos ni build) para que `index.html` abra con doble clic.
   - Ver `segunda-temporada/README.md` para controles, recorrido y estructura de archivos.
   - Estilo visual: Pokémon HeartGold/SoulSilver (contornos oscuros, cabezas grandes, placas de PS claras).
-  - 18 tipos con tabla clásica, tipos dobles, estado veneno, 100 especies
+  - 18 tipos con tabla clásica, tipos dobles, estado veneno, 101 especies
     (`js/data.js` + `js/data_expansion.js`).
 
 ## Mundo y reparto (decisiones ya tomadas por el usuario)
