@@ -15,7 +15,7 @@ function proaCenter(id, town, stock, extra = []) {
     name: 'Centro Proa', inside: true, music: 'town', rows: proaRows(), entry: PROA_ENTRY, bg: 'town',
     npcs: [
       { id: 'luas', look: 'luas', name: 'Luas', x: 3, y: 1, still: true, talk: () => S.luas() },
-      { id: 'clerk', look: 'asistente', name: 'Vendedor', x: 7, y: 1, still: true, talk: () => shopMenu(typeof stock === 'function' ? stock() : stock, 'Vendedor') },
+      { id: 'clerk', look: 'david', name: 'David', x: 7, y: 1, still: true, talk: () => shopMenu(typeof stock === 'function' ? stock() : stock, 'David') },
       ...extra,
     ],
   });
@@ -57,13 +57,16 @@ registerMap('pitch', {
   links: { n: { to: 'ruta1', d: -3 } },
   buildings: [
     { x: 2, y: 4, w: 5, h: 4, kind: 'house', roof: '#e88830', to: 'pitch_ale' },
-    { x: 16, y: 4, w: 5, h: 4, kind: 'house', roof: '#48a058', to: 'pitch_nicole', broken: () => !flag('techo') },
+    { x: 16, y: 4, w: 5, h: 4, kind: 'house', roof: '#48a058', to: 'pitch_nicole' },
+    { x: 7, y: 5, w: 2, h: 2, kind: 'barrel', broken: () => !flag('techo') },
     { x: 13, y: 11, w: 7, h: 4, kind: 'proa', to: 'pitch_proa' },
     { x: 2, y: 11, w: 5, h: 4, kind: 'house', roof: '#5878d0', to: 'pitch_casa' },
   ],
   signs: [{ x: 9, y: 12, text: 'ALDEA PITCH. Aldea de campesinos, artesanos y soñadores. "Toda historia empieza con una idea... y con alguien que se anima a contarla."' }],
   npcs: [
     { id: 'ale_out', look: 'alessandro', name: 'Alessandro', x: 10, y: 16, dir: 'down', cond: () => !flag('intro'), talk: () => S.intro() },
+    { id: 'nicole', look: 'nicole', name: 'Nicole', x: 9, y: 6, dir: 'down', talk: () => S.nicole() },
+    { id: 'luis_out', look: 'luis', name: 'Luis', x: 6, y: 15, dir: 'down', cond: () => G.host !== 'luis', talk: () => S.luis() },
     { id: 'kid', look: 'alexandro', name: 'Alexandro', x: 7, y: 10, move: 'wander', talk: () => S.alexandro() },
     { id: 'marinero', look: 'pescador', name: 'Marinero', x: 6, y: 17, dir: 'down', text: () => (POST() ? 'Mi bote te trajo cuando eras un novato, causa. Mírate ahora. Me emociono y no lloro: es el viento.' : 'Te traje en mi bote, ¿te acuerdas? Mareado y todo, bajaste con cara de protagonista, causa. Vomitaste dos veces, pero con estilo.') },
     { id: 'vieja', look: 'campesina', name: 'Doña Rosa', x: 19, y: 10, move: 'turn', text: 'En mis tiempos las criaturas se capturaban con amor y paciencia. Ahora también, pero con cristales. Igual el amor ayuda.' },
@@ -84,8 +87,12 @@ registerMap('pitch_ale', {
   ],
 });
 registerMap('pitch_nicole', {
-  name: 'Pensión de Nicole', inside: true, music: 'town', rows: ['wwhwwwwww', 'nnnnnnnbn', 'nntnnnnnn', 'nnnnnnnnn', 'pnnnnnnnp', 'nnnnnnnnn', 'nnnnmnnnn'], entry: HOUSE_ENTRY,
-  npcs: [{ id: 'nicole', look: 'nicole', name: 'Nicole', x: 2, y: 3, dir: 'right', talk: () => S.nicole() }],
+  name: 'Casa de Fabiana', dynName: () => (G && G.host === 'luis' ? 'Casa de Luis' : 'Casa de Fabiana'),
+  inside: true, music: 'town', rows: ['wwhwwwwww', 'nnnnnnnbn', 'nntnnnnnn', 'nnnnnnnnn', 'pnnnnnnnp', 'nnnnnnnnn', 'nnnnmnnnn'], entry: HOUSE_ENTRY,
+  npcs: [
+    { id: 'fabiana', look: 'fabiana', name: 'Fabiana', x: 2, y: 3, dir: 'right', cond: () => G.host !== 'luis', talk: () => S.fabiana() },
+    { id: 'luis', look: 'luis', name: 'Luis', x: 2, y: 3, dir: 'right', cond: () => G.host === 'luis', talk: () => S.luis() },
+  ],
   events: [],
 });
 proaCenter('pitch_proa', 'pitch', STOCK1);
@@ -188,6 +195,7 @@ registerMap('storyboard', {
     { id: 'gate1', look: 'vikingo', name: 'Asistente', x: 11, y: 1, dir: 'down', cond: () => !flag('dip_foto'), text: 'Oe, perdón, causa, el paso al norte está cerrado hasta que tengas el diploma de Fotografía Estética. Lo dice el reglamento. Yo no hice el reglamento. Yo solo lo sostengo... con mi cuerpo.' },
     { id: 'sb1', look: 'vikinga', name: 'Lucía', x: 14, y: 10, move: 'wander', text: 'Tamara es materializadora: crea cosas con las manos. Dicen que hizo una silla tan linda que nadie se anima a sentarse. Ni ella.' },
     { id: 'sb2', look: 'vikingo2', name: 'Don Ernesto', x: 6, y: 18, dir: 'up', text: 'Las criaturas de Fuego, Agua y Planta se cuidan entre ellas como una familia rara. Se pelean, pero se quieren. Como cualquier familia.' },
+    { id: 'fabiana_sb', look: 'fabiana', name: 'Fabiana', x: 9, y: 13, dir: 'down', cond: () => G.host === 'luis', talk: () => S.fabiana() },
     { id: 'edison', look: 'edison', name: 'Edison', x: 13, y: 11, dir: 'down', cond: POST, talk: () => S.edison() },
   ],
   finds: [{ x: 22, y: 2, item: 'inc_plant' }, { x: 1, y: 13, item: 'fragmento', hidden: true }],
@@ -200,8 +208,8 @@ registerMap('sb_studio', {
   ],
 });
 registerMap('sb_casa', {
-  name: 'Casa de Storyboard', inside: true, music: 'town', rows: houseRows(), entry: HOUSE_ENTRY,
-  npcs: [{ id: 'sbc', look: 'vikinga', name: 'Martina', x: 5, y: 2, move: 'wander', text: 'Gabriela pasó por acá corriendo. Dijo "¡voy a ser aprendiz del Rey!" y se llevó mi sándwich. Creo que fue sin querer. Creo.' }],
+  name: 'Peluquería Entretres', inside: true, music: 'town', rows: houseRows(), entry: HOUSE_ENTRY,
+  npcs: [{ id: 'claudia', look: 'claudia', name: 'Claudia', x: 4, y: 2, dir: 'down', talk: () => S.claudia() }],
   finds: [{ x: 7, y: 1, item: 'tecito' }],
 });
 registerMap('sb_casa2', {

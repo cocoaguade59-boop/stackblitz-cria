@@ -81,7 +81,7 @@ class CreditsScene {
   constructor() { this.y = H; this.opaque = true; this.lines = [
     'CRIATURAS DEL REINO', 'SEGUNDA TEMPORADA', '', '', 'Protagonista', '{P}', '', 'Guía del reino', 'Alessandro', '', 'Futura aprendiz del Rey', 'Gabriela', '',
     'Diploma Fotografía Estética', 'Tamara', '', 'Diploma Documental', 'Luchito', '', 'Diploma Ficción', 'Andrea', '', 'Diploma Publicidad', 'Dan', '',
-    'Recuperación de equipo', 'Luas', '', 'Quejas sobre el techo', 'Nicole', '', 'Teatro de ensayo', 'Pachi', '', 'Sin máscara (por fin)', 'André', '',
+    'Recuperación de equipo', 'Luas', '', 'Quejas sobre el techo (del barril)', 'Nicole', '', 'Producción y peluquería', 'Claudia', '', 'Rimas y chamba', 'Luis', '', 'Dirección de arte y locación', 'Fabiana', '', 'Tienda (goty)', 'David', '', 'Teatro de ensayo', 'Pachi', '', 'Sin máscara (por fin)', 'André', '',
     'Seguir adelante', 'Dante', '', 'Producción', 'Chrys', '', 'Crónicas', 'Oscar y Piero', '', 'En memoria de', 'Manuel, la voz rasposa', '',
     'Guardiana de la llave', 'Yam', '', 'El Rey', 'Navarrete', '', '', 'Y tú, que llegaste hasta acá.', '', '', 'Los finales son solo', 'comienzos disfrazados.', '', '', '', 'FIN... ¿o segunda temporada?'];
   }
@@ -124,7 +124,7 @@ const S = {
       'Abajo tienes la Claqueta: ahí ves tu objetivo, tus diplomas y tu mancha de criaturas. Es como el celular, pero no te deja en visto.',
       'Si tocas la pantalla de abajo, puedes elegir los botones con el dedo. Así juego yo cuando estoy echado en la cama a las tres de la mañana.',
       'Los "!" amarillos sobre la gente es que tienen algo para ti. Yo no tengo nada, solo floro. Pero floro de calidad, ah.',
-      'Oe, ¿ya fuiste a la pensión de Nicole? Si te grita, tranquilo, así saluda. Si no te grita, ahí sí preocúpate.',
+      'Oe, ¿ya conociste a Nicole? Vive en el barril de al lado de la casa de Alessandro. Sí, en un barril. Si te grita, tranquilo, así saluda. Si no te grita, ahí sí preocúpate.',
     ];
     G.flags.tipN = ((G.flags.tipN || 0) + 1) % tips.length;
     await say(tips[G.flags.tipN], 'Alexandro');
@@ -160,7 +160,8 @@ const S = {
       await say(['¡Yo me adelanto! Voy a entrenar full para impresionar al Rey. ¡Nos vemos en el camino, {P}!', 'Ale, no me esperes para cenar. ...O sí. Espérame un ratito nomás.'], 'Gabriela');
       if (gab) { await walk(gab, 'ddd', 2.4); await walk(gab, 'l', 2.4); await walk(gab, 'dd', 2.4); }
       setFlag('gabLeft'); WORLD.refreshNpcs();
-      await say('Ah, otra cosa: te alquilé un cuarto en la pensión de Nicole, la casa de arriba a la derecha, la del techo con hueco. Tiene cama. Y gotera. La gotera es gratis. Y Nicole... bueno, ya vas a ver.', 'Alessandro');
+      await say(['Ah, otra cosa: te vas a quedar en la casa de ' + (G.host === 'luis' ? 'Luis' : 'Fabiana') + ', la de arriba a la derecha. Siempre nos presta su casa para grabar, así que no te asustes si ves luces y cámaras.',
+        'Y si ves un barril al lado de mi casa con alguien adentro gritando lisuras... esa es Nicole. Salúdala. O no. Mejor sí, porque si no, se resiente.'], 'Alessandro');
       G.lastHeal = { map: 'pitch_nicole', x: 6, y: 1 };
       return;
     }
@@ -190,43 +191,44 @@ const S = {
   async nicole() {
     if (!flag('metNicole')) {
       setFlag('metNicole');
-      return say(['¡Asu mare, otro aventurero! ¡Chucha, qué tal raza! ...Ah, ya, tú eres el inquilino. Perdón, o sea, me sale solo, tipo, es mi cara, ¿manyas?',
-        'Ya, mira: tu cama es la del fondo, ¿ya? Si llueve, pones el balde. Si llueve fuerte, pones dos baldes y rezas, pe. O sea, así es la vida acá.',
-        '¿Nadie arregla mi techo en este reino de mierda? ¡Los maestros de obra son unos conchasumadres! Te cobran por adelantado y desaparecen, tipo fantasmas, huevón.',
-        'Gotea más que caño malogrado. O sea, ¿sabes lo que es dormir con una gota en la frente? Tipo tortura china, pero peruana, carajo.',
-        'Ah, y nada de traer gente a la jato después de las diez, ¿ya? Bueno... depende de quién, ¿no? Ya, no, en serio, no. ...Bueno, ya, depende.'], 'Nicole');
+      return say(['¡Asu mare, otro aventurero! ¿Qué miras, huevón? Sí, vivo en un barril. ¿Algún problema?',
+        'O sea, tipo, es minimalismo, ¿manyas? Está de moda. En la capital la gente paga un montón por vivir así de chiquito. Yo lo tengo gratis, pe.',
+        'Lo único malo es el techo. Es una tabla, causa. Una. Sola. Tabla. Cuando llueve, el agua me cae directo en la cara, carajo.',
+        '¿Nadie arregla techos en este reino de mierda? ¡Los maestros de obra son unos conchasumadres! Te cobran por adelantado y desaparecen, tipo fantasmas.',
+        'Ya, ya, anda nomás. Te quedas donde ' + (G.host === 'luis' ? 'Luis' : 'Fabiana') + ', ¿no? Ellos sí tienen casa de verdad, los muy pitucos. ...No, mentira, son buena gente. Pero no les digas que dije eso.'], 'Nicole');
     }
     if (hasItem('teja') && !flag('techo')) {
       takeItem('teja'); setFlag('techo'); setFlag('teja_pend', false);
-      await say(['¿Eso es... una Teja Reforzada de la Cantera? ¿Para mí? O sea... ¿en serio, huevón?', '...',
-        'No estoy llorando, ¿ya? Es la gotera. ...Ah, no, ya no hay gotera. O sea, sí estoy llorando. ¡Qué roche, carajo! ¡No me mires!',
-        'Te daría un abrazo, pero no soy de abrazos, ¿manyas? Toma esto. Es lo más parecido a un abrazo que tengo. Y no se lo cuentes a nadie, porque te mato, ah.'], 'Nicole');
+      await say(['¿Eso es... una Teja Reforzada de la Cantera? ¿Para mi barril? O sea... ¿en serio, huevón?', '...',
+        'No estoy llorando, ¿ya? Es el agua del techo. ...Ah, no, ya no va a caer agua. O sea, sí estoy llorando. ¡Qué roche, carajo! ¡No me mires!',
+        'Te daría un abrazo, pero no soy de abrazos, ¿manyas? Además no entras en el barril. Toma esto. Es lo más parecido a un abrazo que tengo. Y no se lo cuentes a nadie, porque te mato, ah.'], 'Nicole');
       await giveItem('cafetera'); await giveItem('inc_dragon', 2);
-      return say('Ahora el techo está perfecto y ya no tengo de qué quejarme. ...Qué horror, huevón. O sea, ¿ahora de qué hablo? Ya fue, me voy a quejar de ti.', 'Nicole');
+      WORLD.refreshNpcs();
+      return say('Ahora mi barril tiene techo de verdad, con tejas y todo. Ya no tengo de qué quejarme. ...Qué horror, huevón. O sea, ¿ahora de qué hablo? Ya fue, me voy a quejar de ti.', 'Nicole');
     }
     if (flag('techo')) return say(pick([
-      'El techo ya no gotea. Ahora me quejo del silencio, o sea, tipo, la gotera era como mi pata, ¿manyas? Me hacía compañía la desgraciada.',
+      'Mi barril ya no gotea. Ahora me quejo del silencio, o sea, tipo, la gotera era como mi pata, ¿manyas? Me hacía compañía la desgraciada.',
       'Oe, si ves a la gente del norte, diles que Nicole pregunta por ellos. Pero no así, ¿ya? Diles "Nicole preguntó de casualidad, nada que ver, o sea, ni le importa". Así.',
-      '¿Ya viste? Ni una gota. Dormí ocho horas, huevón. Ocho. Me desperté y no sabía quién era. Tipo, ¿así vive la gente normal? Qué asco, qué rico.',
+      '¿Ya viste mi techito nuevo? Ni una gota. Dormí ocho horas, huevón. Ocho. En un barril. Me desperté y no sabía quién era.',
       'Oe, gracias de nuevo, ah. Ya, ya, ya, no te acostumbres. Lárgate, que me haces poner sentimental y eso no va conmigo, carajo.']), 'Nicole');
-    if (POST()) return say('¿Le ganaste al Rey y todavía no me arreglas el techo? O sea, ¡¿en serio?! Las prioridades de la juventud, carajo. En la Cantera Rodaje hacen tejas, te lo digo por décima vez, huevón.', 'Nicole');
+    if (POST()) return say('¿Le ganaste al Rey y todavía no me arreglas el techo del barril? O sea, ¡¿en serio?! Las prioridades de la juventud, carajo. En la Cantera Rodaje hacen tejas, te lo digo por décima vez, huevón.', 'Nicole');
     return say(pick([
-      'Gotea. Gotea. Gotea. O sea, es como un reloj, tipo, pero más deprimente. ¡Ay, ya, carajo!',
+      'Gotea. Gotea. Gotea. O sea, es como un reloj, tipo, pero más deprimente. Y el reloj está en mi frente. ¡Ay, ya, carajo!',
       'Oe, en la Cantera Rodaje hacen unas tejas bravazas. Si pasas por ahí... no te estoy pidiendo nada, ¿ya? ...Pero te estoy pidiendo, huevón. Obvio.',
-      'A veces pienso en la gente del norte, tipo... hace full que no veo ciertas caras. ¿Estarán bien? ...Nada, nada. Me entró basura al ojo. Es la gotera, pe.',
+      'A veces pienso en la gente del norte, tipo... hace full que no veo ciertas caras. ¿Estarán bien? ...Nada, nada. Me entró basura al ojo. Es la tabla del techo, pe.',
       'Alessandro y Gabriela se miran como si nadie más existiera. O sea, qué asco. O sea, qué lindo. Qué asquerosamente lindo, carajo. Me dan diabetes.',
-      '¿Qué me miras? ¿Tengo algo en la cara? ...Ah, ya, es una gota del techo. ¡Chucha! ¡Este techo de mierda!',
+      '¿Qué me miras? ¿Nunca viste a alguien vivir en un barril? Es vintage, huevón. Es arte. Es... ya, es un barril.',
       'Oe, ¿tienes cinco lucas? Es para el techo. ...Ya, mentira, es para unas chelas. Pero las chelas también son una inversión emocional, huevón.',
       'O sea, tipo, ¿quién se cree el maestro de obra? Me dijo "mañana vengo, señito". ¿SEÑITO? Tengo veinticuatro años, conchasumadre.']), 'Nicole');
   },
   async cama() {
-    if ((await ask('Tu cama en la pensión de Nicole. ¿Jateas un rato?', ['Sí', 'No'])) !== 0) return;
+    if ((await ask('Tu cama en la casa de ' + (G.host === 'luis' ? 'Luis' : 'Fabiana') + '. ¿Jateas un rato?', ['Sí', 'No'])) !== 0) return;
     await fadeTo(1, 20);
     for (const m of G.party) m.heal();
     G.lastHeal = { map: 'pitch_nicole', x: 6, y: 1 };
     sfx('heal'); await wait(50);
     await fadeTo(0, 20);
-    await say(flag('techo') ? 'Dormiste como bebé. Sin goteras. Tu equipo está como nuevo.' : 'Gota... gota... gota. Igual jateaste abrazado a un balde. Tu equipo está como nuevo. Desde el otro cuarto se escucha a Nicole: "¿Quién ronca así? ¡Huevón!".');
+    await say(G.host === 'luis' ? ['Dormiste como bebé. Tu equipo está como nuevo.', 'Luis te dejó una nota en la almohada: "Descansa tranquilo, causa, sin apuro; mañana la chamba sale, te lo aseguro."'] : ['Dormiste como bebé. Tu equipo está como nuevo.', 'Fabiana te dejó una nota en la mesa: "Mañana grabamos temprano. Creo. Si no, duerme más. Igual nadie llega a la hora."']);
   },
   async luas() {
     const r = await ask(POST() ? '¡Nos volvemos a ver, causa! El ángulo cambió pero el encuadre sigue. ¿Te recupero a la mancha?' : 'Hola, soy Luas. Ayudo a recuperar a los equipos que andan de viaje. ¿Te curo a tus criaturas?', ['Sí, porfa', 'No, gracias'], 'Luas');
@@ -234,6 +236,67 @@ const S = {
     await say('Dame un toque...', 'Luas');
     await healParty();
     await say(pick(['¡Corte! Tu equipo está como nuevo. ¡Listos para la siguiente toma!', '¡Listo! Como nuevos. Mejor que nuevos: nuevos y descansados.', '¡Al toque! Si los ves sonreír, es por mí. Si los ves serios, también.']), 'Luas');
+  },
+  // ---------- LUIS: chambeador, rapero, siempre en rima ----------
+  async luis() {
+    const casa = G.host === 'luis' && WORLD.map.id === 'pitch_nicole';
+    if (!flag('metLuis')) {
+      setFlag('metLuis');
+      await say(casa ? ['¡Habla, causa! Bienvenido a la jato, pasa sin roche;', 'aquí hay cama, cafecito y rima de día y de noche.', 'Me llamo Luis, chambeador de corazón,', 'si necesitas una mano, te la doy sin condición.']
+        : ['¡Habla, causa! Me llamo Luis, para servirte,', 'si me necesitas, aquí estoy, no tienes que pedirte... digo, pedirme.', 'Escribo, rapeo y ayudo en lo que salga,', 'en el set cargo cables aunque la espalda me valga.'], 'Luis');
+    }
+    const r = await ask(pick(['¿Qué se te ofrece, hermano? Dime nomás, que aquí estoy a la mano.', '¿Te ayudo en algo o vienes por la rima? Las dos cosas las tengo, y sin propina.']), ['Ayúdame', 'Un rap', 'Nada'], 'Luis');
+    if (r === 0) {
+      if (!flag('luisAyuda')) { setFlag('luisAyuda'); await say(['Tómalo, causa, que en la chamba se comparte:', 'unos cafés y cristales, para que sigas con arte.'], 'Luis'); await giveItem('cafe', 3); await giveItem('cristal', 2); return; }
+      for (const m of G.party) m.heal(); sfx('heal');
+      return say(['Le pasé un trapito a tu mancha y la dejé de lujo,', 'cansancio fuera, causa, como quien lava y estrujo... ya, esa no rimó tan bien.'], 'Luis');
+    }
+    if (r === 1) return say(pick([
+      ['Yo no destaco en cámara, eso lo tengo claro,', 'pero si alguien se cae, Luis no lo deja varado.', 'Cargo trípode, cable, la olla y la escalera,', 'la chamba no es glamour, pero es mi carrera.'],
+      ['Escribo en la libreta lo que nadie mira:', 'el café del rodaje, el chiste que se estira,', 'la risa de la gente cuando el plan se cae...', 'y que al final, causa, siempre algo bueno trae.'],
+      ['Nicole vive en un barril y grita como trueno,', 'pero si te ve triste, te presta lo que es bueno.', 'Alessandro habla full, Gabriela sueña en grande,', 'y yo rimo nomás, que el corazón lo mande.']]), 'Luis');
+    return say('Tranqui, causa, aquí no hay apuro; si vuelves más tarde, te espero seguro.', 'Luis');
+  },
+  // ---------- FABIANA: reservada, mano derecha de Gabriela en dirección de arte ----------
+  async fabiana() {
+    const casa = G.host !== 'luis' && WORLD.map.id === 'pitch_nicole';
+    if (!flag('metFabiana')) {
+      setFlag('metFabiana');
+      return say(casa ? ['...Hola. Pasa nomás. Perdón por el desorden: siempre usamos mi casa para grabar.', 'Esa cama es tuya mientras estés por aquí. Yo igual duermo poco.', 'Soy Fabiana. Ayudo a Gabriela con la dirección de arte. Bueno... soy su mano derecha. Eso dicen.']
+        : ['...Hola. Soy Fabiana. Estoy buscando utilería para la próxima grabación.', 'Ayudo a Gabriela con la dirección de arte. Ella sueña y yo consigo las cosas. Funciona, creo.', 'Cuando necesitan una locación, siempre terminan en mi casa. No sé cómo pasa. Pero pasa.'], 'Fabiana');
+    }
+    return say(pick([
+      ['No sé si esto de lo audiovisual es lo mío, la verdad.', 'Pero cuando Gabriela me pide algo de arte, igual me sale bien. Raro, ¿no?'],
+      ['Gabriela tiene las ideas grandes. Yo me fijo en que la taza combine con la cortina.', 'Nadie lo nota. Pero si no lo hago, todos lo notan.'],
+      ['A veces pienso en cambiarme de carrera.', '...Y después alguien me pide prestada la casa para grabar, y aquí estoy otra vez. Ya fue.'],
+      ['Si vas a descansar, descansa de verdad. Yo nunca lo logro. Siempre estoy pensando en el siguiente set.'],
+      ['Claudia dice que le debo tres cortes de pelo. Yo digo que me debe tres locaciones. Estamos a mano.']]), 'Fabiana');
+  },
+  // ---------- CLAUDIA: productora de Entretres, peluquera y otaku ----------
+  async claudia() {
+    if (!flag('metClaudia')) {
+      setFlag('metClaudia');
+      await say(['¡Irasshaimase! Bienvenido a Entretres, ¡kawaii!', 'Soy Claudia, la productora: llevo el balance de cuentas y los planes de rodaje. Y en mis ratos libres... ¡corto el pelo!',
+        'Producir y cortar pelo es casi lo mismo: hay que planificar, tener buen pulso y no llorar cuando alguien se mueve.'], 'Claudia');
+    }
+    for (;;) {
+      const r = await ask('¿Qué necesitas, nakama?', ['Corte de pelo', 'Mis cuentas', '¿Qué es Entretres?', 'Nada'], 'Claudia');
+      if (r === 0) {
+        const looks = ['p_cap', 'p_pony', 'p_bun', 'p_curly', 'p_long', 'p_spiky'], nombres = ['Gorra roja', 'Cola de caballo', 'Moño', 'Rulos', 'Pelo largo', 'Puntas'];
+        const i = await listMenu({ title: 'PELUQUERÍA ENTRETRES', items: nombres.map((n, k) => ({ label: n, sub: looks[k] === G.look ? 'actual' : '' })),
+          top: (ctx, it, k) => { const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#ffe4f0'); g.addColorStop(1, '#c8a8e8'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); for (let d = 0; d < 4; d++) drawSpriteScaled(ctx, personSprite(looks[k], [0, 2, 1, 3][d], 0), 12 + d * 60, 40, 3); txt(ctx, nombres[k], 128, 160, '#603070', '#ffffff', 'center'); } });
+        if (i < 0 || looks[i] === G.look) { await say('¿Te quedas así? ¡Igual estás sugoi!', 'Claudia'); continue; }
+        G.look = looks[i]; sfx('item');
+        await say(pick(['¡Sugoi! Te quedó kawaii. Pareces protagonista de anime de temporada.', '¡Listo! Ahora sí tienes cara de personaje principal. Antes tenías cara de extra, no te voy a mentir.', '¡Kakkoii! Con ese corte hasta el Rey te va a respetar. Bueno, un poquito.']), 'Claudia');
+      } else if (r === 1) {
+        const m = G.money;
+        const coment = m < 500 ? 'Estás más misio que productora a fin de mes, nakama. Gánale a algún entrenador, ¡ganbatte!' : m < 3000 ? 'Vas bien. Pero no te gastes todo en cafés con David, que después no cuadra el presupuesto.' : 'Uy, estás forrado. ¿Me financias el próximo rodaje de Entretres? Es broma. ...O no.';
+        await say(['Según mis cuentas tienes $' + m + '. ' + coment, 'Y según mi plan de rodaje, lo siguiente es: ' + currentObjective()], 'Claudia');
+      } else if (r === 2) {
+        await say(['Entretres es nuestra productora. Alessandro pone las ideas, Gabriela el arte, Fabiana la casa, Luis la fuerza y la rima... y yo hago que todo cuadre.',
+          'Como un anime de deportes: todos tienen su poder especial. El mío es que el presupuesto no explote. Es el poder más subestimado.'], 'Claudia');
+      } else return say('¡Ganbatte, {P}! ¡Ja ne~!', 'Claudia');
+    }
   },
   // ---------- STORYBOARD ----------
   async tablaTipos() {
@@ -361,6 +424,8 @@ const S = {
       ['¿Qué diploma entrega Tamara?', 'Fotografía Estética', ['Documental', 'Publicidad']],
       ['¿Cómo se llama el hermano de Pachi?', 'André', ['Dante', 'Piero']],
       ['¿De qué se queja siempre Nicole?', 'De su techo', ['Del ruido', 'De Alessandro']],
+      ['¿Dónde vive Nicole?', 'En un barril', ['En el castillo', 'En la Proa']],
+      ['¿Quién lleva las cuentas de Entretres?', 'Claudia', ['Luis', 'David']],
       ['¿Qué tipo no recibe daño de los ataques Dragón?', 'Hada', ['Acero', 'Agua']],
       ['¿Dónde descansan las criaturas que no llevas?', 'En la Proa', ['En el teatro', 'En el castillo']],
       ['¿Qué pidió Luchito para su prueba?', 'Golpes superefectivos', ['Chismes', 'Equilibrio']],

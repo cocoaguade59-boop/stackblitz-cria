@@ -374,19 +374,25 @@ async function craftMenu() {
 }
 
 // ---------- TIENDA ----------
-async function shopMenu(stock, clerk = 'Vendedor') {
-  await say('¡Bienvenido! Todo a precio de productora independiente.', clerk);
+async function shopMenu(stock, clerk = 'David') {
+  // David atiende todas las tiendas: "cierto {P}" antes de un anuncio, "pero {P}" antes de corregir,
+  // "vava" en vez de "sí", "¿coooomo?" ante lo inesperado, "goty" si eliges bien y "diavlo" si no.
+  await say(pick(['¡Cierto, {P}! Llegó mercadería nueva. ¿Vas a comprar o solo vas a mirar como en el mall?', 'Cierto, {P}: hoy todo está a precio de productora independiente. O sea, barato pero con cariño.', '¡{P}! Vava, pasa, pasa. ¿Qué te llevas hoy?']), clerk);
+  let compro = false;
   for (;;) {
     const i = await listMenu({
-      title: 'TIENDA', headerRight: () => '$' + G.money,
+      title: 'TIENDA DE DAVID', headerRight: () => '$' + G.money,
       items: stock.map((id) => ({ label: ITEMS[id].n.slice(0, 16), sub: '$' + ITEMS[id].price })), top: (ctx, it, k) => itemTop(ctx, stock[k]),
     });
-    if (i < 0) { await say('¡Vuelve pronto! Y trae amigos con plata.', clerk); return; }
+    if (i < 0) { await say(compro ? 'Vava, vuelve pronto, {P}. ¡Cliente goty!' : '¿Coooomo? ¿No vas a llevar nada? ...Diavlo.', clerk); return; }
     const id = stock[i], price = ITEMS[id].price;
     const max = Math.min(99, Math.floor(G.money / price));
-    if (max < 1) { await say('Te falta plata. Gánale a alguien y vuelve.', clerk); continue; }
+    if (max < 1) { await say('Pero {P}... no te alcanza para eso. Gánale a alguien y vuelve. Diavlo.', clerk); continue; }
     const q = await qtyPicker(id, max);
-    if (q > 0) { G.money -= q * price; addItem(id, q); sfx('item'); if (id === 'cristal' && q >= 10) { addItem('cristalest', 1); await say('¡Por comprar diez, te regalo un Cristal Estelar! No le digas al jefe.', clerk); } else await say('¡Gracias! Acá tienes tus ' + q + ' ' + ITEMS[id].n + '.', clerk); }
+    if (q <= 0) { await say('Pero {P}, ya lo tenías en la mano... Diavlo.', clerk); continue; }
+    G.money -= q * price; addItem(id, q); sfx('item'); compro = true;
+    if (id === 'cristal' && q >= 10) { addItem('cristalest', 1); await say('¿Coooomo? ¿Diez cristales de una? ¡GOTY total! Toma, te regalo un Cristal Estelar. Vava, no le digas a nadie.', clerk); }
+    else await say('¡Goty! Buena elección, {P}. Ahí tienes tus ' + q + ' ' + ITEMS[id].n + '.', clerk);
   }
 }
 class QtyScene {

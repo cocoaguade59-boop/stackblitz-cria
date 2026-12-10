@@ -42,6 +42,7 @@ class World {
   load(id, x, y, dir) {
     this.releaseEnts();
     const m = MAPS[id]; this.map = m;
+    if (m.dynName) m.name = m.dynName();
     G.pos = { map: id, x, y, dir };
     this.player = new Ent({ x, y, dir, look: G.look }); this.player.isPlayer = true;
     this.ents = m.npcs.filter((d) => !d.cond || d.cond()).map((d) => new Ent(d));

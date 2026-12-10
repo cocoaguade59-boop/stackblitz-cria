@@ -424,6 +424,10 @@ function creatureSprite(id, back = false) {
 
 // ---------- PERSONAJES (16x22) ----------
 const LOOKS = {
+  // peinados extra que se consiguen en la peluquería de Claudia
+  p_curly: { skin: '#e0a878', hair: '#2a1a14', style: 'curly', top: '#e8a030', bottom: '#384050', shoe: '#3858c0' },
+  p_long: { skin: '#f8d0b0', hair: '#a03828', style: 'long', top: '#5878d8', bottom: '#303848', shoe: '#e8e8e8' },
+  p_spiky: { skin: '#c88858', hair: '#1c1c24', style: 'spiky', top: '#d84848', bottom: '#303848', shoe: '#f8f8f8' },
   // ---- feudal (Aldea Pitch) ----
   campesino: { skin: '#e8b890', hair: '#5a3a20', style: 'short', top: '#9a7448', bottom: '#5a4a38', shoe: '#3a2818', extra: ['tunic', 'belt'] },
   campesina: { skin: '#f0c8a0', hair: '#6a4020', style: 'long', top: '#7a8c5a', bottom: '#6a5038', shoe: '#3a2818', extra: ['scarf', 'tunic', 'apron'], scarfc: '#c8b490' },
@@ -992,10 +996,38 @@ function themedBuilding(b) {
   return c;
 }
 
+// La "casa" de Nicole: un barril con un techito mínimo (una tabla) o, ya arreglado, un techo de tejas
+function barrelCanvas(leaky) {
+  const c = mkCanvas(40, 48), x = c.getContext('2d');
+  x.translate(4, 16);
+  const R = (a, b, w, h, col) => { x.fillStyle = col; x.fillRect(a, b, w, h); };
+  R(2, 2, 28, 30, '#7a4a24');
+  for (let i = 0; i < 28; i += 4) { R(2 + i, 2, 1, 30, '#5a3418'); R(3 + i, 2, 2, 30, i < 12 ? '#b27a44' : '#9a6234'); }
+  R(0, 6, 32, 3, '#4a4a54'); R(0, 6, 32, 1, '#8a8a98'); R(0, 24, 32, 3, '#4a4a54'); R(0, 24, 32, 1, '#8a8a98');
+  R(1, 3, 1, 28, '#5a3418'); R(30, 3, 1, 28, '#5a3418');
+  x.fillStyle = '#2a1a10'; x.beginPath(); x.ellipse(16, 32, 6, 8, 0, Math.PI, 0); x.fill();
+  R(11, 25, 10, 2, '#c85068'); R(11, 27, 2, 5, '#c85068'); R(19, 27, 2, 5, '#c85068');
+  R(24, 14, 5, 4, '#d8c8a8'); R(24, 14, 5, 1, '#f0e8d0');
+  if (leaky) {
+    // una sola tabla apoyada, torcida, con un palito: el famoso techito mínimo
+    x.save(); x.translate(16, 0); x.rotate(-0.18); R(-17, -6, 30, 4, '#6a4020'); R(-17, -6, 30, 1, '#9a6a3a'); x.restore();
+    R(25, -8, 2, 10, '#5a3418');
+    R(4, 0, 2, 3, '#58a0e8'); R(20, 1, 1, 2, '#58a0e8');
+  } else {
+    x.fillStyle = '#8a2818'; x.beginPath(); x.moveTo(-3, 3); x.lineTo(16, -14); x.lineTo(35, 3); x.fill();
+    x.fillStyle = '#c84030'; x.beginPath(); x.moveTo(0, 2); x.lineTo(16, -12); x.lineTo(32, 2); x.fill();
+    for (let yy = -8; yy < 2; yy += 3) R(16 - (yy + 13) * 1.1, yy, (yy + 13) * 2.2, 1, '#9a3020');
+    R(14, -15, 4, 3, '#f0c040');
+  }
+  outlineCanvas(c, '#20180e');
+  c.padX = 4;
+  return c;
+}
 const BLD_CACHE = {};
 function buildingCanvas(b) {
   const key = b.kind + b.w + b.h + (b.roof || '') + (b.broken ? 'x' : '') + (b.theme || '');
   if (BLD_CACHE[key]) return BLD_CACHE[key];
+  if (b.kind === 'barrel') { const bc = barrelCanvas(b.broken); BLD_CACHE[key] = bc; return bc; }
   const tb = themedBuilding(b);
   if (tb) { tb.padX = 4; outlineCanvas(tb, '#20180e'); BLD_CACHE[key] = tb; return tb; }
   const w = b.w * 16, h = b.h * 16;

@@ -5,7 +5,7 @@
 const SAVE_KEY = 'criaturas_st_save_v1';
 function newGameState(name, look) {
   return {
-    name, look, party: [], box: [], bag: {}, money: 500, dex: { seen: {}, caught: {} }, flags: {}, steps: 0,
+    name, look, host: 'fabiana', party: [], box: [], bag: {}, money: 500, dex: { seen: {}, caught: {} }, flags: {}, steps: 0,
     opts: { fast: false, shift: true }, pos: { map: 'pitch', x: 10, y: 18, dir: 'up' }, lastHeal: { map: 'pitch_proa', x: 5, y: 3 }, incense: null,
   };
 }
@@ -18,6 +18,7 @@ function loadSave() {
     const d = JSON.parse(raw);
     d.party = d.party.map((m) => Mon.from(m)); d.box = d.box.map((m) => Mon.from(m));
     d.opts = d.opts || { fast: false, shift: true };
+    d.host = d.host || 'fabiana';
     return d;
   } catch (e) { console.warn('Partida dañada', e); return null; }
 }
@@ -116,6 +117,9 @@ async function newGame() {
   bg.looks = ['p_cap', 'p_pony', 'p_bun']; bg.who = null; bg.mon = null;
   const li = await new Promise((r) => { bg.pickDone = r; });
   G.look = bg.looks[li]; bg.looks = null; bg.who = G.look;
+  // Si el personaje es chico se queda en casa de Luis; si es chica, en casa de Fabiana.
+  const gen = await ask('¿Tu personaje es chico o chica?', ['Chico', 'Chica'], 'Alessandro', -1);
+  G.host = gen === 0 ? 'luis' : 'fabiana';
   const name = await nameEntry('¿Cómo te llamas?', 'Viajero', 10);
   G.name = name;
   bg.who = 'alessandro'; bg.mon = 'zumbaflor';
