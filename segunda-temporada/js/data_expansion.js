@@ -189,6 +189,7 @@ const NUEVAS = [
   ['garsin', 'Garsín', 'dragon', null, 'dragon', ['#4a4a58', '#d83850', '#f0c030'], [], 0.6, 'a', 'garsaw', 24, 'Dragoncito gris que se cree enorme. Abre las alas frente al espejo y ruge bajito para no despertar a nadie.'],
   ['garsaw', 'Garsaw', 'dragon', 'flying', 'dragon', ['#3c3c4a', '#d83850', '#f0c030'], ['wings', 'spikes'], 0.85, 'a', 'garsawx', 48, 'Ya le salieron púas en las alas. Vuela de noche sobre los sets y se lleva los reflectores que brillan mucho.'],
   ['garsawx', 'Garsawx', 'dragon', 'flying', 'dragon', ['#3c3c4a', '#d83850', '#f0c030'], ['wings', 'spikes', 'horns'], 1, 'a', null, 0, 'Dragón de las tormentas, con alas como sierras. Lo dibujó Alonso, y desde entonces nadie lo ha podido alcanzar en el cielo.'],
+  ['inkolin', 'Inkolín', 'plant', 'electric', 'jelly', ['#f0c020', '#2848c0', '#e8f0f0'], [], 0.6, 's', null, 0, 'Botellita de la bebida dorada del Perú. Sus burbujas dan toques eléctricos y su chorro riega las chacras. Combina con todo, sobre todo con un buen cebiche.'],
   ['nebulon', 'Nebulón', 'psychic', 'ghost', 'jelly', ['#5838a0', '#b8a8f0', '#f8e070'], ['crown'], 1, 'r', null, 0, 'Criatura de las estrellas. Dicen que ya vio todas las películas que todavía no se filman.'],
 ];
 const RARAS = new Set(['nebulon', 'amaru', 'garsawx']);

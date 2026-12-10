@@ -36,7 +36,10 @@ def procesar(ruta):
             out[y, x, :3] = np.median(blk, axis=0)
             out[y, x, 3] = 255
     # fondo: lo oscuro conectado a los bordes se vuelve transparente
-    osc = out[:, :, :3].max(2) < 40
+    # color de fondo = el que más se repite en el borde (negro, gris, etc.)
+    bordes = np.concatenate([out[0, :, :3], out[-1, :, :3], out[:, 0, :3], out[:, -1, :3]]).astype(int)
+    fondo = np.median(bordes, axis=0)
+    osc = (out[:, :, :3].max(2) < 40) | (np.abs(out[:, :, :3].astype(int) - fondo).sum(2) < 60)
     vis = np.zeros((n, n), bool); pila = [(0, i) for i in range(n)] + [(n - 1, i) for i in range(n)] + [(i, 0) for i in range(n)] + [(i, n - 1) for i in range(n)]
     while pila:
         y, x = pila.pop()
@@ -59,6 +62,20 @@ def procesar(ruta):
                 for cy, cx in comp: out[cy, cx, 3] = 0
     # limpieza de colores del JPG: cada canal a múltiplos de 8
     out[:, :, :3] = (out[:, :, :3] // 8) * 8
+    # quita motitas sueltas (ruido del fondo): islas de menos de 6 píxeles, o pequeñas pegadas al borde
+    vis2 = np.zeros((n, n), bool)
+    for y in (range(n) if fondo.sum() > 90 else []):  # solo con fondo claro (gris, etc.)
+        for x in range(n):
+            if out[y, x, 3] == 0 or vis2[y, x]: continue
+            comp, pila = [], [(y, x)]; vis2[y, x] = True
+            while pila:
+                cy, cx = pila.pop(); comp.append((cy, cx))
+                for ny, nx in ((cy + 1, cx), (cy - 1, cx), (cy, cx + 1), (cy, cx - 1)):
+                    if 0 <= ny < n and 0 <= nx < n and out[ny, nx, 3] and not vis2[ny, nx]:
+                        vis2[ny, nx] = True; pila.append((ny, nx))
+            orilla = any(min(cy, cx, n - 1 - cy, n - 1 - cx) < 4 for cy, cx in comp)
+            if len(comp) < 6 or (orilla and len(comp) < 60):
+                for cy, cx in comp: out[cy, cx, 3] = 0
     # contorno oscuro alrededor de la silueta
     al = out[:, :, 3] > 0
     borde = np.zeros_like(al)
