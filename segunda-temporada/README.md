@@ -34,7 +34,7 @@ La partida se guarda en el navegador (menú → GUARDAR).
    Edison, revanchas y nuevos diálogos.
 
 Extras: hallazgos ocultos (brillitos en el suelo), taller de cristales en la Proa,
-inciensos de tipo, criaturario de 93 especies con 18 tipos y tipos dobles, evoluciones,
+inciensos de tipo, criaturario de 100 especies con 18 tipos y tipos dobles, evoluciones,
 quemadura/parálisis/sueño/veneno,
 noche y atardecer según tu reloj.
 
@@ -50,6 +50,18 @@ python3 tools/importar_sprites.py
 El script las reduce a escala de juego, alinea los pies y genera `js/sprites_usuario.js`. Si el
 nombre del archivo coincide con un personaje (por ejemplo `nicole.png`), ese personaje usa el
 sprite dibujado en vez del dibujado por código.
+
+## Criaturas dibujadas a mano
+
+Pon el frente y la espalda en `assets/criaturas/originales/` con el nombre de la criatura
+(`garsawx_frente.jpg`, `garsawx_espalda.png`) y corre:
+
+```bash
+python3 tools/importar_criaturas.py
+```
+
+Acepta imágenes ampliadas, en JPG o con fondo negro: detecta el tamaño real del píxel,
+quita el fondo, limpia el ruido y genera `js/criaturas_usuario.js`. Garsawx (de Alonso) ya está.
 
 ## Código
 

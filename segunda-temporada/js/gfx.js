@@ -355,6 +355,7 @@ function drawCreature(id, back = false) {
       E(2, -22, 11, 16, c0);
       E(0, -20, 7, 11, c1, { noOutline: true });
       L(-6, -30, -12, -24, 1.8, c0); L(4, -30, -6, -26, 1.8, c0);
+      if (f.has('scissors')) { L(-12, -24, -22, -36, 1, '#d8dce8'); L(-14, -36, -20, -22, 1, '#c8ccd8'); E(-12, -23, 2, 2, c2); E(-19, -22, 2, 2, c2); }
       E(-4, -44, 7, 6, c0);
       E(-10, -42, 3.5, 2.5, c1, { noOutline: true });
       L(-2, -48, 0, -58, 2, c0); L(-6, -48, -8, -58, 2, c0);
@@ -427,8 +428,27 @@ function drawCreature(id, back = false) {
   return P.toCanvas(back);
 }
 const SPR_CACHE = {};
+// Criaturas dibujadas a mano (js/criaturas_usuario.js): frente y espalda reemplazan al dibujo por código
+const USER_MON = {};
+function userMonCanvas(id, back) {
+  const im = USER_MON[id] && USER_MON[id][back ? 'espalda' : 'frente'];
+  if (!im) return null;
+  const c = mkCanvas(im.width, im.height); c.getContext('2d').drawImage(im, 0, 0);
+  return c;
+}
+// Tamaño real (para el combate): puede ser más grande que 80 px
+function creatureSpriteFull(id, back = false) {
+  const k = id + (back ? ':B' : ':F');
+  if (!SPR_CACHE[k]) SPR_CACHE[k] = userMonCanvas(id, back) || creatureSprite(id, back);
+  return SPR_CACHE[k];
+}
 function creatureSprite(id, back = false) {
   const k = id + (back ? ':b' : ':f');
+  if (!SPR_CACHE[k] && USER_MON[id]) {
+    const full = userMonCanvas(id, back);
+    if (full && !back && full.width > 80) { const c = mkCanvas(80, 80), x = c.getContext('2d'); x.imageSmoothingEnabled = false; x.drawImage(full, 0, 0, 80, 80); SPR_CACHE[k] = c; }
+    else if (full) SPR_CACHE[k] = full;
+  }
   if (!SPR_CACHE[k]) SPR_CACHE[k] = drawCreature(id, back);
   return SPR_CACHE[k];
 }
@@ -614,6 +634,10 @@ const PERSON_CACHE = {};
 const USER_IMG = {};
 function loadUserSprites() {
   const ps = [];
+  for (const [id, lados] of Object.entries(typeof CRIATURAS_USUARIO !== 'undefined' ? CRIATURAS_USUARIO : {})) {
+    USER_MON[id] = {};
+    for (const [lado, url] of Object.entries(lados)) ps.push(new Promise((res) => { const im = new Image(); im.onload = () => { USER_MON[id][lado] = im; res(); }; im.onerror = res; im.src = url; }));
+  }
   for (const [k, url] of Object.entries(typeof SPRITES_USUARIO !== 'undefined' ? SPRITES_USUARIO : {})) {
     ps.push(new Promise((res) => { const im = new Image(); im.onload = () => { USER_IMG[k] = im; res(); }; im.onerror = res; im.src = url; }));
   }

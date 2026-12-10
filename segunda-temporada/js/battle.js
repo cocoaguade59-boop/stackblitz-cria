@@ -70,9 +70,9 @@ class Battle {
       looks.forEach((lk, i) => { const pc = personSprite(lk, 0, 0), big = pc.big; drawSpriteScaled(ctx, pc, 166 + this.trainerX - 200 + i * 30 - (looks.length - 1) * 15 - (big ? 16 : 0), big ? 6 : 30, big ? 2.5 : 3); });
     } else if (!this.fx.foe.hide && this.foe) {
       const f = this.fx.foe; ctx.globalAlpha = f.a;
-      const cv = creatureSprite(this.foe.id);
-      if (f.sc !== 1) drawSpriteScaled(ctx, cv, 190 - 40 * f.sc + f.dx, 98 - 80 * f.sc + f.dy, f.sc);
-      else ctx.drawImage(cv, 150 + f.dx, 18 + f.dy + (this.mode === 'cmd' ? bob : 0));
+      const cv = creatureSpriteFull(this.foe.id), cw = cv.width, chh = cv.height;
+      if (f.sc !== 1) drawSpriteScaled(ctx, cv, 190 - (cw / 2) * f.sc + f.dx, 98 - chh * f.sc + f.dy, f.sc);
+      else ctx.drawImage(cv, Math.round(190 - cw / 2) + f.dx, 98 - chh + f.dy + (this.mode === 'cmd' ? bob : 0));
       ctx.globalAlpha = 1;
     }
     // crisal lanzado
@@ -81,7 +81,8 @@ class Battle {
     if (!this.fx.me.hide && this.me) {
       const f = this.fx.me; ctx.globalAlpha = f.a;
       ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, 150 + Math.max(0, -f.dy)); ctx.clip();
-      drawSpriteScaled(ctx, creatureSprite(this.me.id, true), 6 + f.dx, 24 + f.dy + (this.mode === 'cmd' ? 1 - bob : 0), 2);
+      const bk = creatureSpriteFull(this.me.id, true);
+      drawSpriteScaled(ctx, bk, 6 + f.dx, 24 + f.dy + (this.mode === 'cmd' ? 1 - bob : 0), 128 / bk.width);
       ctx.restore(); ctx.globalAlpha = 1;
     }
     for (const p of this.parts) { ctx.fillStyle = p.col; const s = p.s || 2; ctx.fillRect(p.x - s / 2, p.y - s / 2, s, s); }
