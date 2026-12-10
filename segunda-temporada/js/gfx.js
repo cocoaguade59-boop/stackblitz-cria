@@ -497,7 +497,7 @@ const LOOKS = {
   alessandro: { skin: '#f0c098', hair: '#3a2818', style: 'curly', top: '#c87830', bottom: '#5a4a38', shoe: '#603020', extra: ['glasses', 'tunic', 'belt'] },
   gabriela: { skin: '#d8a070', hair: '#281818', style: 'long', top: '#e8c850', bottom: '#5a5aa0', shoe: '#7a3a28', extra: ['tunic', 'belt'] },
   gabriela2: { skin: '#d8a070', hair: '#281818', style: 'long', top: '#b8c0d0', bottom: '#5050a8', shoe: '#404050', extra: 'armor' },
-  luas: { skin: '#f8d0b0', hair: '#e8e8f0', style: 'short', top: '#f8f8f8', bottom: '#58a8a0', shoe: '#58a8a0', extra: 'cross' },
+  luaz: { skin: '#f8d0b0', hair: '#e8e8f0', style: 'short', top: '#f8f8f8', bottom: '#58a8a0', shoe: '#58a8a0', extra: 'cross' },
   nicole: { skin: '#f8d8c0', hair: '#c04828', style: 'bun', top: '#8a6a7a', bottom: '#5a4a48', shoe: '#302830', extra: ['scarf', 'apron', 'tunic'], scarfc: '#5a7a58' },
   tamara: { skin: '#f0c8a8', hair: '#f8d050', style: 'long', top: '#d86830', bottom: '#5a4430', shoe: '#3a2818', extra: ['braids', 'fur', 'apron'] },
   luchito: { skin: '#d8a070', hair: '#202020', style: 'spiky', top: '#3878c8', bottom: '#5a4430', shoe: '#2a1c10', extra: ['band', 'fur', 'belt'] },

@@ -204,6 +204,9 @@ for (const [id, n, t, t2, a, c, f, s, perf, evo, evoLv, d] of NUEVAS) {
     evo: evo ? [evo, evoLv] : undefined, ls: autoLearnset(t, t2), d, art: { a, c, f, s },
   };
 }
+// estadísticas a mano [PS, Ataque, Defensa, Velocidad] (el juego tiene un solo Ataque y una sola Defensa)
+SPECIES.tunkinti.b = [66, 92, 50, 104];   // macho: rapidísimo y pega fuerte con fuego, pero es frágil
+SPECIES.tunkintih.b = [82, 58, 124, 38];  // hembra: lenta, pero una muralla de piedra
 // líneas que evolucionan distinto según sea macho o hembra
 SPECIES.chiunki.evoSexo = { m: ['tunkinti', 21], h: ['tunkintih', 21] };
 // el criaturario: primero las de antes, después las nuevas en su orden

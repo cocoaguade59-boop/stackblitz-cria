@@ -36,6 +36,12 @@
 - **David**: vendedor de todas las tiendas. Muletillas: "cierto {jugador}" antes de una noticia,
   "pero {jugador}" antes de corregir, "vava" en vez de "sí", "¿coooomo?", "goty" ante una buena
   elección y "diavlo" ante un rechazo.
+- **Luaz** (Saúl, le dicen Zaul; es el propio usuario): curandero de todos los Centros Proa.
+- **Paulo**: herrero, amigo de Entretres que se ha alejado buscando su identidad; sabe tanto como un
+  Proa sin serlo; es la segunda persona que le habla al jugador de **Hernán**. Pendiente: sus
+  aditamentos para enseñar ataques, que se desbloquean con misiones secundarias (por definir).
+- **Chiunki** (normal/volador) evoluciona al Nv21 según sexo: macho → Tunkinti (fuego/volador,
+  rápido y de ataque especial), hembra → Tunkinti (roca/volador, lenta y muy defensiva).
 - Criaturas nuevas: inspiradas en cine y audiovisual, cultura peruana, mitología andina y amazónica,
   y fauna peruana, marina, de ciudad y rara. Primeras etapas tiernas, evoluciones imponentes.
 

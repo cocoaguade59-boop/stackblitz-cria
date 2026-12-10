@@ -359,7 +359,7 @@ async function walk(e, path, speed = 1.6) { // path: "uurrd" o array
 const P = () => WORLD.player;
 async function exclaim(e) { sfx('exclaim'); e.bubble = 36; await wait(36); }
 async function giveItem(id, n = 1, quiet) { addItem(id, n); sfx('item'); if (!quiet) await say('¡Recibiste ' + (n > 1 ? n + ' ' : '') + ITEMS[id].n + '!'); }
-async function healParty(who = 'Luas') {
+async function healParty(who = 'Luaz') {
   for (const m of G.party) m.heal();
   G.lastHeal = { map: WORLD.map.id, x: P().x, y: P().y };
   Sound.play(null); sfx('heal'); await fadeTo(0.6, 20, '#fff'); await wait(40); await fadeTo(0, 20, '#fff');
@@ -390,7 +390,7 @@ async function doBattle(o) {
     const h = G.lastHeal || { map: 'pitch_proa', x: 4, y: 4 };
     WORLD.load(h.map, h.x, h.y, 'down');
     await fadeTo(0, 24);
-    await say('Luas: Te encontraron tirado en el camino y te trajeron. Tus criaturas ya están bien. Tú... toma agua.', 'Luas');
+    await say('Luaz: Te encontraron tirado en el camino y te trajeron. Tus criaturas ya están bien. Tú... toma agua.', 'Luaz');
     return 'lose';
   }
   void prevMusic; Sound.curName = null; Sound.play(mapMusic());

@@ -81,7 +81,7 @@ class CreditsScene {
   constructor() { this.y = H; this.opaque = true; this.lines = [
     'CRIATURAS DEL REINO', 'SEGUNDA TEMPORADA', '', '', 'Protagonista', '{P}', '', 'Guía del reino', 'Alessandro', '', 'Futura aprendiz del Rey', 'Gabriela', '',
     'Diploma Fotografía Estética', 'Tamara', '', 'Diploma Documental', 'Luchito', '', 'Diploma Ficción', 'Andrea', '', 'Diploma Publicidad', 'Dan', '',
-    'Recuperación de equipo', 'Luas', '', 'Quejas sobre el techo (del barril)', 'Nicole', '', 'Producción y peluquería', 'Claudia', '', 'Rimas y chamba', 'Luis', '', 'Dirección de arte y locación', 'Fabiana', '', 'Tienda (goty)', 'David', '', 'Teatro de ensayo', 'Pachi', '', 'Sin máscara (por fin)', 'André', '',
+    'Recuperación de equipo', 'Luaz', '', 'Quejas sobre el techo (del barril)', 'Nicole', '', 'Producción y peluquería', 'Claudia', '', 'Rimas y chamba', 'Luis', '', 'Dirección de arte y locación', 'Fabiana', '', 'Tienda (goty)', 'David', '', 'Teatro de ensayo', 'Pachi', '', 'Sin máscara (por fin)', 'André', '',
     'Seguir adelante', 'Dante', '', 'Producción', 'Chrys', '', 'Crónicas', 'Oscar y Piero', '', 'En memoria de', 'Manuel, la voz rasposa', '',
     'Guardiana de la llave', 'Yam', '', 'El Rey', 'Navarrete', '', '', 'Y tú, que llegaste hasta acá.', '', '', 'Los finales son solo', 'comienzos disfrazados.', '', '', '', 'FIN... ¿o segunda temporada?'];
   }
@@ -166,7 +166,7 @@ const S = {
       return;
     }
     const hints = [
-      'La Proa es la terminal de los Centros: ahí dejas criaturas descansando y fabricas cristales. Luas te cura al equipo gratis. Bueno, a cambio de buena onda.',
+      'La Proa es la terminal de los Centros: ahí dejas criaturas descansando y fabricas cristales. Luaz te cura al equipo gratis. Bueno, a cambio de buena onda.',
       'Si una criatura te gana siempre, cambia de tipo, pe. No es ser cobarde, es estrategia. Ser cobarde es otra cosa. La conozco bien, ja.',
       'Gabriela salió corriendo. Cuando se le mete algo en la cabeza, no hay quién la pare. Es lo que más me gusta de ella. No le digas, ¿ya?',
       'Eres el mejor, {P}. ¡El mejor, causa! Y no se lo digo a cualquiera. Bueno, a Gabriela también. Pero a ella es diferente.',
@@ -231,11 +231,15 @@ const S = {
     await say(G.host === 'luis' ? ['Dormiste como bebé. Tu equipo está como nuevo.', 'Luis te dejó una nota en la almohada: "Descansa tranquilo, causa, sin apuro; mañana la chamba sale, te lo aseguro."'] : ['Dormiste como bebé. Tu equipo está como nuevo.', 'Fabiana te dejó una nota en la mesa: "Mañana grabamos temprano. Creo. Si no, duerme más. Igual nadie llega a la hora."']);
   },
   async luas() {
-    const r = await ask(POST() ? '¡Nos volvemos a ver, causa! El ángulo cambió pero el encuadre sigue. ¿Te recupero a la mancha?' : 'Hola, soy Luas. Ayudo a recuperar a los equipos que andan de viaje. ¿Te curo a tus criaturas?', ['Sí, porfa', 'No, gracias'], 'Luas');
-    if (r !== 0) return say('¡Cuídate! Y toma agua. Siempre digo eso. Porque es verdad, pe.', 'Luas');
-    await say('Dame un toque...', 'Luas');
+    if (!flag('metLuaz')) {
+      setFlag('metLuaz');
+      await say(['¡Hola, hola! Soy el curandero de los Centros Proa. Me vas a ver en todos los pueblos, no preguntes cómo llego antes que tú.', 'Me llamo Saúl, pero nadie me dice así. Como nunca tuve apodo, la gente me dice Zaul, con zeta. Y de ahí salió Luaz, que es Zaul al revés. Ya me acostumbré, pe.'], 'Luaz');
+    }
+    const r = await ask(POST() ? '¡Nos volvemos a ver, causa! El ángulo cambió pero el encuadre sigue. ¿Te recupero a la mancha?' : 'Hola, soy Luaz. Ayudo a recuperar a los equipos que andan de viaje. ¿Te curo a tus criaturas?', ['Sí, porfa', 'No, gracias'], 'Luaz');
+    if (r !== 0) return say('¡Cuídate! Y toma agua. Siempre digo eso. Porque es verdad, pe.', 'Luaz');
+    await say('Dame un toque...', 'Luaz');
     await healParty();
-    await say(pick(['¡Corte! Tu equipo está como nuevo. ¡Listos para la siguiente toma!', '¡Listo! Como nuevos. Mejor que nuevos: nuevos y descansados.', '¡Al toque! Si los ves sonreír, es por mí. Si los ves serios, también.']), 'Luas');
+    await say(pick(['¡Corte! Tu equipo está como nuevo. ¡Listos para la siguiente toma!', '¡Listo! Como nuevos. Mejor que nuevos: nuevos y descansados.', '¡Al toque! Si los ves sonreír, es por mí. Si los ves serios, también.']), 'Luaz');
   },
   // ---------- LUIS: chambeador, rapero, siempre en rima ----------
   async luis() {
@@ -424,7 +428,7 @@ const S = {
     }
     if ((await ask('¿Rindes el examen ahora?', ['Sí, profe', 'Todavía no'])) !== 0) return say('Bien hecho: estudiar antes es de gente sabia.', 'Andrea');
     const Q = [
-      ['¿Quién te dio la bienvenida en Aldea Pitch?', 'Alessandro', ['Luas', 'Dan']],
+      ['¿Quién te dio la bienvenida en Aldea Pitch?', 'Alessandro', ['Luaz', 'Dan']],
       ['¿Qué tipo es superefectivo contra Fuego?', 'Agua', ['Planta', 'Hada']],
       ['¿Qué diploma entrega Tamara?', 'Fotografía Estética', ['Documental', 'Publicidad']],
       ['¿Cómo se llama el hermano de Pachi?', 'André', ['Dante', 'Piero']],

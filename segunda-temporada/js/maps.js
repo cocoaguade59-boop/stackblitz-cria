@@ -14,7 +14,7 @@ function proaCenter(id, town, stock, extra = []) {
   registerMap(id, {
     name: 'Centro Proa', inside: true, music: 'town', rows: proaRows(), entry: PROA_ENTRY, bg: 'town',
     npcs: [
-      { id: 'luas', look: 'luas', name: 'Luas', x: 3, y: 1, still: true, talk: () => S.luas() },
+      { id: 'luas', look: 'luaz', name: 'Luaz', x: 3, y: 1, still: true, talk: () => S.luas() },
       { id: 'clerk', look: 'david', name: 'David', x: 7, y: 1, still: true, talk: () => shopMenu(typeof stock === 'function' ? stock() : stock, 'David') },
       ...extra,
     ],
