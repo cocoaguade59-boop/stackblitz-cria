@@ -18,7 +18,7 @@
     scripts clásicos (sin módulos ni build) para que `index.html` abra con doble clic.
   - Ver `segunda-temporada/README.md` para controles, recorrido y estructura de archivos.
   - Estilo visual: Pokémon HeartGold/SoulSilver (contornos oscuros, cabezas grandes, placas de PS claras).
-  - 18 tipos con tabla clásica, tipos dobles, estado veneno, 101 especies
+  - 18 tipos con tabla clásica, tipos dobles, estado veneno, 102 especies
     (`js/data.js` + `js/data_expansion.js`).
 
 ## Mundo y reparto (decisiones ya tomadas por el usuario)
@@ -42,7 +42,7 @@
 ## Sprites dibujados por el usuario
 - Personajes (hojas 4x4: abajo, izquierda, derecha, arriba): copiar a
   `segunda-temporada/assets/personajes/originales/<nombre>.png` y correr `python3 tools/importar_sprites.py`.
-- Criaturas (frente y espalda, aceptan JPG con fondo negro y ampliadas): copiar a
+- Criaturas (frente y espalda, aceptan PNG con fondo transparente, JPG con fondo negro o gris, y ampliadas): copiar a
   `segunda-temporada/assets/criaturas/originales/<id>_frente.*` / `<id>_espalda.*` y correr
   `python3 tools/importar_criaturas.py`.
 - Pendiente: el usuario quiere que se usen sus **tilesets y autotiles de RPG Maker XP**. Todavía no

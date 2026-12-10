@@ -22,10 +22,12 @@ def tam_pixel(a):
 
 # criaturas donde el fondo gris quedó encerrado dentro del dibujo (entre pico y patas, etc.)
 # y hay que quitarlo también; no se usa en todas porque a veces el dibujo tiene ese mismo gris
-QUITAR_FONDO_ENCERRADO = {'tunkinti'}
+QUITAR_FONDO_ENCERRADO = {'tunkinti', 'tunkintih'}
 
 def procesar(ruta, encerrado=False):
     im = Image.open(ruta).convert('RGBA')
+    alfa = np.asarray(im)[:, :, 3].astype(int)
+    transp = (alfa < 128).mean() > 0.2  # el dibujo ya trae fondo transparente: se usa tal cual
     a = np.asarray(im.convert('RGB')).astype(int)
     h, w, _ = a.shape
     px = tam_pixel(a)
@@ -38,17 +40,18 @@ def procesar(ruta, encerrado=False):
             y0, y1 = int(y * step + step * 0.25), int(y * step + step * 0.75) + 1
             blk = a[y0:y1, x0:x1].reshape(-1, 3)
             out[y, x, :3] = np.median(blk, axis=0)
-            out[y, x, 3] = 255
+            out[y, x, 3] = 255 if not transp or np.median(alfa[y0:y1, x0:x1]) > 128 else 0
     # fondo: lo oscuro conectado a los bordes se vuelve transparente
     # color de fondo = el que más se repite en el borde (negro, gris, etc.)
     bordes = np.concatenate([out[0, :, :3], out[-1, :, :3], out[:, 0, :3], out[:, -1, :3]]).astype(int)
     fondo = np.median(bordes, axis=0)
     negro = out[:, :, :3].max(2) < 40  # los huecos encerrados solo se quitan si son negros
-    osc = negro | (np.abs(out[:, :, :3].astype(int) - fondo).sum(2) < 60)
+    osc = (negro | (np.abs(out[:, :, :3].astype(int) - fondo).sum(2) < 60)) & (not transp)
+    if transp: negro = np.zeros_like(negro)
     # con fondo claro, el contorno oscuro (engrosado 1 píxel) hace de muro para que el
     # borrado no se meta por huecos del contorno a partes del mismo color que el fondo
     muro = np.zeros((n, n), bool)
-    if fondo.sum() > 90:
+    if fondo.sum() > 90 and not transp:
         lin = out[:, :, :3].max(2) < 70
         muro = lin.copy()
         for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)): muro |= np.roll(lin, (dy, dx), (0, 1))
@@ -62,7 +65,7 @@ def procesar(ruta, encerrado=False):
     for y, x in zip(*np.where(muro & osc & ~negro)):  # el muro que quedó por fuera también es fondo
         if any(0 <= y + dy < n and 0 <= x + dx < n and vis[y + dy, x + dx] for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1))):
             out[y, x, 3] = 0
-    if encerrado:
+    if encerrado and not transp:
         gris = (np.abs(out[:, :, :3].astype(int) - fondo).sum(2) < 60) & ~negro
         for y in range(n):
             for x in range(n):
@@ -75,7 +78,7 @@ def procesar(ruta, encerrado=False):
                             vis[ny, nx] = True; pila.append((ny, nx))
                 if len(comp) >= 4:
                     for cy, cx in comp: out[cy, cx, 3] = 0
-    if encerrado:  # halo grisáceo pegado al borde (mezcla de fondo y dibujo): dos pasadas
+    if encerrado and not transp:  # halo grisáceo pegado al borde (mezcla de fondo y dibujo): dos pasadas
         for _ in range(2):
             vacio = out[:, :, 3] == 0
             junto = np.zeros_like(vacio)
@@ -111,7 +114,7 @@ def procesar(ruta, encerrado=False):
                     if 0 <= ny < n and 0 <= nx < n and out[ny, nx, 3] and not vis2[ny, nx]:
                         vis2[ny, nx] = True; pila.append((ny, nx))
             orilla = any(min(cy, cx, n - 1 - cy, n - 1 - cx) < 4 for cy, cx in comp)
-            if len(comp) < 6 or (orilla and len(comp) < 60):
+            if len(comp) < 6 or (orilla and len(comp) < 60) or (fondo.sum() > 500 and len(comp) < 40):
                 for cy, cx in comp: out[cy, cx, 3] = 0
     # contorno oscuro alrededor de la silueta
     al = out[:, :, 3] > 0

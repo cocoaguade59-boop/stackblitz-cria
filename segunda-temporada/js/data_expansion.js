@@ -190,10 +190,11 @@ const NUEVAS = [
   ['inkolin', 'Runanka', 'plant', 'electric', 'jelly', ['#f0c020', '#2848c0', '#e8f0f0'], [], 0.6, 's', null, 0, 'Botellita de la bebida dorada del Perú. Sus burbujas dan toques eléctricos y su chorro riega las chacras. Combina con todo, sobre todo con un buen cebiche.'],
   ['chiunki', 'Chiunki', 'normal', 'flying', 'bird', ['#d06850', '#c0bcb8', '#f0a040'], [], 0.55, 'd', 'tunkinti', 21, 'Pichón de gallito de las rocas. Es asustadizo y llora cuando se separa de su mamá, pero su huevo de piedra lo protege hasta que madura.'],
   ['tunkinti', 'Tunkinti', 'fire', 'flying', 'bird', ['#d83828', '#282830', '#f0c020'], [], 1, 'a', null, 0, 'Gallito de las rocas macho, ya adulto. Su cresta arde como el sol del amanecer en la selva alta y baila en las peñas para impresionar. Nadie le dice que no.'],
+  ['tunkintih', 'Tunkinti', 'rock', 'flying', 'bird', ['#c8a068', '#302c30', '#58c8d8'], [], 1, 'd', null, 0, 'Gallito de las rocas hembra. Sus plumas pardas la esconden entre las peñas, donde construye su nido de barro. Cuida a sus pichones con garras de piedra y una mirada que no perdona.'],
   ['nebulon', 'Nebulón', 'psychic', 'ghost', 'jelly', ['#5838a0', '#b8a8f0', '#f8e070'], ['crown'], 1, 'r', null, 0, 'Criatura de las estrellas. Dicen que ya vio todas las películas que todavía no se filman.'],
 ];
 const RARAS = new Set(['nebulon', 'amaru', 'garsawx']);
-const tienePrevia = new Set(NUEVAS.filter((n) => n[9]).map((n) => n[9]));
+const tienePrevia = new Set([...NUEVAS.filter((n) => n[9]).map((n) => n[9]), 'tunkintih']);
 for (const [id, n, t, t2, a, c, f, s, perf, evo, evoLv, d] of NUEVAS) {
   const total = RARAS.has(id) ? 360 : evo && tienePrevia.has(id) ? 285 : evo ? 205 : tienePrevia.has(id) ? 300 : 290;
   const w = PERFIL[perf];
@@ -203,7 +204,7 @@ for (const [id, n, t, t2, a, c, f, s, perf, evo, evoLv, d] of NUEVAS) {
     evo: evo ? [evo, evoLv] : undefined, ls: autoLearnset(t, t2), d, art: { a, c, f, s },
   };
 }
-// líneas que evolucionan distinto según sea macho o hembra (la de la hembra aún no está dibujada)
-SPECIES.chiunki.evoSexo = { m: ['tunkinti', 21], h: null };
+// líneas que evolucionan distinto según sea macho o hembra
+SPECIES.chiunki.evoSexo = { m: ['tunkinti', 21], h: ['tunkintih', 21] };
 // el criaturario: primero las de antes, después las nuevas en su orden
 for (const [id] of NUEVAS) if (!DEX_ORDER.includes(id)) DEX_ORDER.push(id);
