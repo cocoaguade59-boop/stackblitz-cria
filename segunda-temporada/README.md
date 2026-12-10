@@ -34,7 +34,8 @@ La partida se guarda en el navegador (menú → GUARDAR).
    Edison, revanchas y nuevos diálogos.
 
 Extras: hallazgos ocultos (brillitos en el suelo), taller de cristales en la Proa,
-inciensos de tipo, criaturario de 41 especies, evoluciones, quemadura/parálisis/sueño,
+inciensos de tipo, criaturario de 93 especies con 18 tipos y tipos dobles, evoluciones,
+quemadura/parálisis/sueño/veneno,
 noche y atardecer según tu reloj.
 
 ## Sprites dibujados a mano
@@ -56,7 +57,8 @@ Scripts clásicos (sin módulos ni build) para que abra con doble clic:
 
 - `js/core.js`: pantallas, input, escenas, texto y bucle.
 - `js/audio.js`: música y efectos chiptune sintetizados.
-- `js/data.js`: tipos, movimientos, especies, objetos.
+- `js/data.js`: tipos (tabla de 18), movimientos, especies, objetos.
+- `js/data_expansion.js`: movimientos de los tipos nuevos, segundos tipos y las 50 criaturas nuevas.
 - `js/gfx.js`: todo el arte procedural (criaturas, personas, tiles, edificios, fondos).
 - `js/ui.js`, `js/battle.js`, `js/world.js`: menús, combate y mundo.
 - `js/maps.js`, `js/story.js`: mapas y guion.

@@ -8,18 +8,37 @@ const TYPES = {
   normal: { n: 'Normal', c: '#a8a070' }, fire: { n: 'Fuego', c: '#e8603c' }, water: { n: 'Agua', c: '#4890e8' },
   plant: { n: 'Planta', c: '#58b040' }, fairy: { n: 'Hada', c: '#e070b0' }, steel: { n: 'Acero', c: '#8898b0' },
   fighting: { n: 'Lucha', c: '#c04830' }, dragon: { n: 'Dragón', c: '#7050d0' },
+  electric: { n: 'Eléctrico', c: '#e8c020' }, ice: { n: 'Hielo', c: '#68c8e0' }, ground: { n: 'Tierra', c: '#c8a050' },
+  rock: { n: 'Roca', c: '#a89048' }, flying: { n: 'Volador', c: '#8898e8' }, bug: { n: 'Bicho', c: '#98b020' },
+  poison: { n: 'Veneno', c: '#a048a0' }, psychic: { n: 'Psíquico', c: '#f05888' }, ghost: { n: 'Fantasma', c: '#6858a0' },
+  dark: { n: 'Siniestro', c: '#5a4838' },
 };
+// Tabla clásica completa de 18 tipos: atacante → defensor (lo que no aparece hace daño x1)
 const CHART = {
-  normal: { steel: 0.5 },
-  fire: { fire: 0.5, water: 0.5, plant: 2, steel: 2, dragon: 0.5 },
-  water: { fire: 2, water: 0.5, plant: 0.5, dragon: 0.5 },
-  plant: { fire: 0.5, water: 2, plant: 0.5, dragon: 0.5, steel: 0.5 },
-  fighting: { normal: 2, steel: 2, fairy: 0.5 },
+  normal: { rock: 0.5, ghost: 0, steel: 0.5 },
+  fire: { fire: 0.5, water: 0.5, plant: 2, ice: 2, bug: 2, rock: 0.5, dragon: 0.5, steel: 2 },
+  water: { fire: 2, water: 0.5, plant: 0.5, ground: 2, rock: 2, dragon: 0.5 },
+  electric: { water: 2, electric: 0.5, plant: 0.5, ground: 0, flying: 2, dragon: 0.5 },
+  plant: { fire: 0.5, water: 2, plant: 0.5, poison: 0.5, ground: 2, flying: 0.5, bug: 0.5, rock: 2, dragon: 0.5, steel: 0.5 },
+  ice: { fire: 0.5, water: 0.5, plant: 2, ice: 0.5, ground: 2, flying: 2, dragon: 2, steel: 0.5 },
+  fighting: { normal: 2, ice: 2, poison: 0.5, flying: 0.5, psychic: 0.5, bug: 0.5, rock: 2, ghost: 0, dark: 2, steel: 2, fairy: 0.5 },
+  poison: { plant: 2, poison: 0.5, ground: 0.5, rock: 0.5, ghost: 0.5, steel: 0, fairy: 2 },
+  ground: { fire: 2, electric: 2, plant: 0.5, poison: 2, flying: 0, bug: 0.5, rock: 2, steel: 2 },
+  flying: { electric: 0.5, plant: 2, fighting: 2, bug: 2, rock: 0.5, steel: 0.5 },
+  psychic: { fighting: 2, poison: 2, psychic: 0.5, dark: 0, steel: 0.5 },
+  bug: { fire: 0.5, plant: 2, fighting: 0.5, poison: 0.5, flying: 0.5, psychic: 2, ghost: 0.5, dark: 2, steel: 0.5, fairy: 0.5 },
+  rock: { fire: 2, ice: 2, fighting: 0.5, ground: 0.5, flying: 2, bug: 2, steel: 0.5 },
+  ghost: { normal: 0, psychic: 2, ghost: 2, dark: 0.5 },
   dragon: { dragon: 2, steel: 0.5, fairy: 0 },
-  fairy: { fire: 0.5, fighting: 2, dragon: 2, steel: 0.5 },
-  steel: { fire: 0.5, water: 0.5, steel: 0.5, fairy: 2 },
+  dark: { fighting: 0.5, psychic: 2, ghost: 2, dark: 0.5, fairy: 0.5 },
+  steel: { fire: 0.5, water: 0.5, electric: 0.5, ice: 2, rock: 2, steel: 0.5, fairy: 2 },
+  fairy: { fire: 0.5, fighting: 2, poison: 0.5, dragon: 2, dark: 2, steel: 0.5 },
 };
 const eff = (atk, def) => (CHART[atk] && CHART[atk][def] != null ? CHART[atk][def] : 1);
+// Efectividad contra una criatura (o especie) de uno o dos tipos: se multiplican
+const typesOf = (x) => (x.sp ? [x.sp.t, x.sp.t2] : [x.t, x.t2]).filter(Boolean);
+const effMon = (atk, mon) => typesOf(mon).reduce((acc, t) => acc * eff(atk, t), 1);
+const hasType = (x, t) => typesOf(x).includes(t);
 
 // ---------- MOVIMIENTOS ----------
 // p: potencia, a: precisión (0 = nunca falla), pp, e: efecto
@@ -289,6 +308,7 @@ class Mon {
   get sp() { return SPECIES[this.id]; }
   get name() { return this.nick || this.sp.n; }
   get type() { return this.sp.t; }
+  get types() { return typesOf(this); }
   calc() {
     const b = this.sp.b, L = this.lv, iv = this.iv;
     const old = this.maxhp;

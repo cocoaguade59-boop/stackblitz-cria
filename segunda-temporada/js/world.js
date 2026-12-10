@@ -178,7 +178,7 @@ class World {
   }
   async encounter(table) {
     let tbl = table;
-    if (G.incense && G.incense.steps > 0) { const t = table.filter(([id]) => SPECIES[id].t === G.incense.t); if (t.length && chance(0.65)) tbl = t; }
+    if (G.incense && G.incense.steps > 0) { const t = table.filter(([id]) => hasType(SPECIES[id], G.incense.t)); if (t.length && chance(0.65)) tbl = t; }
     const tot = tbl.reduce((a, r) => a + r[3], 0); let r = Math.random() * tot, row = tbl[0];
     for (const q of tbl) { r -= q[3]; if (r <= 0) { row = q; break; } }
     const mon = new Mon(row[0], rint(row[1], row[2]));

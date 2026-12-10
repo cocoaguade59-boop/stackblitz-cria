@@ -13,7 +13,7 @@ function currentObjective() {
   if (!G) return '';
   if (!flag('starter')) return 'Entra a la casa de Alessandro (arriba a la izquierda).';
   if (!flag('dip_foto')) {
-    const has = (t) => G.party.some((m) => m.type === t);
+    const has = (t) => G.party.some((m) => hasType(m, t));
     if (!flag('tamaraMet')) return 'Viaja al norte por la Ruta 1 hasta Villa Storyboard.';
     return 'Tamara pide Fuego, Agua y Planta en tu equipo. Tienes: ' + ['fire', 'water', 'plant'].map((t) => (has(t) ? '✓' : '✗') + TYPES[t].n).join(' ');
   }
@@ -300,13 +300,18 @@ const S = {
   },
   // ---------- STORYBOARD ----------
   async tablaTipos() {
-    await say(['Soy profe de tipos. Te hago un resumen, que la vida es corta:', 'Agua > Fuego > Planta > Agua. Fuego y Hada sufren contra el Acero... no, al revés: el Fuego derrite el Acero, y el Acero le gana al Hada.',
-      'Lucha le pega fuerte a Normal y a Acero, pero el Hada la frena. El Dragón le gana al Dragón, y al Hada... no le hace nada. Nada. Cero. El Hada se ríe.',
-      'Y el Hada le gana al Dragón y a la Lucha. En resumen: el Hada es la más peligrosa. Siempre lo supe.'], 'Profe Inés');
+    await say(['Soy profe de tipos. Ahora son dieciocho, así que siéntate, causa, que esto va para largo:',
+      'Agua le gana a Fuego, Fuego a Planta y Planta a Agua. Eso ya lo sabes. Ahora lo nuevo:',
+      'Eléctrico le pega a Agua y a Volador, pero a Tierra no le hace nada. Tierra le gana a Fuego, Eléctrico, Roca, Veneno y Acero.',
+      'Hielo destroza a Planta, Tierra, Volador y Dragón. Roca rompe a Fuego, Hielo, Volador y Bicho. Volador le gana a Planta, Lucha y Bicho.',
+      'Psíquico le gana a Lucha y Veneno. Siniestro y Fantasma le ganan a Psíquico y a Fantasma. Y a Normal, Fantasma ni le hace cosquillas.',
+      'Bicho le gana a Planta, Psíquico y Siniestro. Veneno, a Planta y Hada. Y el Hada sigue siendo la más peligrosa contra Dragón.',
+      'Y ojo: si una criatura tiene dos tipos, la efectividad se multiplica. Un golpe puede ser súper superefectivo... o no hacerle nada.'], 'Profe Inés');
   },
+
   async tamara() {
     if (flag('dip_foto')) return say(pick(['Tu equipo tiene buena composición, pe. Cada criatura en su lugar, con su luz. Así se ve una buena foto.', 'Los materializadores creamos con las manos. Tú creas con vínculos. Es parecido. Menos astillas.']), 'Tamara');
-    const has = (t) => G.party.some((m) => m.type === t);
+    const has = (t) => G.party.some((m) => hasType(m, t));
     if (!flag('tamaraMet')) {
       setFlag('tamaraMet');
       await say(['Hola. Soy Tamara, la Proa de Villa Storyboard. Materializadora: hago cosas con las manos. Sillas, sets, decorados. Una vez armé un castillo de cartón y viví ahí dos semanas. No me arrepiento de nada.',
@@ -404,7 +409,7 @@ const S = {
       if (i < 0) return say('Vuelva cuando quiera. Y practique la dicción.', 'Profe de Doblaje');
       const [mid, price] = list[i];
       if (G.money < price) { await say('No te alcanza. El arte es caro. La ignorancia es gratis, pero sale cara después.', 'Profe de Doblaje'); continue; }
-      const k = await partyMenu('select', { title: 'ALUMNO', filter: (m) => (MOVES[mid].t !== 'normal' && m.type !== MOVES[mid].t ? 'No es de tipo ' + TYPES[MOVES[mid].t].n + '.' : m.moves.some((x) => x.id === mid) ? 'Ya lo sabe.' : null) });
+      const k = await partyMenu('select', { title: 'ALUMNO', filter: (m) => (MOVES[mid].t !== 'normal' && !hasType(m, MOVES[mid].t) ? 'No es de tipo ' + TYPES[MOVES[mid].t].n + '.' : m.moves.some((x) => x.id === mid) ? 'Ya lo sabe.' : null) });
       if (k < 0) continue;
       if (await learnMove(G.party[k], mid)) { G.money -= price; await say('¡Excelente dicción! Gracias por su pago.', 'Profe de Doblaje'); }
     }

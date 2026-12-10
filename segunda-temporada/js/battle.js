@@ -142,7 +142,7 @@ class Battle {
         txt(ctx, M.n.slice(0, 14), r.x + r.w / 2, r.y + 12, '#fff', '#00000080', 'center');
         txt(ctx, TYPES[M.t].n, r.x + 8, r.y + 36, '#ffffffd0', '#00000060');
         txt(ctx, mv.pp + '/' + M.pp, r.x + r.w - 8, r.y + 36, '#fff', '#00000080', 'right');
-        const e = M.p ? eff(M.t, this.foe.type) : 1;
+        const e = M.p ? effMon(M.t, this.foe) : 1;
         if (M.p && e !== 1) txt(ctx, e > 1 ? '▲ Eficaz' : e === 0 ? '✕ Nulo' : '▼ Poco', r.x + 8, r.y + 24, e > 1 ? '#f8f8a0' : '#e0e0e0', '#00000080');
       });
       pill(ctx, 168, 150, 84, 36, '#c05050', 'VOLVER');
@@ -259,7 +259,7 @@ class Battle {
     for (const i of usable) {
       const M = MOVES[f.moves[i].id], e = M.e || {};
       let s;
-      if (M.p) s = M.p * eff(M.t, this.me.type) * (M.t === f.type ? 1.5 : 1) * ((M.a || 100) / 100);
+      if (M.p) s = M.p * effMon(M.t, this.me) * (hasType(f, M.t) ? 1.5 : 1) * ((M.a || 100) / 100);
       else if (e.heal) s = f.hp < f.maxhp * 0.4 ? 140 : 5;
       else if (e.st) s = this.me.status ? 0 : 55;
       else if (e.me) s = this.st.foe.atk < 2 && f.hp > f.maxhp * 0.6 ? 50 : 8;
@@ -297,6 +297,11 @@ class Battle {
       if (m.status === 'brn' && !m.fainted) {
         m.hp = Math.max(0, m.hp - Math.max(1, Math.floor(m.maxhp / 16)));
         this.burst(side, 'fire', 10); await msgB(m.name + ' sufre por la quemadura.', 30); await this.hpSettle(side);
+        const r = await this.checkFaints(); if (r) return r;
+      }
+      if (m.status === 'psn' && !m.fainted) {
+        m.hp = Math.max(0, m.hp - Math.max(1, Math.floor(m.maxhp / 8)));
+        this.burst(side, 'poison', 10); await msgB(m.name + ' sufre por el veneno.', 30); await this.hpSettle(side);
         const r = await this.checkFaints(); if (r) return r;
       }
     }
@@ -365,13 +370,13 @@ class Battle {
     }
     if (M.p) {
       await this.lunge(side);
-      const ef = eff(M.t, D.type);
+      const ef = effMon(M.t, D);
       if (ef === 0) { await msgB('No afecta a ' + D.name + '...', 40); return; }
       const crit = Math.random() < (e.crit ? 1 / 8 : 1 / 16);
       const atk = A.atk * STAGE_MUL(SA.atk) * (A.status === 'brn' ? 0.5 : 1);
       const def = D.def * STAGE_MUL(crit ? Math.min(0, SD.def) : SD.def);
       let dmg = Math.floor(Math.floor((Math.floor((2 * A.lv) / 5 + 2) * M.p * atk) / def) / 50) + 2;
-      dmg = Math.floor(dmg * (M.t === A.type ? 1.5 : 1) * ef * (crit ? 1.5 : 1) * (0.85 + Math.random() * 0.15));
+      dmg = Math.floor(dmg * (hasType(A, M.t) ? 1.5 : 1) * ef * (crit ? 1.5 : 1) * (0.85 + Math.random() * 0.15));
       if (!mvObj) dmg = Math.max(1, Math.floor(dmg * 0.6));
       dmg = Math.max(1, Math.min(dmg, D.hp));
       this.burst(ts, M.t); sfx(ef > 1 ? 'super' : ef < 1 ? 'weak' : 'hit');
@@ -379,7 +384,8 @@ class Battle {
       D.hp -= dmg;
       await this.blink(ts); await this.hpSettle(ts);
       if (crit) await msgB('¡Un golpe crítico!', 30);
-      if (ef > 1) await msgB('¡Es superefectivo!', 30);
+      if (ef > 2) await msgB('¡Es súper superefectivo! ¡Qué paliza!', 30);
+      else if (ef > 1) await msgB('¡Es superefectivo!', 30);
       if (ef < 1) await msgB('No es muy efectivo...', 30);
       if (ef > 1 && side === 'me' && flag('luchitoActive') && !flag('dip_docu')) {
         G.flags.luchitoHits = (G.flags.luchitoHits || 0) + 1;
@@ -403,10 +409,12 @@ class Battle {
   }
   async applyStatus(m, side, st, loud) {
     if (m.status) return;
-    if (st === 'brn' && m.type === 'fire') { if (loud) await msgB(m.name + ' es de fuego. Una quemadura le da cosquillas.', 35); return; }
+    if (st === 'brn' && hasType(m, 'fire')) { if (loud) await msgB(m.name + ' es de fuego. Una quemadura le da cosquillas.', 35); return; }
+    if (st === 'par' && hasType(m, 'electric')) { if (loud) await msgB(m.name + ' es eléctrico. La parálisis no le hace nada.', 35); return; }
+    if (st === 'psn' && (hasType(m, 'poison') || hasType(m, 'steel'))) { if (loud) await msgB(m.name + ' no se puede envenenar. Ni lo intentes.', 35); return; }
     m.status = st; if (st === 'slp') m.slp = 1 + rint(1, 3);
-    sfx('status'); this.burst(side, st === 'brn' ? 'fire' : st === 'par' ? 'normal' : 'fairy', 12);
-    const t = { brn: '¡' + m.name + ' se quemó!', par: '¡' + m.name + ' quedó paralizado! Puede que no se mueva.', slp: '¡' + m.name + ' se quedó dormido!' }[st];
+    sfx('status'); this.burst(side, st === 'brn' ? 'fire' : st === 'par' ? 'electric' : st === 'psn' ? 'poison' : 'fairy', 12);
+    const t = { brn: '¡' + m.name + ' se quemó!', par: '¡' + m.name + ' quedó paralizado! Puede que no se mueva.', slp: '¡' + m.name + ' se quedó dormido!', psn: '¡' + m.name + ' fue envenenado!' }[st];
     await msgB(t, 40);
   }
   async stage(side, m, s, n) {

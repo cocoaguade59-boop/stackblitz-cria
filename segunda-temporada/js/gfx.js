@@ -371,6 +371,7 @@ function drawCreature(id, back = false) {
       eye(-6, -20, 2.6); eye(2, -20, 2.6);
       if (!back) { P.dot(X(-2), Y(-16), '#e86868'); }
       blush(-10, -16); blush(4, -16);
+      if (f.has('plug')) { L(12, -8, 22, -2, 0.8, '#303038'); L(22, -2, 26, -8, 0.8, '#303038'); RC(25, -12, 5, 4, '#707888'); RC(29, -11, 2, 1, '#e0e0e8'); RC(29, -9, 2, 1, '#e0e0e8'); }
       if (f.has('reel')) { PG([[-15, -12], [15, -8], [15, -4], [-15, -8]], c2); for (let i = 0; i < 5; i++) P.dot(X(-11 + i * 6), Y(-9 + i * 0.8), '#f8f8f8'); }
       break;
     }
@@ -408,9 +409,19 @@ function drawCreature(id, back = false) {
       else if (t === 'fighting') { RC(hx - hr * 0.8, hy - hr * 0.55, hr * 1.6, 2.6, '#e83838'); PG([[hx + hr * 0.8, hy - hr * 0.5], [hx + hr + 6, hy - hr * 0.2], [hx + hr + 4, hy + 2]], '#e83838'); }
       else if (t === 'dragon') { PG([[tx - 5, ty + 3], [tx - 7, ty - 6], [tx - 2, ty + 1]], '#f8e0a0'); PG([[tx + 3, ty + 3], [tx + 6, ty - 6], [tx + 6, ty + 2]], '#f8e0a0'); }
       else if (t === 'normal') { L(tx, ty + 2, tx - 2, ty - 4, 1.3, c0); L(tx - 2, ty - 4, tx + 2, ty - 6, 1.1, c0); }
+      else if (t === 'electric') { PG([[tx + 1, ty - 10], [tx - 4, ty - 2], [tx, ty - 2], [tx - 2, ty + 4], [tx + 5, ty - 5], [tx + 1, ty - 5]], '#f8e030'); }
+      else if (t === 'ice') { PG([[tx - 5, ty + 2], [tx - 4, ty - 7], [tx - 1, ty + 1]], '#c8f0ff'); PG([[tx - 1, ty + 2], [tx + 1, ty - 10], [tx + 3, ty + 2]], '#e8fbff'); PG([[tx + 3, ty + 2], [tx + 6, ty - 5], [tx + 7, ty + 2]], '#a8e0f8'); }
+      else if (t === 'ground') { E(tx, ty, 6, 3, '#a07848'); PG([[tx - 2, ty - 1], [tx + 1, ty - 8], [tx + 3, ty - 1]], '#c8a060'); }
+      else if (t === 'rock') { PG([[tx - 6, ty + 2], [tx - 3, ty - 6], [tx, ty + 2]], '#a8a0a0'); PG([[tx, ty + 2], [tx + 4, ty - 8], [tx + 7, ty + 2]], '#8a8288'); }
+      else if (t === 'flying') { E(tx - 2, ty - 3, 2.5, 6, '#ffffff'); E(tx + 3, ty - 2, 2.2, 5, '#e8eef8'); }
+      else if (t === 'bug') { L(tx - 2, ty + 2, tx - 6, ty - 8, 0.6, '#303030', { flat: true }); L(tx + 2, ty + 2, tx + 6, ty - 8, 0.6, '#303030', { flat: true }); E(tx - 6, ty - 9, 1.6, 1.6, '#e85050'); E(tx + 6, ty - 9, 1.6, 1.6, '#e85050'); }
+      else if (t === 'poison') { E(tx - 3, ty - 2, 2.5, 2.5, '#c070d8'); E(tx + 3, ty - 6, 2, 2, '#a050c0'); E(tx + 1, ty - 11, 1.4, 1.4, '#d898e8'); }
+      else if (t === 'psychic') { E(tx, ty - 6, 3.5, 3.5, '#f878b0'); E(tx - 1, ty - 7, 1.2, 1.2, '#ffffff', { noOutline: true, flat: true }); }
+      else if (t === 'ghost') { PG([[tx - 4, ty + 2], [tx - 2, ty - 6], [tx + 1, ty - 2], [tx + 3, ty - 9], [tx + 5, ty + 2]], '#8878c8'); }
+      else if (t === 'dark') { E(tx, ty - 4, 5, 5, '#e8d040'); E(tx + 2.5, ty - 5, 4, 4.5, shade(c0, 0.05), { noOutline: true, flat: true }); }
     }
     // gema en la frente, del color de su tipo (en la espalda no se ve)
-    if (!back && big) { const gx = X(hx + 1), gy = Y(hy - hr * 0.55); P.ell(gx, gy, 1.8, 1.8, TYPES[t].c, { ol: '#1c1c28' }); P.dot(Math.round(gx) - 1, Math.round(gy) - 1, '#ffffff'); }
+    if (!back && (big || sp.t2)) { const gx = X(hx + 1), gy = Y(hy - hr * 0.55); P.ell(gx, gy, 1.8, 1.8, TYPES[sp.t2 || t].c, { ol: '#1c1c28' }); P.dot(Math.round(gx) - 1, Math.round(gy) - 1, '#ffffff'); }
   }
   // espalda: espejado y sin cara
   return P.toCanvas(back);
@@ -1250,7 +1261,7 @@ function typeBadge(ctx, t, x, y, w = 40) {
   ctx.fillStyle = '#fff'; ctx.fillText(T.n.slice(0, 4).toUpperCase(), x + w / 2, y + 2);
   ctx.textAlign = 'left';
 }
-const STATUS = { brn: ['QUE', '#e86838'], par: ['PAR', '#d8b828'], slp: ['DOR', '#8888a8'] };
+const STATUS = { brn: ['QUE', '#e86838'], par: ['PAR', '#d8b828'], slp: ['DOR', '#8888a8'], psn: ['ENV', '#a048a0'] };
 function statusBadge(ctx, st, x, y) {
   if (!st) return;
   const [n, c] = STATUS[st];

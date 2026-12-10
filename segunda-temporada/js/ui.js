@@ -151,7 +151,8 @@ function drawMonInfo(ctx, m, o = {}) {
   const bob = (FRAME >> 4) & 1;
   ctx.drawImage(creatureSprite(m.id), 8, 28 + bob);
   typeBadge(ctx, m.type, 8, 118);
-  statusBadge(ctx, m.status, 52, 118);
+  if (m.sp.t2) typeBadge(ctx, m.sp.t2, 50, 118);
+  statusBadge(ctx, m.status, m.sp.t2 ? 92 : 52, 118);
   const x0 = 100;
   txt(ctx, 'PS', x0, 32); hpBar(ctx, x0 + 22, 33, 80, m.hp / m.maxhp);
   txt(ctx, m.hp + '/' + m.maxhp, W - 8, 42, COL.ink, COL.inkSh, 'right');
@@ -322,7 +323,7 @@ async function dexMenu() {
       if (seen) ctx.drawImage(caught ? creatureSprite(id) : silhouette(id), 14, 46); else txt(ctx, '?', 54, 80, '#a0a8b8', null, 'center');
       txt(ctx, '#' + String(k + 1).padStart(3, '0'), 104, 48, COL.dim, null);
       txt(ctx, seen ? SPECIES[id].n : '?????', 104, 62);
-      if (seen) typeBadge(ctx, SPECIES[id].t, 104, 76);
+      if (seen) { typeBadge(ctx, SPECIES[id].t, 104, 76); if (SPECIES[id].t2) typeBadge(ctx, SPECIES[id].t2, 148, 76); }
       if (caught) wrapText(SPECIES[id].d, 29).slice(0, 4).forEach((l, i) => txt(ctx, l, 12, 136 + i * 12, COL.ink, null));
       else txt(ctx, seen ? 'Crea un vínculo para saber más.' : 'Todavía no la viste.', 12, 140, COL.dim, null);
     },

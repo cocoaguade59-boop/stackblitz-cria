@@ -23,9 +23,9 @@ function proaCenter(id, town, stock, extra = []) {
 }
 const STOCK1 = ['cafe', 'tecito', 'cristal'];
 const STOCK2 = ['cafe', 'tecito', 'cristal', 'inc_fire', 'inc_water', 'inc_plant'];
-const STOCK3 = ['cafe', 'cafedoble', 'tecito', 'agua', 'cristal', 'inc_steel', 'inc_fighting', 'inc_normal'];
-const STOCK4 = ['cafe', 'cafedoble', 'tecito', 'tomados', 'agua', 'cristal', 'cristalest', 'inc_fairy', 'inc_dragon', 'inc_normal'];
-const STOCK5 = ['cafedoble', 'cafetera', 'tecito', 'tomados', 'agua', 'cristal', 'cristalest', 'inc_fire', 'inc_water', 'inc_plant', 'inc_fairy', 'inc_steel', 'inc_fighting', 'inc_dragon', 'inc_normal'];
+const STOCK3 = ['cafe', 'cafedoble', 'tecito', 'agua', 'cristal', 'inc_steel', 'inc_fighting', 'inc_normal', 'inc_rock', 'inc_ground', 'inc_electric'];
+const STOCK4 = ['cafe', 'cafedoble', 'tecito', 'tomados', 'agua', 'cristal', 'cristalest', 'inc_fairy', 'inc_dragon', 'inc_normal', 'inc_psychic', 'inc_ghost', 'inc_bug'];
+const STOCK5 = ['cafedoble', 'cafetera', 'tecito', 'tomados', 'agua', 'cristal', 'cristalest', 'inc_fire', 'inc_water', 'inc_plant', 'inc_fairy', 'inc_steel', 'inc_fighting', 'inc_dragon', 'inc_normal', 'inc_electric', 'inc_ice', 'inc_ground', 'inc_rock', 'inc_flying', 'inc_bug', 'inc_poison', 'inc_psychic', 'inc_ghost', 'inc_dark'];
 
 // =====================================================================
 //  ALDEA PITCH
@@ -663,3 +663,22 @@ registerMap('torre_top', {
   npcs: [{ id: 'taquillon', mon: 'taquillon', name: 'Taquillón', x: 5, y: 2, dir: 'down', cond: () => !flag('taquillon'), talk: () => S.taquillon() }],
 });
 MAPS.torre_top.out = { map: 'montaje', x: 20, y: 9 };
+
+// =====================================================================
+//  EXPANSIÓN: dónde viven las criaturas nuevas y quién las usa
+// =====================================================================
+MAPS.ruta1.enc.grass.push(['grillito', 3, 5, 10], ['topacho', 3, 5, 8], ['enchufin', 3, 5, 8], ['hongucho', 3, 5, 8]);
+MAPS.ruta2.enc.grass.push(['bombillin', 9, 12, 10], ['sapotox', 9, 12, 8], ['grajin', 9, 12, 10], ['copito', 9, 12, 6], ['chispero', 9, 12, 8], ['sabanita', 10, 12, 5]);
+MAPS.cueva.enc.cave.push(['pedrusco', 15, 18, 14], ['fosilin', 16, 18, 6], ['arenaguro', 15, 18, 10], ['velita', 15, 18, 10], ['murcielon', 15, 18, 12]);
+MAPS.ruta4.enc.grass.push(['polillux', 22, 25, 10], ['nevulpi', 22, 25, 8], ['hipnotin', 22, 25, 8], ['dronin', 22, 25, 10], ['coralina', 22, 25, 8], ['buhoscar', 23, 26, 8], ['pulpirata', 25, 27, 3]);
+MAPS.ruta5.enc.grass.push(['felinoir', 31, 34, 10], ['volcarnero', 31, 34, 10], ['llamita', 30, 34, 14], ['yetino', 33, 36, 4], ['gargolon', 33, 36, 4], ['nebulon', 36, 36, 1]);
+(function equiposNuevos() {
+  const tr = (map, id) => MAPS[map].npcs.find((n) => n.id === id).trainer;
+  tr('cueva', 'cv1').team.push(['fosilin', 18]);
+  tr('ruta4', 'r4a').team.push(['polillux', 24]);
+  tr('ruta5', 'r5b').team = [['detectivoir', 34], ['espectron', 34], ['serafox', 33]];
+  tr('ruta5', 'r5c').team.push(['aurorix', 35]);
+  TOWER[0].team.push(['reflecton', 46], ['dronazo', 46]);
+  TOWER[2].team.push(['vampirola', 49]);
+  for (let i = 1; i <= 5; i++) MAPS['torre' + i].npcs[0].trainer.team = TOWER[i - 1].team;
+})();
