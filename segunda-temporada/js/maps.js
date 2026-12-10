@@ -668,7 +668,7 @@ MAPS.torre_top.out = { map: 'montaje', x: 20, y: 9 };
 //  EXPANSIÓN: dónde viven las criaturas nuevas y quién las usa
 // =====================================================================
 MAPS.ruta1.enc.grass.push(['tijerito', 3, 5, 10], ['cuyin', 3, 5, 10], ['enchufin', 3, 5, 8], ['hongucho', 3, 5, 8]);
-MAPS.ruta2.enc.grass.push(['bombillin', 9, 12, 10], ['sapotox', 9, 12, 8], ['grajin', 9, 12, 10], ['ukukito', 9, 12, 6], ['chispero', 9, 12, 8], ['sabanita', 10, 12, 5], ['anguilin', 9, 12, 6], ['bufeito', 9, 12, 4], ['inkolin', 9, 12, 5]);
+MAPS.ruta2.enc.grass.push(['bombillin', 9, 12, 10], ['sapotox', 9, 12, 8], ['grajin', 9, 12, 10], ['ukukito', 9, 12, 6], ['chispero', 9, 12, 8], ['sabanita', 10, 12, 5], ['anguilin', 9, 12, 6], ['bufeito', 9, 12, 4], ['inkolin', 9, 12, 5], ['chiunki', 9, 12, 7]);
 MAPS.cueva.enc.cave.push(['huaquito', 15, 18, 14], ['fosilin', 16, 18, 6], ['mukicito', 15, 18, 12], ['velita', 15, 18, 10], ['murcielon', 15, 18, 12], ['garsin', 15, 17, 3]);
 MAPS.ruta4.enc.grass.push(['polillux', 22, 25, 10], ['vicunita', 22, 25, 8], ['chullita', 22, 25, 8], ['dronin', 22, 25, 10], ['lobito', 22, 25, 8], ['buhoscar', 23, 26, 8], ['pulpirata', 25, 27, 3]);
 MAPS.ruta5.enc.grass.push(['felinoir', 31, 34, 10], ['volcarnero', 31, 34, 10], ['llamita', 30, 34, 14], ['kuntur', 33, 36, 3], ['amaru', 35, 36, 2], ['nebulon', 36, 36, 1]);

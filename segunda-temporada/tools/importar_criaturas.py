@@ -39,22 +39,34 @@ def procesar(ruta):
     # color de fondo = el que más se repite en el borde (negro, gris, etc.)
     bordes = np.concatenate([out[0, :, :3], out[-1, :, :3], out[:, 0, :3], out[:, -1, :3]]).astype(int)
     fondo = np.median(bordes, axis=0)
-    osc = (out[:, :, :3].max(2) < 40) | (np.abs(out[:, :, :3].astype(int) - fondo).sum(2) < 60)
+    negro = out[:, :, :3].max(2) < 40  # los huecos encerrados solo se quitan si son negros
+    osc = negro | (np.abs(out[:, :, :3].astype(int) - fondo).sum(2) < 60)
+    # con fondo claro, el contorno oscuro (engrosado 1 píxel) hace de muro para que el
+    # borrado no se meta por huecos del contorno a partes del mismo color que el fondo
+    muro = np.zeros((n, n), bool)
+    if fondo.sum() > 90:
+        lin = out[:, :, :3].max(2) < 70
+        muro = lin.copy()
+        for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)): muro |= np.roll(lin, (dy, dx), (0, 1))
+        muro &= ~lin
     vis = np.zeros((n, n), bool); pila = [(0, i) for i in range(n)] + [(n - 1, i) for i in range(n)] + [(i, 0) for i in range(n)] + [(i, n - 1) for i in range(n)]
     while pila:
         y, x = pila.pop()
-        if not (0 <= y < n and 0 <= x < n) or vis[y, x] or not osc[y, x]: continue
+        if not (0 <= y < n and 0 <= x < n) or vis[y, x] or not osc[y, x] or muro[y, x]: continue
         vis[y, x] = True; out[y, x, 3] = 0
         pila += [(y + 1, x), (y - 1, x), (y, x + 1), (y, x - 1)]
+    for y, x in zip(*np.where(muro & osc & ~negro)):  # el muro que quedó por fuera también es fondo
+        if any(0 <= y + dy < n and 0 <= x + dx < n and vis[y + dy, x + dx] for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+            out[y, x, 3] = 0
     # huecos de fondo encerrados (entre alas y cuerpo): manchas oscuras grandes, no las líneas finas
     for y in range(n):
         for x in range(n):
-            if not osc[y, x] or vis[y, x]: continue
+            if not negro[y, x] or vis[y, x]: continue
             comp, pila = [], [(y, x)]; vis[y, x] = True
             while pila:
                 cy, cx = pila.pop(); comp.append((cy, cx))
                 for ny, nx in ((cy + 1, cx), (cy - 1, cx), (cy, cx + 1), (cy, cx - 1)):
-                    if 0 <= ny < n and 0 <= nx < n and osc[ny, nx] and not vis[ny, nx]:
+                    if 0 <= ny < n and 0 <= nx < n and negro[ny, nx] and not vis[ny, nx]:
                         vis[ny, nx] = True; pila.append((ny, nx))
             ancho = max(c[1] for c in comp) - min(c[1] for c in comp) + 1
             alto = max(c[0] for c in comp) - min(c[0] for c in comp) + 1
