@@ -430,10 +430,14 @@ function drawCreature(id, back = false) {
 const SPR_CACHE = {};
 // Criaturas dibujadas a mano (js/criaturas_usuario.js): frente y espalda reemplazan al dibujo por código
 const USER_MON = {};
+// tamaño en combate de algunas criaturas dibujadas (1 = tal cual); se dibujan abajo al centro
+const ESCALA_USUARIO = { chiunki: 0.5 };
 function userMonCanvas(id, back) {
   const im = USER_MON[id] && USER_MON[id][back ? 'espalda' : 'frente'];
   if (!im) return null;
-  const c = mkCanvas(im.width, im.height); c.getContext('2d').drawImage(im, 0, 0);
+  const e = ESCALA_USUARIO[id] || 1, w = Math.round(im.width * e), h = Math.round(im.height * e);
+  const c = mkCanvas(im.width, im.height), x = c.getContext('2d'); x.imageSmoothingEnabled = false;
+  x.drawImage(im, Math.round((im.width - w) / 2), im.height - h, w, h);
   return c;
 }
 // Tamaño real (para el combate): puede ser más grande que 80 px

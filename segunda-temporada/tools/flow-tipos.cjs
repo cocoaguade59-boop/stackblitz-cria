@@ -3,7 +3,7 @@ module.exports = async (p, key, shot) => {
   console.log(await ev(() => JSON.stringify({
     'Eléctrico vs Medubass (Agua/Eléc)': effMon('electric', SPECIES.medubass),
     'Hielo vs Fosilord (Roca/Dragón)': effMon('ice', SPECIES.fosilord),
-    'Tierra vs Grajín (Sin/Vol)': effMon('ground', SPECIES.grajin),
+    'Tierra vs Chiunki (Nor/Vol)': effMon('ground', SPECIES.chiunki),
     'Lucha vs Espectrón (Fan/Sin)': effMon('fighting', SPECIES.espectron),
     'Agua vs Volcarnero (Fue/Roca)': effMon('water', SPECIES.volcarnero),
     'Planta vs Arrecifa (Agua/Roca)': effMon('plant', SPECIES.arrecifa),

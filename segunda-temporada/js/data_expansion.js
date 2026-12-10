@@ -149,8 +149,6 @@ const NUEVAS = [
   ['huacorretrato', 'Huacorretrato', 'rock', 'psychic', 'penguin', ['#b05830', '#f0c080', '#5a2010'], ['crown'], 0.9, 'd', null, 0, 'Huaco retrato moche. Hace las mismas caras que los de verdad: serio, sonriente y de "ni me hables".'],
   ['fosilin', 'Fosilín', 'rock', 'dragon', 'dragon', ['#c8b088', '#f0e0c0', '#8a7050'], [], 0.6, 'a', 'fosilord', 34, 'Dragoncito fósil que revivieron en un documental. Ahora pide regalías.'],
   ['fosilord', 'Fosilord', 'rock', 'dragon', 'dragon', ['#a89068', '#e8d4b0', '#6a5438'], ['wings', 'spikes'], 1, 'a', null, 0, 'Rey prehistórico. Ruge en mono porque en su época no existía el estéreo.'],
-  ['grajin', 'Grajín', 'dark', 'flying', 'bird', ['#383848', '#686878', '#e8c040'], [], 0.5, 's', 'grajeador', 28, 'Cuervo que roba cosas brillantes del set: lentes, anillos, la dignidad del director.'],
-  ['grajeador', 'Grajeador', 'dark', 'flying', 'bird', ['#282838', '#585868', '#e83838'], ['crest'], 0.8, 'a', null, 0, 'Jefe de una banda de cuervos. Cobra cupo a todos los rodajes del barrio.'],
   ['dronin', 'Dronín', 'steel', 'flying', 'bug', ['#a8b0c0', '#404858', '#58c8f8'], ['camera'], 0.5, 's', 'dronazo', 28, 'Drón bebé. Graba planos aéreos de dos metros de altura. Es lo que hay.'],
   ['dronazo', 'Dronazo', 'steel', 'flying', 'bug', ['#8890a8', '#303848', '#58c8f8'], ['camera', 'glow'], 0.85, 's', null, 0, 'Drón profesional. Se va de largo si no le das batería. Se ofende fácil.'],
   ['polillux', 'Polillux', 'bug', 'psychic', 'bug', ['#d8b8f0', '#604870', '#f8f0a0'], ['glow'], 0.55, 's', 'proyectora', 30, 'Polilla atraída por la luz del proyector. Se sabe todas las películas de memoria.'],
