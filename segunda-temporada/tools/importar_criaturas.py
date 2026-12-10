@@ -20,7 +20,11 @@ def tam_pixel(a):
     base = np.bincount(g).argmax()
     return float(base)
 
-def procesar(ruta):
+# criaturas donde el fondo gris quedó encerrado dentro del dibujo (entre pico y patas, etc.)
+# y hay que quitarlo también; no se usa en todas porque a veces el dibujo tiene ese mismo gris
+QUITAR_FONDO_ENCERRADO = {'tunkinti'}
+
+def procesar(ruta, encerrado=False):
     im = Image.open(ruta).convert('RGBA')
     a = np.asarray(im.convert('RGB')).astype(int)
     h, w, _ = a.shape
@@ -58,6 +62,27 @@ def procesar(ruta):
     for y, x in zip(*np.where(muro & osc & ~negro)):  # el muro que quedó por fuera también es fondo
         if any(0 <= y + dy < n and 0 <= x + dx < n and vis[y + dy, x + dx] for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1))):
             out[y, x, 3] = 0
+    if encerrado:
+        gris = (np.abs(out[:, :, :3].astype(int) - fondo).sum(2) < 60) & ~negro
+        for y in range(n):
+            for x in range(n):
+                if not gris[y, x] or vis[y, x]: continue
+                comp, pila = [], [(y, x)]; vis[y, x] = True
+                while pila:
+                    cy, cx = pila.pop(); comp.append((cy, cx))
+                    for ny, nx in ((cy + 1, cx), (cy - 1, cx), (cy, cx + 1), (cy, cx - 1)):
+                        if 0 <= ny < n and 0 <= nx < n and gris[ny, nx] and not vis[ny, nx]:
+                            vis[ny, nx] = True; pila.append((ny, nx))
+                if len(comp) >= 4:
+                    for cy, cx in comp: out[cy, cx, 3] = 0
+    if encerrado:  # halo grisáceo pegado al borde (mezcla de fondo y dibujo): dos pasadas
+        for _ in range(2):
+            vacio = out[:, :, 3] == 0
+            junto = np.zeros_like(vacio)
+            for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)): junto |= np.roll(vacio, (dy, dx), (0, 1))
+            rgb = out[:, :, :3].astype(int)
+            grisaceo = (rgb.max(2) - rgb.min(2) < 40) & (rgb.max(2) > 60)
+            out[junto & grisaceo & ~vacio, 3] = 0
     # huecos de fondo encerrados (entre alas y cuerpo): manchas oscuras grandes, no las líneas finas
     for y in range(n):
         for x in range(n):
@@ -109,7 +134,7 @@ for nombre in sorted(os.listdir(ORIG)):
     m = re.match(r'(.+)_(frente|espalda)\.(png|jpe?g)$', nombre, re.I)
     if not m: continue
     cid, lado = m.group(1), m.group(2)
-    img, px, n = procesar(os.path.join(ORIG, nombre))
+    img, px, n = procesar(os.path.join(ORIG, nombre), cid in QUITAR_FONDO_ENCERRADO)
     img.save(os.path.join(SAL, f'{cid}_{lado}.png'))
     buf = io.BytesIO(); img.save(buf, 'PNG')
     datos.setdefault(cid, {})[lado] = 'data:image/png;base64,' + base64.b64encode(buf.getvalue()).decode()
