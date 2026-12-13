@@ -188,16 +188,7 @@ const SPECIES = {
   zumbaccino: { n: 'Zumbaccino', t: 'fairy', b: [62, 66, 58, 104], xp: 160, cr: 75, ls: [[24, 'brillomagico'], [29, 'besoamoroso'], [35, 'fuerzalunar']],
     d: 'Tiene una cafetería móvil en la espalda. Te cobra en sonrisas. Y en monedas, también.',
     art: { a: 'hummer', c: ['#30b090', '#e85890', '#a07050'], f: ['cup'], s: 0.84 } },
-  duendecillo: { n: 'Duendecillo', t: 'fairy', b: [58, 66, 58, 80], xp: 140, cr: 90, ls: [[1, 'vientofeerico'], [1, 'malicioso'], [10, 'encanto'], [18, 'besodrenaje'], [26, 'brillomagico'], [34, 'besoamoroso']],
-    d: 'Duende ladrón de calcetines. Solo se lleva uno de cada par. Por puro caos.',
-    art: { a: 'imp', c: ['#68c868', '#f8d0a8', '#d04848'], f: ['hat', 'sock'], s: 0.7 } },
   // ---- DRAGÓN ----
-  wyvernito: { n: 'Wyvernito', t: 'dragon', b: [52, 60, 50, 54], xp: 70, cr: 45, evo: ['wyvernax', 30], ls: [[1, 'aranazo'], [1, 'grunido'], [7, 'dragoaliento'], [14, 'rapido'], [21, 'garradragon'], [26, 'danzadragon']],
-    d: 'Cachorro de wyvern juguetón. Muerde cosas para "probar si son comida". Todo es comida.',
-    art: { a: 'dragon', c: ['#7860d8', '#e8d8a0', '#f8c040'], f: ['wings'], s: 0.62 } },
-  wyvernax: { n: 'Wyvernax', t: 'dragon', b: [86, 100, 80, 88], xp: 250, cr: 45, ls: [[30, 'pulsodragon'], [36, 'colmilloig'], [42, 'cometadraco'], [48, 'escenariesgo']],
-    d: 'Señor de los cielos. Aterriza siempre con pose. Si nadie mira, vuelve a despegar.',
-    art: { a: 'dragon', c: ['#6048c0', '#e0d090', '#f8b030'], f: ['wings', 'horns', 'spikes'], s: 0.92 } },
   longbao: { n: 'Lóngbao', t: 'dragon', b: [70, 76, 66, 70], xp: 165, cr: 60, ls: [[1, 'dragoaliento'], [1, 'ascuas'], [18, 'garradragon'], [25, 'corpulencia'], [32, 'pulsodragon'], [40, 'cometadraco']],
     d: 'Dragón oriental cocinero. Su especialidad es el bao al vapor. El vapor lo hace él.',
     art: { a: 'serpent', c: ['#e84848', '#f8d860', '#f8f8f8'], f: ['whiskers', 'chefhat'], s: 0.9 } },
@@ -234,12 +225,6 @@ const SPECIES = {
   palomaiz: { n: 'Palomaíz', t: 'normal', b: [64, 66, 58, 78], xp: 135, cr: 120, ls: [[14, 'plano'], [20, 'ensayo'], [27, 'golpecuerpo'], [34, 'derribo']],
     d: 'Ahora tiene un balde de canchita como nido. Comparte, pero solo con quien llora en las películas.',
     art: { a: 'bird', c: ['#9c84e0', '#fff4d0', '#e83838'], f: ['popcorn', 'bucket'], s: 0.78 } },
-  rollin: { n: 'Rollín', t: 'normal', b: [46, 44, 46, 50], xp: 52, cr: 255, evo: ['rollazo', 18], ls: [[1, 'placaje'], [1, 'malicioso'], [6, 'rapido'], [12, 'siesta'], [15, 'golpecuerpo']],
-    d: 'Hámster que corre dentro de un rollo de película. Si se detiene, se termina la escena.',
-    art: { a: 'hamster', c: ['#f8c060', '#fff8e8', '#383848'], f: ['reel'], s: 0.55 } },
-  rollazo: { n: 'Rollazo', t: 'normal', b: [78, 70, 72, 58], xp: 150, cr: 110, ls: [[18, 'plano'], [24, 'derribo'], [30, 'ensayo'], [38, 'cortefinal']],
-    d: 'Rueda tan rápido que proyecta películas en las paredes. Casi siempre comedias románticas.',
-    art: { a: 'hamster', c: ['#d8a060', '#f8f0e0', '#383838'], f: ['reel', 'big'], s: 0.78 } },
   serafox: { n: 'Serafox', t: 'normal', b: [72, 80, 70, 96], xp: 180, cr: 30, ls: [[1, 'rapido'], [1, 'encanto'], [20, 'plano'], [28, 'brillomagico'], [36, 'cortefinal'], [44, 'fuerzalunar']],
     d: 'Zorro ángel celestial y travieso. Hace milagros pequeños: encontrar tus llaves, por ejemplo.',
     art: { a: 'fox', c: ['#f8f0e8', '#f8c860', '#80c8f8'], f: ['halo', 'wings'], s: 0.85 } },
@@ -248,9 +233,9 @@ const SPECIES = {
     art: { a: 'fox', c: ['#f8d040', '#f8f8f8', '#e83838'], f: ['ticket', 'crown'], s: 1 } },
 };
 const DEX_ORDER = ['flameye', 'flamcrest', 'inferpavo', 'ajolotin', 'ajolord', 'glaciolote', 'gorilan', 'gorilirico', 'gorilegend',
-  'palomiton', 'palomaiz', 'rollin', 'rollazo', 'hedroca', 'hedroble', 'salamandro', 'alquimero', 'pinguieson', 'pinguichef',
+  'palomiton', 'palomaiz', 'hedroca', 'hedroble', 'salamandro', 'alquimero', 'pinguieson', 'pinguichef',
   'lucierlaga', 'lucilente', 'doblecan', 'dobleriesgo', 'claquetin', 'claqueton', 'medusync', 'medubass', 'zumbaflor', 'zumbaccino',
-  'gusarix', 'crisalmanza', 'wyvernito', 'wyvernax', 'tripodin', 'duendecillo', 'flamigaro', 'espinardo', 'longbao', 'boomguru',
+  'gusarix', 'crisalmanza', 'tripodin', 'flamigaro', 'espinardo', 'longbao', 'boomguru',
   'serafox', 'taquillon'];
 
 // ---------- OBJETOS ----------
@@ -291,7 +276,7 @@ const DIPLOMAS = [
 const xpFor = (lv) => Math.floor(0.8 * lv * lv * lv);
 const STAGE_MUL = (s) => (s >= 0 ? (2 + s) / 2 : 2 / (2 - s));
 // criaturas retiradas del juego: en partidas viejas se convierten en otra
-const SPECIES_RENOMBRADAS = { ukukito: 'okukuma', ukukazo: 'okukuma', grajin: 'chiunki', grajeador: 'chiunki', pulpirata: 'chevipez' };
+const SPECIES_RENOMBRADAS = { ukukito: 'okukuma', ukukazo: 'okukuma', grajin: 'chiunki', grajeador: 'chiunki', pulpirata: 'chevipez', rollin: 'cuyin', rollazo: 'cuyazo', wyvernito: 'garsin', wyvernax: 'garsaw', duendecillo: 'okukuma', sapotox: 'hongucho', sapotoxico: 'hongolor', lobito: 'chevipez', lobazo: 'claqueton', bufeito: 'medusync', bufeo: 'medubass' };
 class Mon {
   constructor(id, lv, o = {}) {
     if (id == null) return; // deserialización

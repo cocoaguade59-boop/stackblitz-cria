@@ -147,9 +147,9 @@ registerMap('ruta1', {
   ],
   links: { s: { to: 'pitch', d: 3 }, n: { to: 'storyboard', d: 4 } },
   signs: [{ x: 8, y: 11, text: 'RUTA 1. Al norte: Villa Storyboard. Aviso: el pasto alto tiene criaturas. Y garrapatas emocionales.' }],
-  enc: { grass: [['palomiton', 2, 5, 30], ['rollin', 2, 5, 28], ['hedroca', 3, 5, 18], ['pinguieson', 3, 5, 12], ['salamandro', 3, 5, 12]] },
+  enc: { grass: [['palomiton', 2, 5, 30], ['cuyin', 2, 5, 28], ['hedroca', 3, 5, 18], ['pinguieson', 3, 5, 12], ['salamandro', 3, 5, 12]] },
   npcs: [
-    { id: 'r1a', look: 'chico', name: 'Novato Tomi', x: 12, y: 24, dir: 'left', trainer: { id: 'r1a', sight: 3, team: [['palomiton', 4], ['rollin', 4]], money: 160, intro: '¡Soy de Brandcut! Bueno, aspirante. Me dejan cargar los cables. Es chamba, igual cuenta, ¿no?', lose: 'Perdí... pero aprendí que los cables pesan menos que la derrota.', after: 'Algún día voy a ser de Brandcut de verdad. Primero aprendo a ganar.' } },
+    { id: 'r1a', look: 'chico', name: 'Novato Tomi', x: 12, y: 24, dir: 'left', trainer: { id: 'r1a', sight: 3, team: [['palomiton', 4], ['cuyin', 4]], money: 160, intro: '¡Soy de Brandcut! Bueno, aspirante. Me dejan cargar los cables. Es chamba, igual cuenta, ¿no?', lose: 'Perdí... pero aprendí que los cables pesan menos que la derrota.', after: 'Algún día voy a ser de Brandcut de verdad. Primero aprendo a ganar.' } },
     { id: 'r1b', look: 'chica', name: 'Rebata Lula', x: 4, y: 12, dir: 'right', trainer: { id: 'r1b', sight: 4, team: [['hedroca', 5], ['pinguieson', 5]], money: 200, intro: '¡Los Rebata venimos a hacer roche! ¡Y a pelear! ¡Y a hacer roche peleando, carajo!', lose: '¡Bueno! ¡Igual hicimos ruido!', after: 'Shhh. Bueno, no: ¡HOLA!' } },
     { id: 'r1c', look: 'chica', name: 'Mora', x: 15, y: 5, dir: 'down', text: 'Para jalar una criatura, primero bájale la vida. Si la duermes o la paralizas, mejor todavía. Así me jaló mi ex a mí, causa. Creo que era una metáfora. Creo.' },
   ],
@@ -305,7 +305,7 @@ registerMap('ruta2', {
   ],
   links: { s: { to: 'storyboard', d: 3 }, n: { to: 'rodaje', d: 3 } },
   signs: [{ x: 7, y: 17, text: 'RUTA 2. Al norte: Cantera Rodaje. "Si no se ensucia, no es rodaje."' }],
-  enc: { grass: [['lucierlaga', 8, 12, 22], ['doblecan', 8, 12, 20], ['claquetin', 9, 12, 18], ['palomiton', 8, 11, 15], ['rollin', 8, 11, 10], ['medusync', 9, 12, 10], ['salamandro', 9, 12, 5]] },
+  enc: { grass: [['lucierlaga', 8, 12, 22], ['doblecan', 8, 12, 20], ['claquetin', 9, 12, 18], ['palomiton', 8, 11, 15], ['cuyin', 8, 11, 10], ['medusync', 9, 12, 10], ['salamandro', 9, 12, 5]] },
   npcs: [
     { id: 'r2a', look: 'chico', name: 'Cronista Juli', x: 10, y: 26, dir: 'left', trainer: { id: 'r2a', sight: 4, team: [['doblecan', 10], ['lucierlaga', 11]], money: 330, intro: '¡Voy a escribir sobre este combate! Título provisorio: "Juli gana".', lose: 'Cambio el título: "Juli aprende".', after: 'Ser cronista es contar lo que pasó, no lo que quería que pasara. Duele.' } },
     { id: 'r2b', look: 'marinero', name: 'Pescador Beto', x: 6, y: 8, dir: 'down', trainer: { id: 'r2b', sight: 2, team: [['pinguieson', 11], ['medusync', 11], ['ajolotin', 10]], money: 360, intro: '¡Picó algo! Ah, no, eres tú. Igual peleamos.', lose: 'Se me escapó el pez más grande: la victoria.', after: 'La paciencia es la mejor carnada.' } },
@@ -408,11 +408,11 @@ registerMap('cueva', {
   ],
   border: 'W',
   links: { s: { to: 'rodaje', d: 0 }, n: { to: 'feria', d: 0 } },
-  enc: { cave: [['salamandro', 15, 18, 22], ['gusarix', 15, 18, 22], ['tripodin', 16, 19, 15], ['claquetin', 15, 18, 18], ['wyvernito', 16, 18, 8], ['doblecan', 15, 18, 15]] },
+  enc: { cave: [['salamandro', 15, 18, 22], ['gusarix', 15, 18, 22], ['tripodin', 16, 19, 15], ['claquetin', 15, 18, 18], ['garsin', 16, 18, 8], ['doblecan', 15, 18, 15]] },
   npcs: [
     { id: 'cv1', look: 'cientifica', name: 'Espeleóloga Mica', x: 8, y: 11, dir: 'right', trainer: { id: 'cv1', sight: 4, team: [['tripodin', 17], ['gusarix', 17]], money: 520, intro: '¡Estoy documentando la cueva! Tú eres parte del documental ahora.', lose: 'Bueno, el documental tiene un giro inesperado.', after: 'Hay cristales que crecen con el calor. Como las amistades. O los hongos.' } },
     { id: 'cv2', look: 'punk', name: 'Rebata Toto', x: 16, y: 16, dir: 'left', trainer: { id: 'cv2', sight: 4, team: [['salamandro', 17], ['doblecan', 18], ['claquetin', 17]], money: 540, intro: '¡¿QUÉ Haces EN MI CUEVA?! Bueno, no es mía. ¡¿QUÉ Haces EN LA CUEVA?!', lose: '¡PERDÍ! (se escucha el eco: perdí, perdí, perdí...)', after: 'El eco me hace sentir acompañado.' } },
-    { id: 'cv3', look: 'obrero', name: 'Minero Paco', x: 3, y: 14, dir: 'right', text: 'Dicen que en esta cueva vive un dragoncito que muerde todo. Si lo encuentras, cuida tus calcetines. Los Duendecillos ya se llevaron uno de cada par.' },
+    { id: 'cv3', look: 'obrero', name: 'Minero Paco', x: 3, y: 14, dir: 'right', text: 'Dicen que en esta cueva vive un dragoncito que muerde todo. Si lo encuentras, cuida tus calcetines. Ya se llevó uno de cada par.' },
   ],
   finds: [{ x: 21, y: 2, item: 'guion' }, { x: 2, y: 13, item: 'cafedoble' }, { x: 4, y: 18, item: 'fragoro', hidden: true }, { x: 21, y: 15, item: 'cristal', n: 3 }, { x: 14, y: 18, item: 'fragmento', hidden: true }],
 });
@@ -524,7 +524,7 @@ registerMap('ruta4', {
   ],
   links: { s: { to: 'feria', d: 3 }, n: { to: 'montaje', d: 3 } },
   signs: [{ x: 12, y: 11, text: 'RUTA 4. Al norte: Prados Montaje. "Lo que no se ve, también cuenta."' }],
-  enc: { grass: [['zumbaflor', 22, 26, 20], ['medusync', 22, 25, 14], ['pinguieson', 22, 25, 12], ['hedroca', 22, 25, 12], ['duendecillo', 23, 26, 14], ['lucierlaga', 22, 25, 14], ['longbao', 24, 27, 6], ['flamigaro', 24, 27, 8]] },
+  enc: { grass: [['zumbaflor', 22, 26, 20], ['medusync', 22, 25, 14], ['pinguieson', 22, 25, 12], ['hedroca', 22, 25, 12], ['okukuma', 23, 26, 14], ['lucierlaga', 22, 25, 14], ['longbao', 24, 27, 6], ['flamigaro', 24, 27, 8]] },
   npcs: [
     { id: 'r4a', look: 'dama', name: 'Pregonera Vale', x: 5, y: 22, dir: 'right', trainer: { id: 'r4a', sight: 4, team: [['zumbaflor', 23], ['medusync', 24]], money: 720, intro: '¡Escuchen, escuchen! ¡Un combate está por empezar! ...Ah, soy yo. ¡Escuchen!', lose: '¡Escuchen! ¡Perdí! Bueno, no escuchen.', after: 'Ser pregonera es decir las noticias. Hoy la noticia eres tú.' } },
     { id: 'r4b', look: 'chico', name: 'Brandcut Nico', x: 13, y: 16, dir: 'left', trainer: { id: 'r4b', sight: 3, team: [['doblecan', 23], ['palomaiz', 24], ['claquetin', 24]], money: 740, intro: '¡Ya soy de Brandcut! Me dieron el gafete. Es de cartón, pero es mío.', lose: 'Primera regla de Brandcut: no hablar de la derrota. Ok, ya hablé.', after: 'Brandcut es la siguiente generación. Inexpertos pero con ganas. Como tú, pero con gafete.' } },
@@ -641,10 +641,10 @@ registerMap('ruta5', {
   links: { s: { to: 'montaje', d: 4 } },
   buildings: [{ x: 2, y: 0, w: 11, h: 7, kind: 'castle', to: 'castillo' }],
   signs: [{ x: 8, y: 14, text: 'RUTA 5. Tramo del Qhapaq Ñan, el gran camino del Inca. Al final: el Castillo Difusión del Rey Navarrete.' }],
-  enc: { grass: [['wyvernito', 30, 34, 14], ['boomguru', 31, 35, 16], ['espinardo', 31, 35, 16], ['tripodin', 31, 34, 14], ['dobleriesgo', 32, 35, 12], ['hedroble', 31, 34, 12], ['serafox', 33, 36, 4], ['flamigaro', 31, 34, 12]] },
+  enc: { grass: [['garsin', 30, 34, 14], ['boomguru', 31, 35, 16], ['espinardo', 31, 35, 16], ['tripodin', 31, 34, 14], ['dobleriesgo', 32, 35, 12], ['hedroble', 31, 34, 12], ['serafox', 33, 36, 4], ['flamigaro', 31, 34, 12]] },
   npcs: [
     { id: 'r5a', look: 'chica', name: 'Veterana CTM Rosa', x: 12, y: 20, dir: 'left', trainer: { id: 'r5a', sight: 4, team: [['glaciolote', 33], ['alquimero', 33]], money: 1100, intro: 'Los CTM somos los veteranos del grupo, causa. Llevamos haciendo esto desde la universidad. A ver qué tienes, chibolo.', lose: 'Bien, bien. Tienes oficio.', after: 'La experiencia no se compra. Se pierde peleando, como ahora.' } },
-    { id: 'r5b', look: 'actor', name: 'Outsider ???', x: 4, y: 12, dir: 'right', trainer: { id: 'r5b', sight: 4, team: [['duendecillo', 33], ['tripodin', 34], ['serafox', 33]], money: 1200, intro: '...No conozco a nadie. Nadie me conoce. Peleemos sin presentarnos.', lose: '...Igual no me presento.', after: 'Los Outsiders no tenemos conexión con nadie. Es tranquilo. A veces, demasiado.' } },
+    { id: 'r5b', look: 'actor', name: 'Outsider ???', x: 4, y: 12, dir: 'right', trainer: { id: 'r5b', sight: 4, team: [['okukuma', 33], ['tripodin', 34], ['serafox', 33]], money: 1200, intro: '...No conozco a nadie. Nadie me conoce. Peleemos sin presentarnos.', lose: '...Igual no me presento.', after: 'Los Outsiders no tenemos conexión con nadie. Es tranquilo. A veces, demasiado.' } },
     { id: 'r5c', look: 'punk', name: 'Monas Fan Club', x: 13, y: 4, dir: 'left', trainer: { id: 'r5c', sight: 3, team: [['zumbaccino', 34], ['medubass', 34], ['lucilente', 35]], money: 1250, intro: '¡Las Monas son inseparables y de alta fidelidad! Yo soy su fan número uno. Y dos. Y tres.', lose: 'Las Monas me van a consolar. En mi imaginación.', after: 'Algún día voy a formar mi propio grupo inseparable. Ya tengo el nombre. Me falta la gente.' } },
     { id: 'gab3', look: 'gabriela', name: 'Gabriela', x: 7, y: 8, dir: 'down', cond: () => !flag('tr_gab3'), talk: () => S.gabriela3() },
   ],
@@ -684,10 +684,10 @@ registerMap('castillo', {
 // =====================================================================
 const TOWER = [
   { name: 'Técnico Fede', look: 'asistente', team: [['tripodin', 45], ['claqueton', 46], ['boomguru', 46]], intro: '¡Probando, probando! Uno, dos... ¡combate!' },
-  { name: 'Las Monas', look: 'dama', team: [['zumbaccino', 47], ['medubass', 47], ['lucilente', 48], ['duendecillo', 47]], intro: 'Somos inseparables y de alta fidelidad. Hoy, de alta fidelidad a la victoria.' },
-  { name: 'Los Rebata', look: 'punk', team: [['espinardo', 48], ['dobleriesgo', 49], ['alquimero', 48], ['wyvernax', 49]], intro: '¡¡¡LOS REBATA EN LA TORRE!!! ¡¡¡QUÉ RUIDO!!!' },
+  { name: 'Las Monas', look: 'dama', team: [['zumbaccino', 47], ['medubass', 47], ['lucilente', 48], ['okukuma', 47]], intro: 'Somos inseparables y de alta fidelidad. Hoy, de alta fidelidad a la victoria.' },
+  { name: 'Los Rebata', look: 'punk', team: [['espinardo', 48], ['dobleriesgo', 49], ['alquimero', 48], ['garsaw', 49]], intro: '¡¡¡LOS REBATA EN LA TORRE!!! ¡¡¡QUÉ RUIDO!!!' },
   { name: 'Los Proas', look: 'viejo', team: [['inferpavo', 50], ['glaciolote', 50], ['gorilegend', 50], ['crisalmanza', 51]], intro: 'Somos los Proas. Malhumorados pero sabios. Hoy, solo malhumorados.' },
-  { name: 'Edison', look: 'edison', team: [['wyvernax', 53], ['serafox', 53], ['claqueton', 53], ['inferpavo', 54], ['glaciolote', 54], ['gorilegend', 55]], intro: 'La Torre P.A. transmite a todo el reino. Lo que pase acá, lo escucha todo el mundo. Así que... ¡que suene bien!' },
+  { name: 'Edison', look: 'edison', team: [['garsaw', 53], ['serafox', 53], ['claqueton', 53], ['inferpavo', 54], ['glaciolote', 54], ['gorilegend', 55]], intro: 'La Torre P.A. transmite a todo el reino. Lo que pase acá, lo escucha todo el mundo. Así que... ¡que suene bien!' },
 ];
 for (let i = 1; i <= 5; i++) {
   const t = TOWER[i - 1];
@@ -712,9 +712,9 @@ MAPS.torre_top.out = { map: 'montaje', x: 20, y: 9 };
 //  EXPANSIÓN: dónde viven las criaturas nuevas y quién las usa
 // =====================================================================
 MAPS.ruta1.enc.grass.push(['tijerito', 3, 5, 10], ['cuyin', 3, 5, 10], ['enchufin', 3, 5, 8], ['hongucho', 3, 5, 8]);
-MAPS.ruta2.enc.grass.push(['bombillin', 9, 12, 10], ['sapotox', 9, 12, 8], ['chispero', 9, 12, 8], ['sabanita', 10, 12, 5], ['anguilin', 9, 12, 6], ['bufeito', 9, 12, 4], ['inkolin', 9, 12, 5], ['chiunki', 9, 12, 7], ['mturila', 9, 12, 8]);
+MAPS.ruta2.enc.grass.push(['bombillin', 9, 12, 10], ['hongucho', 9, 12, 8], ['chispero', 9, 12, 8], ['sabanita', 10, 12, 5], ['anguilin', 9, 12, 6], ['medusync', 9, 12, 4], ['inkolin', 9, 12, 5], ['chiunki', 9, 12, 7], ['mturila', 9, 12, 8]);
 MAPS.cueva.enc.cave.push(['huaquito', 15, 18, 14], ['fosilin', 16, 18, 6], ['mukicito', 15, 18, 12], ['velita', 15, 18, 10], ['murcielon', 15, 18, 12], ['garsin', 15, 17, 3]);
-MAPS.ruta4.enc.grass.push(['polillux', 22, 25, 10], ['vicunita', 22, 25, 8], ['chullita', 22, 25, 8], ['dronin', 22, 25, 10], ['lobito', 22, 25, 8], ['buhoscar', 23, 26, 8], ['chevipez', 25, 27, 3], ['okukuma', 24, 27, 3], ['tsurusula', 23, 26, 5]);
+MAPS.ruta4.enc.grass.push(['polillux', 22, 25, 10], ['vicunita', 22, 25, 8], ['chullita', 22, 25, 8], ['dronin', 22, 25, 10], ['chevipez', 22, 25, 8], ['buhoscar', 23, 26, 8], ['chevipez', 25, 27, 3], ['okukuma', 24, 27, 3], ['tsurusula', 23, 26, 5]);
 MAPS.ruta5.enc.grass.push(['felinoir', 31, 34, 10], ['volcarnero', 31, 34, 10], ['llamita', 30, 34, 14], ['kuntur', 33, 36, 3], ['amaru', 35, 36, 2], ['nebulon', 36, 36, 1]);
 (function equiposNuevos() {
   const tr = (map, id) => MAPS[map].npcs.find((n) => n.id === id).trainer;

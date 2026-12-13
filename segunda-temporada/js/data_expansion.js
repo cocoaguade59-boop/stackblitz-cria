@@ -120,7 +120,7 @@ const RETIPO = {
   taquillon: 'psychic', dobleriesgo: 'dark', tripodin: 'bug', hedroble: 'ground', claqueton: 'rock', rollazo: 'steel',
 };
 for (const [id, t2] of Object.entries(RETIPO)) {
-  const sp = SPECIES[id]; sp.t2 = t2;
+  const sp = SPECIES[id]; if (!sp) continue; sp.t2 = t2;
   const B = TYPE_POOL[t2], base = sp.ls.length ? sp.ls[sp.ls.length - 1][0] : 20;
   // aprenden también ataques de su tipo nuevo
   sp.ls.push([Math.max(8, base - 6), B[1]], [base + 6, B[2]]);
@@ -153,8 +153,6 @@ const NUEVAS = [
   ['proyectora', 'Proyectora', 'bug', 'psychic', 'bug', ['#c098e8', '#503860', '#ffffff'], ['glow', 'camera'], 0.9, 'a', null, 0, 'Sus alas proyectan los sueños ajenos. Mejor no ver los de Dan.'],
   ['tijerito', 'Tijerito', 'bug', null, 'roo', ['#6aa040', '#e8f0c0', '#c83838'], ['scissors'], 0.55, 's', 'danzatijera', 26, 'Escarabajo que baila con tijeras. Hace clic-clic-clic al ritmo del violín. Los peluqueros lo respetan.'],
   ['danzatijera', 'Danzatijera', 'bug', 'fighting', 'roo', ['#4a8030', '#f0e8b0', '#c83838'], ['scissors'], 0.9, 'a', null, 0, 'Danzante de tijeras de los Andes. Sus saltos desafían la gravedad y su paciencia desafía a cualquiera.'],
-  ['sapotox', 'Sapotóx', 'poison', 'water', 'axolotl', ['#9868c8', '#e0d0f0', '#58d058'], [], 0.55, 't', 'sapotoxico', 28, 'Sapito morado que suda veneno cuando se pone nervioso. O sea, siempre.'],
-  ['sapotoxico', 'Sapotóxico', 'poison', 'water', 'axolotl', ['#7848b0', '#d0c0e8', '#48c048'], ['crown'], 0.9, 'a', null, 0, 'Rey de la ciénaga. Su corona es de hongos. Huele a domingo de lluvia.'],
   ['hongucho', 'Hongucho', 'poison', 'plant', 'apple', ['#d84868', '#f8f0e0', '#f8f8f8'], [], 0.55, 't', 'hongolor', 26, 'Hongo con lunares que habla bajito. Dice que no es tóxico, que es incomprendido.'],
   ['hongolor', 'Hongolor', 'poison', 'plant', 'apple', ['#b83058', '#f0e8d8', '#f8f8f8'], ['knight'], 0.85, 'd', null, 0, 'Hongo caballero. Defiende el bosque con esporas y con mucho drama.'],
   ['chullita', 'Chullita', 'psychic', null, 'imp', ['#58a050', '#f0d0a8', '#a05030'], ['hat'], 0.55, 's', 'chullachaqui', 30, 'Duendecito de la selva con un pie distinto al otro. Se disfraza de tus patas para que lo sigas. No lo sigas.'],
@@ -171,23 +169,19 @@ const NUEVAS = [
   ['vampirola', 'Vampirola', 'dark', 'flying', 'dragon', ['#302840', '#605070', '#e82848'], ['wings', 'horns'], 0.9, 'a', null, 0, 'Diva de la noche. Duerme de cabeza y se despierta de malas.'],
   ['volcarnero', 'Volcarnero', 'fire', 'rock', 'goat', ['#a05040', '#f8a040', '#504040'], ['horns'], 0.6, 't', 'magmuflon', 32, 'Carnero con lava en la lana. No lo esquiles. En serio.'],
   ['magmuflon', 'Magmuflón', 'fire', 'rock', 'goat', ['#803828', '#f88030', '#403030'], ['horns', 'mohawk'], 0.9, 'a', null, 0, 'Volcán con cuernos. Cuando se enoja, el ambiente se pone caliente.'],
-  ['lobito', 'Lobito', 'water', null, 'axolotl', ['#8a6440', '#d8c0a0', '#303030'], [], 0.6, 't', 'lobazo', 30, 'Lobito marino del Callao. Se echa en las boyas a tomar sol y le ladra a los pescadores por pura conchudez.'],
-  ['lobazo', 'Lobazo', 'water', 'fighting', 'axolotl', ['#6a4a2c', '#c8b090', '#202020'], ['mustache'], 0.95, 't', null, 0, 'Lobo marino jefe del muelle. Defiende su boya como si fuera su jato. Porque es su jato.'],
   ['llamita', 'Llamita', 'normal', null, 'goat', ['#f8f0e0', '#c86048', '#e8c040'], [], 0.6, 't', 'alpacon', 30, 'Llama del Qhapaq Ñan. Escupe a quien no la saluda. Así son las reglas.'],
   ['alpacon', 'Alpacón', 'normal', 'fairy', 'goat', ['#fff8f0', '#e870a0', '#f0c040'], [], 0.9, 't', null, 0, 'Alpaca esponjosa. Su lana es tan suave que el Rey la usa de almohada.'],
   ['kuntur', 'Kúntur', 'flying', 'psychic', 'bird', ['#202028', '#f8f8f8', '#e85848'], ['crest'], 0.95, 'a', null, 0, 'Cóndor mensajero de los apus. Lleva los deseos de la gente hasta las montañas. Los tuyos también, si son sinceros.'],
   ['amaru', 'Amaru', 'dragon', 'water', 'serpent', ['#3aa078', '#f0d060', '#e84848'], ['whiskers'], 1, 'a', null, 0, 'Serpiente sagrada entre dos mundos. Cuando se mueve bajo tierra, los ríos cambian de rumbo. Respétala y te trae lluvia.'],
   ['anguilin', 'Anguilín', 'electric', 'water', 'serpent', ['#5a7090', '#f0e060', '#f8f8a0'], ['whiskers'], 0.6, 's', 'anguilazo', 30, 'Anguila del Amazonas. Da toquecitos de cariño. Los toquecitos son de trescientos voltios.'],
   ['anguilazo', 'Anguilazo', 'electric', 'water', 'serpent', ['#3a5070', '#f8e040', '#ffffff'], ['whiskers'], 0.95, 'a', null, 0, 'Cuando se enoja, se va la luz en toda la feria. Siempre le echan la culpa al generador.'],
-  ['bufeito', 'Bufeíto', 'water', 'fairy', 'axolotl', ['#f8a8c8', '#fff0f6', '#e870a8'], [], 0.6, 's', 'bufeo', 32, 'Delfincito rosado del río. Le sonríe a todos. Dicen que de noche se pone sombrero y se va a las fiestas.'],
-  ['bufeo', 'Bufeo Colorado', 'water', 'psychic', 'axolotl', ['#f088b0', '#ffe8f0', '#d05090'], ['mustache'], 0.95, 'a', null, 0, 'Delfín rosado de las leyendas amazónicas: se transforma en un galán de sombrero blanco y enamora a medio pueblo. Mejor no le aceptes un baile.'],
   ['garsin', 'Garsín', 'dragon', null, 'dragon', ['#4a4a58', '#d83850', '#f0c030'], [], 0.6, 'a', 'garsaw', 24, 'Dragoncito gris que se cree enorme. Abre las alas frente al espejo y ruge bajito para no despertar a nadie.'],
   ['garsaw', 'Garsaw', 'dragon', 'flying', 'dragon', ['#3c3c4a', '#d83850', '#f0c030'], ['wings', 'spikes'], 0.85, 'a', 'garsawx', 48, 'Ya le salieron púas en las alas. Vuela de noche sobre los sets y se lleva los reflectores que brillan mucho.'],
   ['garsawx', 'Garsawx', 'dragon', 'flying', 'dragon', ['#3c3c4a', '#d83850', '#f0c030'], ['wings', 'spikes', 'horns'], 1, 'a', null, 0, 'Dragón de las tormentas, con alas como sierras. Lo dibujó Alonso, y desde entonces nadie lo ha podido alcanzar en el cielo.'],
   ['inkolin', 'Runanka', 'plant', 'electric', 'jelly', ['#f0c020', '#2848c0', '#e8f0f0'], [], 0.6, 's', null, 0, 'Botellita de la bebida dorada del Perú. Sus burbujas dan toques eléctricos y su chorro riega las chacras. Combina con todo, sobre todo con un buen cebiche.'],
   ['chiunki', 'Chiunki', 'normal', 'flying', 'bird', ['#d06850', '#c0bcb8', '#f0a040'], [], 0.55, 'd', 'tunkinti', 21, 'Pichón de gallito de las rocas. Es asustadizo y llora cuando se separa de su mamá, pero su huevo de piedra lo protege hasta que madura.'],
   ['tunkinti', 'Tunkinti', 'fire', 'flying', 'bird', ['#d83828', '#282830', '#f0c020'], [], 1, 'a', null, 0, 'Gallito de las rocas macho, ya adulto. Su cresta arde como el sol del amanecer en la selva alta y baila en las peñas para impresionar. Nadie le dice que no.'],
-  ['tunkintih', 'Tunkinti', 'rock', 'flying', 'bird', ['#c8a068', '#302c30', '#58c8d8'], [], 1, 'd', null, 0, 'Gallito de las rocas hembra. Sus plumas pardas la esconden entre las peñas, donde construye su nido de barro. Cuida a sus pichones con garras de piedra y una mirada que no perdona.'],
+  ['tunkintih', 'Tunkilla', 'rock', 'flying', 'bird', ['#c8a068', '#302c30', '#58c8d8'], [], 1, 'd', null, 0, 'Gallito de las rocas hembra. Sus plumas pardas la esconden entre las peñas, donde construye su nido de barro. Cuida a sus pichones con garras de piedra y una mirada que no perdona.'],
   ['chevipez', 'Chevipez', 'water', 'plant', 'jelly', ['#f090a8', '#90d040', '#e86830'], [], 0.6, 't', null, 0, 'Pececito de cebiche fresquito: cuerpo de pescado, rodajita de camote y su limón de compañero. Dicen que su jugo es leche de tigre y que levanta a cualquiera después de una noche larga.'],
   ['mturila', 'Mturila', 'bug', null, 'bug', ['#3a2c40', '#d850b8', '#a83868'], [], 0.55, 's', 'tsurusula', 12, 'Pasa sus días puliendo sus garras y acumulando azúcares en su gáster. Aprendió a detectar el aroma de los Runanka, y donde hay uno, aparece una fila entera de Mturila.'],
   ['tsurusula', 'Tsurusula', 'bug', 'poison', 'bug', ['#3a2c40', '#e050c0', '#f0a070'], [], 0.8, 's', 'ginsorula', 25, 'Ágil y territorial. El veneno de su gáster ya está activo, así que no necesita robar para crecer: ahora pelea contra otros bichos por el liderazgo de la colonia.'],

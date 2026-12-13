@@ -7,7 +7,7 @@ module.exports = async (p, key, shot) => {
     'Lucha vs Espectrón (Fan/Sin)': effMon('fighting', SPECIES.espectron),
     'Agua vs Volcarnero (Fue/Roca)': effMon('water', SPECIES.volcarnero),
   })));
-  await ev(() => { Scenes.stack.length = 0; G = newGameState('Sol', 'p_pony'); Object.assign(G.flags, { intro: 1, starter: 1 }); G.party = [new Mon('sapotoxico', 40, { moves: ['toxico', 'bombalodo', 'surf', 'refugio'] })]; WORLD = new World(); Scenes.push(WORLD); linkInteriors(); WORLD.load('ruta5', 7, 12, 'up'); Fade.a = 0; WORLD.lock++; doBattle({ wild: new Mon('alpacon', 34), bg: 'andes' }).then(() => WORLD.lock--); });
+  await ev(() => { Scenes.stack.length = 0; G = newGameState('Sol', 'p_pony'); Object.assign(G.flags, { intro: 1, starter: 1 }); G.party = [new Mon('hongolor', 40, { moves: ['toxico', 'bombalodo', 'surf', 'refugio'] })]; WORLD = new World(); Scenes.push(WORLD); linkInteriors(); WORLD.load('ruta5', 7, 12, 'up'); Fade.a = 0; WORLD.lock++; doBattle({ wild: new Mon('alpacon', 34), bg: 'andes' }).then(() => WORLD.lock--); });
   let n = 0, envenenado = false, capt = false;
   await drive(async (s) => {
     if (s.inBattle && s.mode === 'cmd') { n++; if (n === 1) { await p.waitForTimeout(300); await shot('tipos-batalla'); } return 'KeyZ'; }

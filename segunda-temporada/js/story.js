@@ -492,7 +492,7 @@ const S = {
     if (flag('tr_dante')) return say(POST() ? 'El infierno se apagó. No del todo... pero las llamas son más pequeñas ahora.' : pick(['La vida trae dolor, pero también sabiduría. Hay que seguir caminando.', 'André es el hombre más guapo que he conocido. Lo respeto muchísimo. Y lo extraño.']), 'Dante');
     await say(['Vivo un infierno, causa... pero sigo adelante. Eso es lo que importa.', 'El infierno me enseñó a pelear. ¿Quieres aprender lo mismo?'], 'Dante');
     if ((await ask('¿Combates con Dante?', ['Sí', 'Ahora no'])) !== 0) return say('Ya, cuando estés listo. El fuego espera.', 'Dante');
-    const won = await trainerBattle({ def: { trainer: { id: 'dante', name: 'Dante', team: [['salamandro', 17], ['wyvernito', 17], ['espinardo', 18]], money: 900, intro: 'Que arda.', lose: 'Ardió. Bien. Duele, pero bien.' } }, look: 'dante' });
+    const won = await trainerBattle({ def: { trainer: { id: 'dante', name: 'Dante', team: [['salamandro', 17], ['garsin', 17], ['espinardo', 18]], money: 900, intro: 'Que arda.', lose: 'Ardió. Bien. Duele, pero bien.' } }, look: 'dante' });
     if (won) { await say('Toma. Para cuando todo queme demasiado.', 'Dante'); await giveItem('tecito', 3); }
   },
   async gonchi() {
@@ -512,7 +512,7 @@ const S = {
     const h = G.flags.luchitoHits || 0;
     if (h < 3) return say('Llevas ' + h + ' de 3 golpes superefectivos en mi cuaderno. ¡Sigue! Agua contra Fuego, Fuego contra Planta, Planta contra Agua... ¡Hada contra Dragón!', 'Luchito');
     await say(['¡Tres golpes superefectivos! ¡Está todo documentado! Qué crónica más bacán, carajo.', 'Ahora la escena final: tú contra mí.'], 'Luchito');
-    const won = await trainerBattle({ def: { trainer: leader({ id: 'luchito', name: 'Luchito', team: [['doblecan', 16], ['claquetin', 16], ['wyvernito', 17], ['lucierlaga', 18]], money: 1800, bg: 'stage', intro: '¡Que la cámara no se detenga!', lose: '¡Y... corte! Me ganaste. Esto va en la portada.' }) }, look: 'luchito' });
+    const won = await trainerBattle({ def: { trainer: leader({ id: 'luchito', name: 'Luchito', team: [['doblecan', 16], ['claquetin', 16], ['garsin', 17], ['lucierlaga', 18]], money: 1800, bg: 'stage', intro: '¡Que la cámara no se detenga!', lose: '¡Y... corte! Me ganaste. Esto va en la portada.' }) }, look: 'luchito' });
     if (!won) return;
     setFlag('dip_docu'); sfx('caught');
     await say('El diploma Documental es tuyo. El capataz ya no te va a cerrar el paso a la Cueva Volcánica. Y toma esto: un Guion Inédito. Sube un nivel. Contiene spoilers.', 'Luchito');
@@ -531,12 +531,12 @@ const S = {
     setFlag('metPachi');
     const L = clamp(maxLv(), 8, 60);
     const shows = [
-      { n: 'El Guía Entusiasta', who: 'Alessandro', look: 'alessandro', team: [['palomaiz', L - 1], ['zumbaflor', L - 1], ['rollazo', L]] },
+      { n: 'El Guía Entusiasta', who: 'Alessandro', look: 'alessandro', team: [['palomaiz', L - 1], ['zumbaflor', L - 1], ['cuyazo', L]] },
       { n: 'Equilibrio', who: 'Tamara', look: 'tamara', team: [['hedroble', L - 1], ['alquimero', L - 1], ['pinguichef', L]] },
-      { n: 'El Infierno', who: 'Dante', look: 'dante', team: [['alquimero', L], ['wyvernito', L], ['espinardo', L]] },
-      { n: 'Hermanos de Escena', who: 'Pachi', look: 'pachi', team: [['longbao', L], ['duendecillo', L], ['flamigaro', L + 1]] },
+      { n: 'El Infierno', who: 'Dante', look: 'dante', team: [['alquimero', L], ['garsin', L], ['espinardo', L]] },
+      { n: 'Hermanos de Escena', who: 'Pachi', look: 'pachi', team: [['longbao', L], ['okukuma', L], ['flamigaro', L + 1]] },
     ];
-    if (POST()) shows.push({ n: 'El Rey sin Corona', who: 'André', look: 'andre', team: [['wyvernax', L + 1], ['claqueton', L + 1], ['serafox', L + 2]] });
+    if (POST()) shows.push({ n: 'El Rey sin Corona', who: 'André', look: 'andre', team: [['garsaw', L + 1], ['claqueton', L + 1], ['serafox', L + 2]] });
     await say('¡Bienvenido al Teatro de la Feria! Elige una función. Al terminar, tu equipo queda como nuevo.', 'Pachi');
     const i = await listMenu({ title: 'CARTELERA', items: shows.map((s) => ({ label: s.n, sub: s.who.slice(0, 9) })) });
     if (i < 0) return say('¡La función sigue cuando quieras, pe!', 'Pachi');
@@ -589,7 +589,7 @@ const S = {
       sfx('right');
     }
     await say(['¡Cinco de cinco! Me emocioné. Hacía tiempo que nadie aprobaba sin plagiarse.', 'Ahora, la parte práctica. ¡Clase de combate!'], 'Andrea');
-    const won = await trainerBattle({ def: { trainer: leader({ id: 'andrea', name: 'Andrea', team: [['zumbaflor', 23], ['medusync', 23], ['lucilente', 24], ['duendecillo', 25]], money: 2600, bg: 'stage', intro: '¡Abran sus cuadernos! Tema de hoy: tu derrota.', lose: 'Diez. Te pongo un diez. Y una estrellita.' }) }, look: 'andrea' });
+    const won = await trainerBattle({ def: { trainer: leader({ id: 'andrea', name: 'Andrea', team: [['zumbaflor', 23], ['medusync', 23], ['lucilente', 24], ['okukuma', 25]], money: 2600, bg: 'stage', intro: '¡Abran sus cuadernos! Tema de hoy: tu derrota.', lose: 'Diez. Te pongo un diez. Y una estrellita.' }) }, look: 'andrea' });
     if (!won) return;
     setFlag('dip_ficcion'); sfx('caught');
     await say('Diploma de Ficción. Te lo ganaste, pe. La salida al norte está libre. Y esto es para tu cartuchera: un Cristal Estelar. Funciona mejor que los comunes.', 'Andrea');
@@ -606,7 +606,7 @@ const S = {
     const txts = [
       ['Psst, oe... ¿Sabes que Alessandro y Gabriela comparten cepillo de dientes?', 'No, mentira. Comparten taza. Es casi lo mismo. Bueno, no. Pero es tierno.'],
       ['¿Sabías que Luchito le escribe poemas a alguien de la Feria?', 'Los firma "Admirador Superefectivo". Rima "amor" con "cronista". No rima. Pero él insiste.'],
-      ['¡Asu! ¡Vi al Rey Navarrete por la ventana del castillo!', '¡Duerme con un peluche de Wyvernito! ¡Se llama "Señor Mordiscos"! ¡No le digas que te dije!'],
+      ['¡Asu! ¡Vi al Rey Navarrete por la ventana del castillo!', '¡Duerme con un peluche de Garsín! ¡Se llama "Señor Mordiscos"! ¡No le digas que te dije!'],
     ];
     await say(txts[n - 1]);
     setFlag('chisme' + n); sfx('item');
@@ -650,7 +650,7 @@ const S = {
         'Y una persona puede ser de varios grupos a la vez. Como la vida misma.'], 'Oscar');
     }
     if (!flag('tr_oscar')) {
-      if ((await ask('Los hechos hablan. Mis criaturas también. ¿Combatimos?', ['Sí', 'No'], 'Oscar')) === 0) return trainerBattle({ def: { trainer: { id: 'oscar', name: 'Oscar', team: [['hedroble', 29], ['ajolord', 29], ['wyvernito', 30]], money: 1500, intro: '¡Los hechos hablan!', lose: 'Queda registrado.' } }, look: 'oscar' });
+      if ((await ask('Los hechos hablan. Mis criaturas también. ¿Combatimos?', ['Sí', 'No'], 'Oscar')) === 0) return trainerBattle({ def: { trainer: { id: 'oscar', name: 'Oscar', team: [['hedroble', 29], ['ajolord', 29], ['garsin', 30]], money: 1500, intro: '¡Los hechos hablan!', lose: 'Queda registrado.' } }, look: 'oscar' });
     }
     return say(['Conocíamos a Manuel... Tenía la voz rasposa. Quería ser comentarista.', 'Se fue. Pero lo recordamos. Contar sus historias es una forma de que siga acá.'], 'Oscar');
   },
@@ -711,7 +711,7 @@ const S = {
     await say(pick([['Cuando llegamos no sabíamos ni sembrar maíz. La gente de los prados nos enseñó, con paciencia.', 'Ahora yo les enseño a tocar el tambor. Mal, pero con ganas.'], ['La casaca roja da calor en verano. Nina me hizo un sombrero de fibras. No es reglamentario. Es mucho mejor.'], ['Mi capitán es Dan. Bueno, capitán... Dirige el pueblo, la banda y los chismes. Más que nada los chismes.']]), 'Cabo Tomás');
   },
   async nina() {
-    await say(pick([['Los de casaca roja hablan raro y comen raro.', 'Pero el invierno de la gran helada compartieron su pan con nosotros. Y nosotros nuestra leña. Así se arman las familias.'], ['Acá nadie es de afuera: o siembras, o cocinas, o cuentas historias junto al fuego. Yo hago las tres.'], ['Tomás toca el tambor todas las mañanas. Le dije que suena como un Rollín cayéndose por la escalera. Se puso contento. No entendió.']]), 'Nina');
+    await say(pick([['Los de casaca roja hablan raro y comen raro.', 'Pero el invierno de la gran helada compartieron su pan con nosotros. Y nosotros nuestra leña. Así se arman las familias.'], ['Acá nadie es de afuera: o siembras, o cocinas, o cuentas historias junto al fuego. Yo hago las tres.'], ['Tomás toca el tambor todas las mañanas. Le dije que suena como un Cuyín cayéndose por la escalera. Se puso contento. No entendió.']]), 'Nina');
   },
   // ---------- CASTILLO ----------
   async andreCastle() {
@@ -726,21 +726,21 @@ const S = {
     if (flag('tr_yam')) return say('¡¡¡YA TIENES LA LLAVE, CAUSA!!! ¡¡¡LA PUERTA ESTÁ AL NORTE!!! ¡¡¡SALUDOS AL REY!!!', 'Yam');
     await say(['¡¡¡ALTO AHÍ!!! ¡¡¡Soy Yam, la guardiana!!! ¡¡¡Tengo la LLAVE del Rey!!!', '¿¡¡Crees poder QUITÁRMELA?!! ¡¡¡NADIE PASA A VER AL REY SIN VENCERME PRIMERO!!!'], 'Yam');
     if (flag('tr_chrys')) await say('¿¡Chrys te mandó saludos!? ¡¡¡QUÉ TIERNA!!! ¡¡¡IGUAL TE VOY A DESTRUIR!!!', 'Yam');
-    const won = await trainerBattle({ def: { trainer: { id: 'yam', name: 'Yam', team: [['inferpavo', 39], ['espinardo', 39], ['wyvernax', 40]], money: 3500, bg: 'castle', intro: '¡¡¡EN GUARDIA!!!', lose: '¡¡¡MAGNÍFICO!!! ¡¡¡PERDÍ Y ME ENCANTA!!!' } }, look: 'yam' });
+    const won = await trainerBattle({ def: { trainer: { id: 'yam', name: 'Yam', team: [['inferpavo', 39], ['espinardo', 39], ['garsaw', 40]], money: 3500, bg: 'castle', intro: '¡¡¡EN GUARDIA!!!', lose: '¡¡¡MAGNÍFICO!!! ¡¡¡PERDÍ Y ME ENCANTA!!!' } }, look: 'yam' });
     if (won) { await say('¡¡¡Toma LA LLAVE!!! ¡¡¡LA PUERTA DEL TRONO ESTÁ AL NORTE!!! ¡¡¡NO LA PIERDAS!!!', 'Yam'); await giveItem('llave'); }
   },
   async rey() {
     if (POST()) {
       if (!flag('reyRematch')) {
         if ((await ask('Ah. Tú de nuevo. Ya no bostezo cuando te veo. ¿Revancha? Esta vez sin contenerme.', ['Revancha', 'Otro día'], 'Rey Navarrete')) !== 0) return;
-        const won = await trainerBattle({ def: { trainer: { id: 'reyre', name: 'Rey Navarrete', boss: true, team: [['claqueton', 55], ['lucilente', 55], ['dobleriesgo', 55], ['glaciolote', 56], ['inferpavo', 56], ['wyvernax', 58]], money: 9000, bg: 'castle', intro: 'Esta vez, sin bostezos.', lose: 'Bien. Muy bien. El reino está en buenas manos. Las tuyas, y las de mi aprendiz.' } }, look: 'rey' });
+        const won = await trainerBattle({ def: { trainer: { id: 'reyre', name: 'Rey Navarrete', boss: true, team: [['claqueton', 55], ['lucilente', 55], ['dobleriesgo', 55], ['glaciolote', 56], ['inferpavo', 56], ['garsaw', 58]], money: 9000, bg: 'castle', intro: 'Esta vez, sin bostezos.', lose: 'Bien. Muy bien. El reino está en buenas manos. Las tuyas, y las de mi aprendiz.' } }, look: 'rey' });
         if (won) setFlag('reyRematch');
         return;
       }
       return say('Gabriela entrena duro. Dice que algún día te gana. Yo le digo que primero me gane a mí. Todavía no me gana. Pero falta poco.', 'Rey Navarrete');
     }
     await say(['...Ah. Otro retador.', '*bostezo* ...Ya, ya. Pasa, pues.', 'Cuatro diplomas, la llave de Yam, André vencido... Supongo que sí. Que empiece.'], 'Rey Navarrete');
-    const won = await trainerBattle({ def: { trainer: { id: 'rey', name: 'Rey Navarrete', boss: true, team: [['claqueton', 40], ['lucilente', 40], ['dobleriesgo', 41], ['glaciolote', 41], ['wyvernax', 43]], money: 10000, bg: 'castle', intro: 'Mostrame algo que no haya visto.', lose: '...' } }, look: 'rey' });
+    const won = await trainerBattle({ def: { trainer: { id: 'rey', name: 'Rey Navarrete', boss: true, team: [['claqueton', 40], ['lucilente', 40], ['dobleriesgo', 41], ['glaciolote', 41], ['garsaw', 43]], money: 10000, bg: 'castle', intro: 'Mostrame algo que no haya visto.', lose: '...' } }, look: 'rey' });
     if (!won) return;
     await say(['...', 'Hacía años que no perdía. Me había olvidado de cómo se siente.', 'Se siente... bien. Raro, pero bien. Como despertarse de una siesta larguísima.'], 'Rey Navarrete');
     // Gabriela entra
@@ -773,9 +773,9 @@ const S = {
   // ---------- POST-JUEGO ----------
   async edison() {
     const pairs = [
-      { id: 'p1', n: 'Alessandro y Gabriela', looks: ['alessandro', 'gabriela2'], team: [['zumbaccino', 48], ['rollazo', 47], ['palomaiz', 47], ['inferpavo', 50]] },
-      { id: 'p2', n: 'Pachi y André', looks: ['pachi', 'andre'], team: [['longbao', 49], ['duendecillo', 48], ['dobleriesgo', 49], ['crisalmanza', 50]] },
-      { id: 'p3', n: 'Oscar y Piero', looks: ['oscar', 'piero'], team: [['hedroble', 49], ['glaciolote', 50], ['medubass', 49], ['wyvernax', 50]] },
+      { id: 'p1', n: 'Alessandro y Gabriela', looks: ['alessandro', 'gabriela2'], team: [['zumbaccino', 48], ['cuyazo', 47], ['palomaiz', 47], ['inferpavo', 50]] },
+      { id: 'p2', n: 'Pachi y André', looks: ['pachi', 'andre'], team: [['longbao', 49], ['okukuma', 48], ['dobleriesgo', 49], ['crisalmanza', 50]] },
+      { id: 'p3', n: 'Oscar y Piero', looks: ['oscar', 'piero'], team: [['hedroble', 49], ['glaciolote', 50], ['medubass', 49], ['garsaw', 50]] },
       { id: 'p4', n: 'Tamara y Luchito', looks: ['tamara', 'luchito'], team: [['alquimero', 50], ['claqueton', 50], ['lucilente', 50], ['dobleriesgo', 51]] },
       { id: 'p5', n: 'Andrea y Dan', looks: ['andrea', 'dan'], team: [['zumbaccino', 51], ['boomguru', 51], ['medubass', 51], ['espinardo', 52]] },
     ];
