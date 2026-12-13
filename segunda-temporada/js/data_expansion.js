@@ -192,7 +192,8 @@ const NUEVAS = [
   ['tunkintih', 'Tunkinti', 'rock', 'flying', 'bird', ['#c8a068', '#302c30', '#58c8d8'], [], 1, 'd', null, 0, 'Gallito de las rocas hembra. Sus plumas pardas la esconden entre las peñas, donde construye su nido de barro. Cuida a sus pichones con garras de piedra y una mirada que no perdona.'],
   ['chevipez', 'Chevipez', 'water', 'plant', 'jelly', ['#f090a8', '#90d040', '#e86830'], [], 0.6, 't', null, 0, 'Pececito de cebiche fresquito: cuerpo de pescado, rodajita de camote y su limón de compañero. Dicen que su jugo es leche de tigre y que levanta a cualquiera después de una noche larga.'],
   ['mturila', 'Mturila', 'bug', null, 'bug', ['#3a2c40', '#d850b8', '#a83868'], [], 0.55, 's', 'tsurusula', 12, 'Pasa sus días puliendo sus garras y acumulando azúcares en su gáster. Aprendió a detectar el aroma de los Runanka, y donde hay uno, aparece una fila entera de Mturila.'],
-  ['tsurusula', 'Tsurusula', 'bug', 'poison', 'bug', ['#3a2c40', '#e050c0', '#f0a070'], [], 0.8, 's', null, 0, 'Ágil y territorial. El veneno de su gáster ya está activo, así que no necesita robar para crecer: ahora pelea contra otros bichos por el liderazgo de la colonia.'],
+  ['tsurusula', 'Tsurusula', 'bug', 'poison', 'bug', ['#3a2c40', '#e050c0', '#f0a070'], [], 0.8, 's', 'ginsorula', 25, 'Ágil y territorial. El veneno de su gáster ya está activo, así que no necesita robar para crecer: ahora pelea contra otros bichos por el liderazgo de la colonia.'],
+  ['ginsorula', 'Ginsorula', 'bug', 'poison', 'bug', ['#3a2848', '#e040b0', '#88c838'], [], 1, 'a', null, 0, 'Cazadora experta, considerada la matriarca de la Amazonía. Protege a los bichos bebé y no deja que los suyos acaben con la población de los Runanka.'],
   ['nebulon', 'Nebulón', 'psychic', 'ghost', 'jelly', ['#5838a0', '#b8a8f0', '#f8e070'], ['crown'], 1, 'r', null, 0, 'Criatura de las estrellas. Dicen que ya vio todas las películas que todavía no se filman.'],
 ];
 const RARAS = new Set(['nebulon', 'amaru', 'garsawx']);
@@ -210,8 +211,9 @@ for (const [id, n, t, t2, a, c, f, s, perf, evo, evoLv, d] of NUEVAS) {
 SPECIES.tunkinti.b = [66, 92, 50, 104];   // macho: rapidísimo y pega fuerte con fuego, pero es frágil
 SPECIES.tunkintih.b = [82, 58, 124, 38];  // hembra: lenta, pero una muralla de piedra
 // líneas que evolucionan distinto según sea macho o hembra
-// Tsurusula: el macho no evoluciona; la hembra sí al Nv25 (su dibujo aún no llega)
-SPECIES.tsurusula.evoSexo = { m: null, h: null };
+// Tsurusula: el macho no evoluciona; la hembra sí al Nv25, pero solo si sabe un ataque de tipo Lucha
+SPECIES.tsurusula.evoSexo = { m: null, h: ['ginsorula', 25, 'fighting'] };
+SPECIES.tsurusula.ls.push([20, 'patadabaja']); SPECIES.tsurusula.ls.sort((a, b) => a[0] - b[0]);
 SPECIES.chiunki.evoSexo = { m: ['tunkinti', 21], h: ['tunkintih', 21] };
 // el criaturario: primero las de antes, después las nuevas en su orden
 for (const [id] of NUEVAS) if (!DEX_ORDER.includes(id)) DEX_ORDER.push(id);

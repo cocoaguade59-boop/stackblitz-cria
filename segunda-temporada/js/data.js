@@ -309,7 +309,12 @@ class Mon {
   get sp() { return SPECIES[this.id]; }
   get name() { return this.nick || this.sp.n; }
   // evolución según sexo (si la especie tiene evoSexo); si no, la de siempre
-  get evo() { const e = this.sp.evoSexo; return e ? e[this.sexo] : this.sp.evo; }
+  get evo() {
+    const e = this.sp.evoSexo; const ev = e ? e[this.sexo] : this.sp.evo;
+    // tercer dato opcional: tipo de ataque que debe conocer para evolucionar
+    if (ev && ev[2] && !this.moves.some((m) => MOVES[m.id].t === ev[2])) return null;
+    return ev;
+  }
   get type() { return this.sp.t; }
   get types() { return typesOf(this); }
   calc() {
