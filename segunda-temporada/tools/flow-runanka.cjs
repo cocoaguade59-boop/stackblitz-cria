@@ -30,9 +30,8 @@ module.exports = async (p, key, shot) => {
   await ev(() => { G.party[0].hp = 5; WORLD.lock++; WORLD.encounter([['mturila', 10, 10, 1]]).then(() => WORLD.lock--); });
   await untilFree(); await shot('r8-curado');
   await ev(() => WORLD.load('senda', 20, 6, 'up'));
-  await ev(() => WORLD.tryMove('up'));
-  let n = 0;
-  await L.drive(async (s) => { if (s.inBattle && s.mode === 'cmd' && /Alfa/.test(await ev(() => (Scenes.stack.find((x) => x instanceof Battle) || {}).foe?.name || '')) && n++ === 0) await shot('r9-alfa'); return L.untilFree === null ? null : (s.t === 'World' && s.lock === 0 ? null : s.t === 'DialogScene' || (s.inBattle && s.mode) ? 'KeyZ' : 'wait'); }, 900);
+  await ev(() => { WORLD.tryMove('up'); });
+  await p.waitForTimeout(600); await untilFree();
   await shot('r10-vuelta');
   console.log('fin', await ev(() => JSON.stringify({ map: WORLD.map.id, ok: flag('runanka_ok'), obj: currentObjective(), party: G.party.map((m) => [m.id, m.lv, m.hp]) })));
   await ev(() => WORLD.load('sb_studio', 5, 4, 'up'));
