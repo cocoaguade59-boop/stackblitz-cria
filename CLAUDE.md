@@ -45,6 +45,11 @@
 - Criaturas nuevas: inspiradas en cine y audiovisual, cultura peruana, mitología andina y amazónica,
   y fauna peruana, marina, de ciudad y rara. Primeras etapas tiernas, evoluciones imponentes.
 
+## Modo prueba (solo para el usuario)
+- Opciones > Código (teclado numérico). El código lo tiene el usuario; en el juego solo se guarda
+  su huella (`Debug.ok` en `js/ui.js`), no el número. Se recuerda en el dispositivo (localStorage).
+- Activado: criaturario completo con estadísticas, y sin eventos, entrenadores ni criaturas salvajes.
+
 ## Sprites dibujados por el usuario
 - Personajes (hojas 4x4: abajo, izquierda, derecha, arriba): copiar a
   `segunda-temporada/assets/personajes/originales/<nombre>.png` y correr `python3 tools/importar_sprites.py`.

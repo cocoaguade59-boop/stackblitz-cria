@@ -153,7 +153,7 @@ class World {
     await wait(2);
     await fadeTo(0, quick ? 8 : 12);
     this.lock--;
-    if (this.map.onEnter) { this.lock++; try { await this.map.onEnter(); } finally { this.lock--; } }
+    if (this.map.onEnter && !Debug.on) { this.lock++; try { await this.map.onEnter(); } finally { this.lock--; } }
   }
   // ---------- tras cada paso ----------
   async afterStep() {
@@ -165,6 +165,7 @@ class World {
     if (c === 'm' && m.out) { sfx('door'); return this.warp(m.out.map, m.out.x, m.out.y, 'down'); }
     const w = m.warps.find((q) => q.x === p.x && q.y === p.y);
     if (w) { sfx('door'); return this.warp(w.to, w.tx, w.ty, w.dir); }
+    if (Debug.on) return; // modo prueba: sin eventos, entrenadores ni criaturas salvajes
     // eventos por pisada
     for (const ev of m.events) if ((ev.x == null || ev.x === p.x) && ev.y === p.y && (!ev.cond || ev.cond())) { this.lock++; try { await ev.run(); } finally { this.lock--; } return; }
     if (await this.checkTrainers()) return;
@@ -214,6 +215,7 @@ class World {
     const e = this.entAt(tx, ty);
     this.lock++;
     try {
+      if (e && Debug.on && e.def.trainer && !flag('tr_' + (e.def.trainer.id || ''))) return await say('(Modo prueba) ' + (e.def.name || '') + ': entrenador. Las peleas están apagadas.');
       if (e) return await talkTo(e);
       const f = this.finds().find((q) => q.x === p.x + dx && q.y === p.y + dy);
       if (f) { setFlag('find_' + this.map.id + '_' + f.x + '_' + f.y); sfx('item'); addItem(f.item, f.n || 1); return await say((f.hidden ? '¡Hallazgo! ' : '') + '¡Encontraste ' + (f.n > 1 ? f.n + ' ' : '') + ITEMS[f.item].n + '!'); }
@@ -256,8 +258,12 @@ class World {
       if (k === 'save') { if ((await ask('¿Guardar la partida? Se va a sobrescribir la anterior.', ['Guardar', 'No'])) === 0) { saveGame(); sfx('heal'); await say('Partida guardada. Tu progreso está a salvo, como un buen backup.'); } }
       if (k === 'opts') {
         for (;;) {
-          const r = await ask('Opciones', ['Texto: ' + (G.opts.fast ? 'Rápido' : 'Normal'), 'Sonido: ' + (Sound.muted ? 'Apagado' : 'Prendido'), 'Cambio tras K.O.: ' + (G.opts.shift !== false ? 'Sí' : 'No'), 'Listo']);
-          if (r === 0) G.opts.fast = !G.opts.fast; else if (r === 1) Sound.toggleMute(); else if (r === 2) G.opts.shift = G.opts.shift === false; else break;
+          const r = await ask('Opciones', ['Texto: ' + (G.opts.fast ? 'Rápido' : 'Normal'), 'Sonido: ' + (Sound.muted ? 'Apagado' : 'Prendido'), 'Cambio tras K.O.: ' + (G.opts.shift !== false ? 'Sí' : 'No'), Debug.on ? 'Modo prueba: Activado' : 'Código', 'Listo']);
+          if (r === 0) G.opts.fast = !G.opts.fast; else if (r === 1) Sound.toggleMute(); else if (r === 2) G.opts.shift = G.opts.shift === false;
+          else if (r === 3) {
+            if (Debug.on) { if ((await ask('¿Apagar el modo prueba?', ['Apagar', 'Dejarlo'])) === 0) { Debug.set(false); await say('Modo prueba apagado. Todo vuelve a la normalidad.'); } }
+            else { const c = await nameEntry('Código', '', 8, true); if (Debug.ok(c)) { Debug.set(true); sfx('heal'); await say(['Modo prueba activado.', 'Criaturario completo con estadísticas, y puedes pasear sin eventos, peleas ni criaturas salvajes.']); } else if (c) await say('Código incorrecto.'); }
+          } else break;
         }
       }
     } finally { this.lock--; }

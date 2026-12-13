@@ -309,17 +309,18 @@ async function fieldBag() {
 // ---------- CRIATURARIO ----------
 async function dexMenu() {
   const items = () => DEX_ORDER.map((id, i) => {
-    const seen = G.dex.seen[id], caught = G.dex.caught[id];
+    const seen = Debug.on || G.dex.seen[id], caught = Debug.on || G.dex.caught[id];
     return { label: String(i + 1).padStart(3, '0') + ' ' + (seen ? SPECIES[id].n : '-----'), sub: caught ? '●' : seen ? '○' : '', subCol: caught ? '#f87070' : '#c0c0c0' };
   });
   const nSeen = Object.keys(G.dex.seen).length, nCaught = Object.keys(G.dex.caught).length;
   await listMenu({
     title: 'CRIATURARIO', items, headerRight: () => nCaught + '/' + DEX_ORDER.length,
     top: (ctx, it, k) => {
-      const id = DEX_ORDER[k], seen = G.dex.seen[id], caught = G.dex.caught[id];
+      const id = DEX_ORDER[k], seen = Debug.on || G.dex.seen[id], caught = Debug.on || G.dex.caught[id];
       ctx.fillStyle = '#e83848'; ctx.fillRect(0, 0, W, H); ctx.fillStyle = '#f8f0f0'; ctx.fillRect(6, 24, W - 12, H - 30);
       txt(ctx, 'CRIATURARIO DEL REINO', 8, 8, '#fff', '#801828');
-      txt(ctx, 'Vistas ' + nSeen + '  Vínculos ' + nCaught, 10, 30, COL.dim, null);
+      if (Debug.on) { const b = SPECIES[id].b, ev = SPECIES[id].evoSexo ? '♂/♀ Nv' + SPECIES[id].evo[1] : SPECIES[id].evo ? 'Evo Nv' + SPECIES[id].evo[1] : ''; txt(ctx, 'PS ' + b[0] + ' Atq ' + b[1] + ' Def ' + b[2] + ' Vel ' + b[3] + ' ' + ev, 10, 30, '#c03040', null); }
+      else txt(ctx, 'Vistas ' + nSeen + '  Vínculos ' + nCaught, 10, 30, COL.dim, null);
       ctx.fillStyle = '#dde4ee'; ctx.fillRect(12, 44, 84, 84);
       if (seen) ctx.drawImage(caught ? creatureSprite(id) : silhouette(id), 14, 46); else txt(ctx, '?', 54, 80, '#a0a8b8', null, 'center');
       txt(ctx, '#' + String(k + 1).padStart(3, '0'), 104, 48, COL.dim, null);
@@ -418,7 +419,7 @@ const qtyPicker = (id, max) => open(new QtyScene(id, max));
 
 // ---------- ENTRADA DE NOMBRE ----------
 class NameScene {
-  constructor(title, def, max) { this.title = title; this.v = ''; this.def = def; this.max = max; this.sel = 0; this.caps = true; }
+  constructor(title, def, max, digits) { this.title = title; this.v = ''; this.def = def; this.max = max; this.sel = 0; this.caps = true; this.digits = digits; }
   enter() {
     this.t0 = performance.now();
     Input.textHandler = (e) => {
@@ -429,7 +430,7 @@ class NameScene {
       if (e.key.length === 1 && /[\p{L}\p{N} .'\-]/u.test(e.key) && this.v.length < this.max) { this.v += e.key; sfx('blip'); }
     };
   }
-  keys() { const k = (this.caps ? 'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ' : 'abcdefghijklmnñopqrstuvwxyz').split(''); return k.concat(['á', 'é', 'í', 'ó', 'ú', '-', '⇧', '←', 'OK']); }
+  keys() { if (this.digits) return '123456789'.split('').concat(['0', '←', 'OK']); const k = (this.caps ? 'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ' : 'abcdefghijklmnñopqrstuvwxyz').split(''); return k.concat(['á', 'é', 'í', 'ó', 'ú', '-', '⇧', '←', 'OK']); }
   finish() { Input.textHandler = null; sfx('select'); this.done(this.v.trim() || this.def); }
   update() {
     const ks = this.keys();
@@ -454,7 +455,15 @@ class NameScene {
     this.keys().forEach((k, i) => { const x = 8 + (i % 9) * 27, y = 50 + Math.floor(i / 9) * 30; pill(ctx, x, y, 25, 26, k === 'OK' ? '#48a060' : k === '←' ? '#c05050' : '#46507a', k); });
   }
 }
-const nameEntry = (title, def, max = 10) => open(new NameScene(title, def, max));
+const nameEntry = (title, def, max = 10, digits = false) => open(new NameScene(title, def, max, digits));
+
+// ---------- MODO PRUEBA (solo para el creador del juego) ----------
+// Se activa en Opciones > Código. Queda guardado en este dispositivo, no en la partida.
+const Debug = {
+  on: (() => { try { return localStorage.getItem('cdr_prueba') === '1'; } catch (e) { return false; } })(),
+  set(v) { this.on = v; try { localStorage.setItem('cdr_prueba', v ? '1' : '0'); } catch (e) {} },
+  ok(code) { let h = 7; for (const c of code) h = (h * 131 + c.charCodeAt(0)) % 1000000007; return h === 824710459; },
+};
 
 // ---------- banner de lugar (estilo BW2) ----------
 const Banner = { text: '', t: 0 };
