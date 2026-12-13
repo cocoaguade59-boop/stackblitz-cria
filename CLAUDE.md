@@ -76,5 +76,5 @@
   al volver a Storyboard → **Sendero de los Runanka** (laberinto, mapa `senda`, salida este de Storyboard) →
   Alessandro te sigue y cura tras cada pelea (frases tiernas + "cariño de amigos") → 3 Tsurusula sin curar
   y sin huir → Ginsorula Alfa (no capturable) → Gabriela explica → regreso a Storyboard.
-- Sin la misión Tamara no pelea (flag `runanka_ok`). Equipo de Tamara subido a Nv13-15.
+- Sin la misión Tamara no pelea (flag `runanka_ok`). Equipo de Tamara subido a Nv13-15. Los alfa nunca más fuertes que el Proa: Tsurusula Nv10-12, Alfa Nv13 (+30% PS).
 - Flags: paulo_pide, ale_alerta, rapto, ale_unido, runanka_ok. Prueba: `tools/flow-runanka.cjs`.

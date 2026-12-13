@@ -420,7 +420,7 @@ const S = {
     await say(['¡Cuidado, {P}! ¡Vienen las Tsurusula, tres seguiditas!', 'No puedo curarte en medio de esto, están por todos lados. ¡Aguanta!'], 'Alessandro');
     this._gauntlet = true;
     try {
-      const lvs = [13, 14, 15];
+      const lvs = [10, 11, 12];
       for (let i = 0; i < lvs.length; i++) {
         if (i > 0) await say(i === 1 ? '¡Ahí viene otra!' : '¡La última! ¡Es la más grande!', 'Alessandro');
         const r = await doBattle({ wild: new Mon('tsurusula', lvs[i]), bg: 'grass', noRun: true });
@@ -429,8 +429,8 @@ const S = {
       sfx('exclaim'); await wait(20);
       await say('De pronto, todo queda en silencio. Los árboles se mueven. Algo enorme baja desde las ramas...');
       await say('¡Es una Ginsorula! Pero... es gigante. ¡Es la ALFA, la matriarca de la colonia!', 'Gabriela');
-      const alfa = new Mon('ginsorula', 17); alfa.sexo = 'h'; alfa.nick = 'Ginsorula Alfa';
-      alfa.maxhp = Math.floor(alfa.maxhp * 1.8); alfa.def = Math.floor(alfa.def * 1.15); alfa.hp = alfa.maxhp;
+      const alfa = new Mon('ginsorula', 13); alfa.sexo = 'h'; alfa.nick = 'Ginsorula Alfa';
+      alfa.maxhp = Math.floor(alfa.maxhp * 1.3); alfa.hp = alfa.maxhp;
       markSeen('ginsorula');
       const r = await doBattle({ wild: alfa, bg: 'grass', noRun: true, noCatch: true });
       if (r === 'lose') return;
