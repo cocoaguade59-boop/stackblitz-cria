@@ -29,7 +29,8 @@
   (salvo los Proas y el Rey Navarrete). Juego para adultos jóvenes, sano pero con humor pícaro.
 - **Alejandro** es nativo en la vida real: tratarlo con respeto (está en Prados Montaje; su hermano Nahuel en la Feria).
 - **Nicole**: habla con muchísimas muletillas e insultos peruanos; vive en un **barril** con un techito de una tabla.
-- **Claudia**: productora de Entretres (cuentas y planes de rodaje), le gusta el anime, corta el pelo (peluquería en Storyboard).
+- **Alessandro**: español neutro; al jugador le dice "mi {P}" y "Eres el mejor, mi {P}, ¡eres el mejor!"; a Gabriela le dice "Bri" y "mi amor" (y luego lo disimula). **Gabriela** le dice "Ale" o "Miguel". Nicole no dice "manyas".
+- **Claudia** (español neutro, sin frases en japonés): productora de Entretres (cuentas y planes de rodaje), le gusta el anime, corta el pelo (peluquería en Storyboard).
 - **Luis**: chambeador, rapero, habla siempre en rima. **Fabiana**: reservada, duda de la carrera,
   mano derecha de Gabriela en dirección de arte. El jugador vive en casa de Luis (personaje chico) o
   de Fabiana (personaje chica).

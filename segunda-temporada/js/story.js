@@ -113,16 +113,16 @@ const S = {
   async intro() {
     const ale = npc('ale_out');
     if (ale) { await exclaim(ale); await walk(ale, 'd'); }
-    await say(['¡Llegaste, causa! ¡Llegaste de verdad! Pensé que el bote se hundía. Siempre pienso eso, soy bien pesimista con los botes.',
-      '¡Bienvenido a Aldea Pitch, {P}! Aquí empieza todo, pe: cada idea, cada historia, cada criatura.',
+    await say(['¡Llegaste, mi {P}! ¡Llegaste de verdad! Pensé que el bote se hundía. Siempre pienso eso, soy muy pesimista con los botes.',
+      '¡Bienvenido a Aldea Pitch, mi {P}! Aquí empieza todo: cada idea, cada historia, cada criatura.',
       'En este reino la gente vive junto a las criaturas. Las cuidan, las entrenan, hacen vínculos... y a veces las mandan a comprar el pan.',
-      'Ven a mi casa-estudio, la de arriba a la izquierda, la del letrero de Alessandro. Bueno, no tiene letrero. Pero es esa. Te tengo una sorpresa, ¡bravazo va a estar!'], 'Alessandro');
+      'Ven a mi casa-estudio, la de arriba a la izquierda, la del letrero de Alessandro. Bueno, no tiene letrero. Pero es esa. Te tengo una sorpresa, ¡te va a encantar!'], 'Alessandro');
     setFlag('intro');
     if (ale) { await walk(ale, 'uuuuuuu', 2.4); await walk(ale, 'llllll', 2.4); await walk(ale, 'uu', 2.4); }
     WORLD.refreshNpcs();
   },
   async blockNorth() {
-    await say('¡Oe, {P}! ¿A dónde vas sin criatura? El pasto alto es peligroso, causa. Pasa primero por mi casa, la de arriba a la izquierda.', 'Alessandro');
+    await say('¡Oye, mi {P}! ¿A dónde vas sin criatura? El pasto alto es peligroso. Pasa primero por mi casa, la de arriba a la izquierda.', 'Alessandro');
     await walk(P(), 'd');
   },
   async alexandro() {
@@ -138,8 +138,8 @@ const S = {
   },
   async alessandroHouse() {
     if (!flag('starter')) {
-      await say(['¡Aquí estás! Te presento a Gabriela. Es mi... amiga. Bien amiga. La mejor amiga. Ya, ya, no digo más.',
-        'En la mesa hay tres criaturas esperando compañero: una de Fuego, una de Agua y una de Planta. Fuego le gana a Planta, Planta a Agua y Agua a Fuego. Como el yan-ken-po, pero mojado.',
+      await say(['¡Aquí estás, mi {P}! Te presento a Bri. Es mi... amiga. Muy amiga. La mejor amiga. Ya, ya, no digo más.',
+        'En la mesa hay tres criaturas esperando compañero: una de Fuego, una de Agua y una de Planta. Fuego le gana a Planta, Planta a Agua y Agua a Fuego. Como piedra, papel o tijera, pero mojado.',
         'Elige la que más te guste. No hay respuesta incorrecta. Bueno, sí hay una, pero no te la voy a decir, ja.'], 'Alessandro');
       for (;;) {
         const i = await open(new StarterScene());
@@ -159,42 +159,42 @@ const S = {
       if (gab) face(gab, P());
       await trainerBattle({ def: { trainer: { id: 'gab1', name: 'Gabriela', team: [[gid, 5]], money: 100, intro: '¡Vamos, ' + SPECIES[gid].n + '! ¡El primer combate de nuestra vida!', lose: '¡Perdí! Pero fue precioso. ¿Viste cómo me miró cuando le dije "bien hecho"?' } }, look: 'gabriela' }, { friendly: true });
       for (const m of G.party) m.heal();
-      await say(['Ahora sí, {P}: estás en un reino de criaturas, pero también de gente. Cada pueblo tiene su líder, y cada líder su prueba.',
+      await say(['Ahora sí, mi {P}: estás en un reino de criaturas, pero también de gente. Cada pueblo tiene su líder, y cada líder su prueba.',
         'Si las superas, te dan un diploma: Fotografía Estética, Documental, Ficción y Publicidad. Con los cuatro, el Castillo Difusión te abre la puerta.',
-        'Toma: Cristales Vínculo para hacer lazos con criaturas salvajes. Bájales la vida antes de tirarlos. Con cariño, ¿ya? Pero bájales la vida.'], 'Alessandro');
+        'Toma: Cristales Vínculo para hacer lazos con criaturas salvajes. Bájales la vida antes de tirarlos. Con cariño, ¿sí? Pero bájales la vida.'], 'Alessandro');
       await giveItem('cristal', 5); await giveItem('cafe', 3);
-      await say('Y te dejo el Criaturario en la Claqueta, la pantalla de abajo. Registra cada criatura que ves. Llénalo y vas a ser famoso. Bueno, famoso en el barrio.', 'Alessandro');
+      await say('Y te dejo el Criaturario en la Claqueta, la pantalla de abajo. Registra cada criatura que ves. Llénalo y vas a ser famoso. Bueno, famoso en el pueblo.', 'Alessandro');
       await say(['¡Yo me adelanto! Voy a entrenar full para impresionar al Rey. ¡Nos vemos en el camino, {P}!', 'Ale, no me esperes para cenar. ...O sí. Espérame un ratito nomás.'], 'Gabriela');
       if (gab) { await walk(gab, 'ddd', 2.4); await walk(gab, 'l', 2.4); await walk(gab, 'dd', 2.4); }
       setFlag('gabLeft'); WORLD.refreshNpcs();
       await say(['Ah, otra cosa: te vas a quedar en la casa de ' + (G.host === 'luis' ? 'Luis' : 'Fabiana') + ', la de arriba a la derecha. Siempre nos presta su casa para grabar, así que no te asustes si ves luces y cámaras.',
-        'Y si ves un barril al lado de mi casa con alguien adentro gritando lisuras... esa es Nicole. Salúdala. O no. Mejor sí, porque si no, se resiente.'], 'Alessandro');
+        'Y si ves un barril al lado de mi casa con alguien adentro gritando groserías... esa es Nicole. Salúdala. O no. Mejor sí, porque si no, se ofende.'], 'Alessandro');
       G.lastHeal = { map: 'pitch_nicole', x: 6, y: 1 };
       return;
     }
     if (flag('paulo_pide') && !flag('ale_alerta')) {
       const ale = npc('ale'); if (ale) await exclaim(ale);
-      await say(['¿¡QUÉ!? ¿¡Runanka desaparecidos!? No, no, no, no. Eso no puede ser, causa.',
+      await say(['¿¡QUÉ!? ¿¡Runanka desaparecidos!? No, no, no, no. Eso no puede ser.',
         'Los Runanka son mi familia. Bueno, mi familia es mi familia, pero los Runanka también. Desde chiquito los cuido. En la tienda de mis papás vendemos su jugo y todo el reino viene a comprarlo.',
-        'Si les pasa algo... ¡Ya fue! Voy para Storyboard ahorita mismo.',
+        'Si les pasa algo... ¡No, no! Voy para Storyboard ahora mismo.',
         '(Alessandro saca su teléfono con las manos temblando.)',
-        'Aló, ¿Gabi? Sí, soy yo. Oye, ¿me acompañas a Storyboard? Desaparecen los Runanka. ...Ya sé que no te gusta su jugo. Pero me gustas tú. O sea... me gusta que me acompañes. Como amiga. ¡Chau!',
-        'Listo, Gabriela viene. Nos vemos en Villa Storyboard, al lado derecho del pueblo, {P}. ¡Rápido!'], 'Alessandro');
+        '¿Hola? ¿Bri? Sí, mi amor, soy yo. ...Digo, mi amor por la amistad. Oye, ¿me acompañas a Storyboard? Desaparecen los Runanka. ...Ya sé que no te gusta su jugo. Pero me gustas tú. O sea... me gusta que me acompañes. Como amiga. ¡Chao!',
+        'Listo, Bri viene. Nos vemos en Villa Storyboard, al lado derecho del pueblo, mi {P}. ¡Rápido!'], 'Alessandro');
       setFlag('ale_alerta'); WORLD.refreshNpcs();
       return;
     }
     const hints = [
       'La Proa es la terminal de los Centros: ahí dejas criaturas descansando y fabricas cristales. Luaz te cura al equipo gratis. Bueno, a cambio de buena onda.',
-      'Si una criatura te gana siempre, cambia de tipo, pe. No es ser cobarde, es estrategia. Ser cobarde es otra cosa. La conozco bien, ja.',
-      'Gabriela salió corriendo. Cuando se le mete algo en la cabeza, no hay quién la pare. Es lo que más me gusta de ella. No le digas, ¿ya?',
-      'Eres el mejor, {P}. ¡El mejor, causa! Y no se lo digo a cualquiera. Bueno, a Gabriela también. Pero a ella es diferente.',
-      'Oe, si Nicole te insulta, no te lo tomes personal. A mí me dice huevón desde que nos conocimos. Ya es como un apodo cariñoso.',
+      'Si una criatura te gana siempre, cambia de tipo. No es ser cobarde, es estrategia. Ser cobarde es otra cosa. La conozco bien, ja.',
+      'Bri salió corriendo. Cuando se le mete algo en la cabeza, no hay quién la pare. Es lo que más me gusta de ella, mi amorcito. ...De mi amiga. No le digas, ¿sí?',
+      'Eres el mejor, mi {P}, ¡eres el mejor! Y no se lo digo a cualquiera. Bueno, a Bri también. Pero a ella es diferente.',
+      'Oye, mi {P}, si Nicole te insulta, no te lo tomes personal. A mí me insulta desde que nos conocimos. Ya es como un apodo cariñoso.',
     ];
     await say(pick(hints), 'Alessandro');
   },
   async gabrielaHouse() { await say('¡Hola! Ale habla un montón, ¿no? A mí me encanta. No le digas, ¿ya?', 'Gabriela'); },
   async alessandroPost() {
-    await say(pick(['¡Leyenda! ¡LEYENDA, causa! Sabía que lo ibas a lograr. Bueno, tenía un 60% de fe. Ahora 100%.', 'Gabriela entrena con el Rey de día y regresa en la noche. Yo le cocino. Ella dice que soy su héroe. Yo digo que ella es la heroína. Nos peleamos por eso. Es la mejor pelea del mundo.', 'Oe, ¿celebramos con unas chelas? Bueno, tú pagas, que yo gasté todo en el regalo de Gabriela.']), 'Alessandro');
+    await say(pick(['¡Eres el mejor, mi {P}, eres el mejor! ¡Una leyenda! Sabía que lo ibas a lograr. Bueno, tenía un 60% de fe. Ahora 100%.', 'Mi amor, Bri, entrena con el Rey de día y regresa en la noche. Yo le cocino. Ella dice que soy su héroe. Yo digo que ella es la heroína. Nos peleamos por eso. Es la mejor pelea del mundo.', 'Oye, mi {P}, ¿celebramos con unas cervezas? Bueno, tú pagas, que yo gasté todo en el regalo de Bri.']), 'Alessandro');
   },
   async gabrielaPost() {
     if (!flag('tr_gabpost')) {
@@ -204,13 +204,13 @@ const S = {
       if (won) await giveItem('cafetera', 2);
       return;
     }
-    await say(pick(['Alessandro dice que ahora YO soy la heroína de la casa. Él sigue siendo mi héroe. ...No le digas que dije eso, ¿ya?', 'Vengo de tierras cálidas. Allá el sol brilla distinto. Pero aquí encontré mi hogar. Y mi futuro.']), 'Gabriela');
+    await say(pick(['Ale dice que ahora YO soy la heroína de la casa. Él sigue siendo mi héroe. ...No le digas que dije eso, ¿ya?', 'Vengo de tierras cálidas. Allá el sol brilla distinto. Pero aquí encontré mi hogar. Y mi futuro.']), 'Gabriela');
   },
   async nicole() {
     if (!flag('metNicole')) {
       setFlag('metNicole');
       return say(['¡Asu mare, otro aventurero! ¿Qué miras, huevón? Sí, vivo en un barril. ¿Algún problema?',
-        'O sea, tipo, es minimalismo, ¿manyas? Está de moda. En la capital la gente paga un montón por vivir así de chiquito. Yo lo tengo gratis, pe.',
+        'O sea, tipo, es minimalismo, ¿entiendes? Está de moda. En la capital la gente paga un montón por vivir así de chiquito. Yo lo tengo gratis, pe.',
         'Lo único malo es el techo. Es una tabla, causa. Una. Sola. Tabla. Cuando llueve, el agua me cae directo en la cara, carajo.',
         '¿Nadie arregla techos en este reino de mierda? ¡Los maestros de obra son unos conchasumadres! Te cobran por adelantado y desaparecen, tipo fantasmas.',
         'Ya, ya, anda nomás. Te quedas donde ' + (G.host === 'luis' ? 'Luis' : 'Fabiana') + ', ¿no? Ellos sí tienen casa de verdad, los muy pitucos. ...No, mentira, son buena gente. Pero no les digas que dije eso.'], 'Nicole');
@@ -219,13 +219,13 @@ const S = {
       takeItem('teja'); setFlag('techo'); setFlag('teja_pend', false);
       await say(['¿Eso es... una Teja Reforzada de la Cantera? ¿Para mi barril? O sea... ¿en serio, huevón?', '...',
         'No estoy llorando, ¿ya? Es el agua del techo. ...Ah, no, ya no va a caer agua. O sea, sí estoy llorando. ¡Qué roche, carajo! ¡No me mires!',
-        'Te daría un abrazo, pero no soy de abrazos, ¿manyas? Además no entras en el barril. Toma esto. Es lo más parecido a un abrazo que tengo. Y no se lo cuentes a nadie, porque te mato, ah.'], 'Nicole');
+        'Te daría un abrazo, pero no soy de abrazos, ¿entiendes? Además no entras en el barril. Toma esto. Es lo más parecido a un abrazo que tengo. Y no se lo cuentes a nadie, porque te mato, ah.'], 'Nicole');
       await giveItem('cafetera'); await giveItem('inc_dragon', 2);
       WORLD.refreshNpcs();
       return say('Ahora mi barril tiene techo de verdad, con tejas y todo. Ya no tengo de qué quejarme. ...Qué horror, huevón. O sea, ¿ahora de qué hablo? Ya fue, me voy a quejar de ti.', 'Nicole');
     }
     if (flag('techo')) return say(pick([
-      'Mi barril ya no gotea. Ahora me quejo del silencio, o sea, tipo, la gotera era como mi pata, ¿manyas? Me hacía compañía la desgraciada.',
+      'Mi barril ya no gotea. Ahora me quejo del silencio, o sea, tipo, la gotera era como mi pata, ¿entiendes? Me hacía compañía la desgraciada.',
       'Oe, si ves a la gente del norte, diles que Nicole pregunta por ellos. Pero no así, ¿ya? Diles "Nicole preguntó de casualidad, nada que ver, o sea, ni le importa". Así.',
       '¿Ya viste mi techito nuevo? Ni una gota. Dormí ocho horas, huevón. Ocho. En un barril. Me desperté y no sabía quién era.',
       'Oe, gracias de nuevo, ah. Ya, ya, ya, no te acostumbres. Lárgate, que me haces poner sentimental y eso no va conmigo, carajo.']), 'Nicole');
@@ -298,26 +298,26 @@ const S = {
   async claudia() {
     if (!flag('metClaudia')) {
       setFlag('metClaudia');
-      await say(['¡Irasshaimase! Bienvenido a Entretres, ¡kawaii!', 'Soy Claudia, la productora: llevo el balance de cuentas y los planes de rodaje. Y en mis ratos libres... ¡corto el pelo!',
+      await say(['¡Hola! Bienvenido a Entretres.', 'Soy Claudia, la productora: llevo el balance de cuentas y los planes de rodaje. Y en mis ratos libres... ¡corto el pelo!',
         'Producir y cortar pelo es casi lo mismo: hay que planificar, tener buen pulso y no llorar cuando alguien se mueve.'], 'Claudia');
     }
     for (;;) {
-      const r = await ask('¿Qué necesitas, nakama?', ['Corte de pelo', 'Mis cuentas', '¿Qué es Entretres?', 'Nada'], 'Claudia');
+      const r = await ask('¿Qué necesitas?', ['Corte de pelo', 'Mis cuentas', '¿Qué es Entretres?', 'Nada'], 'Claudia');
       if (r === 0) {
         const looks = ['p_cap', 'p_pony', 'p_bun', 'p_curly', 'p_long', 'p_spiky'], nombres = ['Gorra roja', 'Cola de caballo', 'Moño', 'Rulos', 'Pelo largo', 'Puntas'];
         const i = await listMenu({ title: 'PELUQUERÍA ENTRETRES', items: nombres.map((n, k) => ({ label: n, sub: looks[k] === G.look ? 'actual' : '' })),
           top: (ctx, it, k) => { const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#ffe4f0'); g.addColorStop(1, '#c8a8e8'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); for (let d = 0; d < 4; d++) drawSpriteScaled(ctx, personSprite(looks[k], [0, 2, 1, 3][d], 0), 12 + d * 60, 40, 3); txt(ctx, nombres[k], 128, 160, '#603070', '#ffffff', 'center'); } });
-        if (i < 0 || looks[i] === G.look) { await say('¿Te quedas así? ¡Igual estás sugoi!', 'Claudia'); continue; }
+        if (i < 0 || looks[i] === G.look) { await say('¿Te quedas así? ¡Igual te ves genial!', 'Claudia'); continue; }
         G.look = looks[i]; sfx('item');
-        await say(pick(['¡Sugoi! Te quedó kawaii. Pareces protagonista de anime de temporada.', '¡Listo! Ahora sí tienes cara de personaje principal. Antes tenías cara de extra, no te voy a mentir.', '¡Kakkoii! Con ese corte hasta el Rey te va a respetar. Bueno, un poquito.']), 'Claudia');
+        await say(pick(['¡Increíble! Te quedó precioso. Pareces protagonista de anime de temporada.', '¡Listo! Ahora sí tienes cara de personaje principal. Antes tenías cara de extra, no te voy a mentir.', '¡Qué elegante! Con ese corte hasta el Rey te va a respetar. Bueno, un poquito.']), 'Claudia');
       } else if (r === 1) {
         const m = G.money;
-        const coment = m < 500 ? 'Estás más misio que productora a fin de mes, nakama. Gánale a algún entrenador, ¡ganbatte!' : m < 3000 ? 'Vas bien. Pero no te gastes todo en cafés con David, que después no cuadra el presupuesto.' : 'Uy, estás forrado. ¿Me financias el próximo rodaje de Entretres? Es broma. ...O no.';
+        const coment = m < 500 ? 'Estás más quebrado que productora a fin de mes. Gánale a algún entrenador, ¡tú puedes!' : m < 3000 ? 'Vas bien. Pero no te gastes todo en cafés con David, que después no cuadra el presupuesto.' : 'Uy, estás forrado. ¿Me financias el próximo rodaje de Entretres? Es broma. ...O no.';
         await say(['Según mis cuentas tienes $' + m + '. ' + coment, 'Y según mi plan de rodaje, lo siguiente es: ' + currentObjective()], 'Claudia');
       } else if (r === 2) {
         await say(['Entretres es nuestra productora. Alessandro pone las ideas, Gabriela el arte, Fabiana la casa, Luis la fuerza y la rima... y yo hago que todo cuadre.',
           'Como un anime de deportes: todos tienen su poder especial. El mío es que el presupuesto no explote. Es el poder más subestimado.'], 'Claudia');
-      } else return say('¡Ganbatte, {P}! ¡Ja ne~!', 'Claudia');
+      } else return say('¡Tú puedes, {P}! ¡Nos vemos!', 'Claudia');
     }
   },
   // ---------- STORYBOARD ----------
@@ -364,7 +364,7 @@ const S = {
     if (!flag('ale_alerta') || flag('rapto') || WORLD.map.id !== 'storyboard') return;
     const ale = npc('ale_sb'), gab = npc('gab_sb');
     if (ale) await exclaim(ale);
-    await say('¡{P}! ¡Aquí, aquí! Gabi encontró unas huellitas raras por el lado derecho del pueblo.', 'Alessandro');
+    await say('¡Mi {P}! ¡Aquí, aquí! Bri encontró unas huellitas raras por el lado derecho del pueblo.', 'Alessandro');
     await say('Huellitas con garras. Y huele a azúcar. ¿Por qué todo huele a azúcar acá? ...Oigan, ¿qué es ese zumbido?', 'Gabriela');
     if (gab) { await exclaim(gab); gab.dir = 'right'; }
     await say('¡¿Ah?! ¡Algo me jala del pie! ¡AAAH!', 'Gabriela');
@@ -372,7 +372,7 @@ const S = {
     await say('¡A mí ni siquiera me gusta el jugo de Runanka!', 'Gabriela');
     if (gab) { await walk(gab, 'r', 3.2); WORLD.ents = WORLD.ents.filter((e) => e !== gab); }
     setFlag('rapto');
-    await say('¡¡GABIII!! ¡Aguanta, voy por ti!', 'Alessandro');
+    await say('¡¡BRIII!! ¡Aguanta, mi amor, voy por ti!', 'Alessandro');
     if (ale) { await walk(ale, 'r', 3.2); WORLD.ents = WORLD.ents.filter((e) => e !== ale); }
     WORLD.refreshNpcs();
     await say('Alessandro se metió corriendo al sendero del este, detrás de Gabriela. ¡Tienes que ir a ayudarlos!');
@@ -380,9 +380,9 @@ const S = {
   async aleSenda() {
     const ale = npc('ale_senda');
     if (ale) { await exclaim(ale); face(ale, P()); }
-    await say(['¡{P}! ¡Viniste! Qué alivio, causa.',
+    await say(['¡Mi {P}! ¡Viniste! Qué alivio. Eres el mejor, mi {P}, ¡eres el mejor!',
       'Te confieso algo: no tengo nada de sentido de la orientación. Llevo como veinte minutos dando vueltas al mismo árbol. Ya le puse nombre: Raúl.',
-      'Pero voy a encontrar a Gabi. Sí o sí. Te sigo, así llegamos más rápido.',
+      'Pero voy a encontrar a Bri. Sí o sí. Te sigo, así llegamos más rápido.',
       'Y mientras tanto yo cuido a tu equipo: después de cada pelea te los curo. Es lo menos que puedo hacer.'], 'Alessandro');
     const pos = ale ? { x: ale.x, y: ale.y } : { x: P().x, y: P().y };
     setFlag('ale_unido'); WORLD.refreshNpcs();
@@ -397,16 +397,16 @@ const S = {
     G.lastHeal = prev; // si pierdes, igual despiertas en el Centro Proa
     const n = (G.flags.aleCuraN || 0); G.flags.aleCuraN = n + 1;
     const tiernas = [
-      ['¡Listo, equipo curadito! ...Gabi siempre me cura a mí cuando me raspo. Con curitas de gatitos. Tiene una sonrisa que cura más que las curitas.', '...O sea, como amiga, ¿ya? Cariño de amigos. Normal.'],
-      ['¡Ya están como nuevos! Ojalá Gabi esté bien... Si le pasa algo, no sé qué haría. Es la persona más bonita que conozco. Por dentro. Y por fuera. Y por los costados.', '...Bonita de amiga, ah. Así se dice entre amigos. Creo.'],
-      ['¡Curados! ¿Sabías que Gabi se ríe como un pajarito? Le cuento chistes malos solo para escucharla.', 'Los amigos se cuentan chistes. Es amistad. Pura amistad. No me mires así.'],
+      ['¡Listo, equipo curado! ...Bri siempre me cura a mí cuando me raspo. Con curitas de gatitos. Tiene una sonrisa que cura más que las curitas.', '...O sea, como amiga, ¿sí? Cariño de amigos. Normal.'],
+      ['¡Ya están como nuevos! Ojalá mi amor esté bien... Bri, digo. Si le pasa algo, no sé qué haría. Es la persona más bonita que conozco. Por dentro. Y por fuera. Y por los costados.', '...Bonita de amiga, ah. Así se dice entre amigos. Creo.'],
+      ['¡Curados! ¿Sabías que Bri se ríe como un pajarito? Le cuento chistes malos solo para escucharla.', 'Los amigos se cuentan chistes. Es amistad. Pura amistad. No me mires así.'],
       ['¡Listo! Cuando la encontremos le voy a dar un abrazo de esos largos. Bien largo.', 'Un abrazo de amigos. Largo de amigos. Ya, ya, sigamos caminando.'],
-      ['¡Equipo al cien! Gabi me dijo una vez que yo era su persona favorita. Yo le dije que ella también. Y luego nos quedamos callados como diez minutos.', '...Callados de amigos. Así nos quedamos los amigos. ¡Vamos!'],
+      ['¡Equipo al cien! Bri me dijo una vez que yo era su persona favorita. Yo le dije que ella también. Y luego nos quedamos callados como diez minutos.', '...Callados de amigos. Así nos quedamos los amigos. ¡Vamos!'],
     ];
     await say(tiernas[n % tiernas.length], 'Alessandro');
   },
   async aleSigue() {
-    await say(pick(['Tú guíame, {P}. Si yo guío, terminamos en Cantera Rodaje. O en el mar.', 'Gabi... aguanta. Ya vamos. (Lo dice bajito, pero lo escuchaste.)', 'Raúl, el árbol, me caía bien. Pero ya no lo quiero volver a ver.']), 'Alessandro');
+    await say(pick(['Tú guíame, mi {P}. Si yo guío, terminamos en Cantera Rodaje. O en el mar.', 'Bri, mi amor... aguanta. Ya vamos. (Lo dice bajito, pero lo escuchaste.)', 'Raúl, el árbol, me caía bien. Pero ya no lo quiero volver a ver.']), 'Alessandro');
   },
   async alfa() {
     if (!flag('ale_unido')) {
@@ -415,9 +415,9 @@ const S = {
     }
     const gab = npc('gab_senda'), ale = npc('ale_sigue');
     if (gab) await exclaim(gab);
-    await say('¡{P}! ¡ALE! ¡Aquí! ¡Estos bichos me tienen rodeada y no paran de oler mi casaca!', 'Gabriela');
-    await say('¡Gabi! ¡Mi amor...! ¡Mi amor por la amistad! ¡Mi amiga! ¡Ya vamos!', 'Alessandro');
-    await say(['¡Cuidado, {P}! ¡Vienen las Tsurusula, tres seguiditas!', 'No puedo curarte en medio de esto, están por todos lados. ¡Aguanta!'], 'Alessandro');
+    await say('¡{P}! ¡MIGUEL! ¡ALE! ¡Aquí! ¡Estos bichos me tienen rodeada y no paran de oler mi casaca!', 'Gabriela');
+    await say('¡Bri! ¡Mi amor...! ¡Mi amor por la amistad! ¡Mi amiga! ¡Ya vamos!', 'Alessandro');
+    await say(['¡Cuidado, mi {P}! ¡Vienen las Tsurusula, tres seguiditas!', 'No puedo curarte en medio de esto, están por todos lados. ¡Aguanta!'], 'Alessandro');
     this._gauntlet = true;
     try {
       const lvs = [10, 11, 12];
@@ -443,7 +443,7 @@ const S = {
       'Y a mí me jalaron porque... no sé, ¿huelo a Runanka? Nunca tomo su jugo. ¡NUNCA!',
       'La Ginsorula va a buscar a sus bebés y los va a educar mejor. Ya la vi: tiene cara de mamá molesta. Los Runanka no deberían tardar en volver a sus casas.',
       'Ah, sí, y por cierto: todas las Ginsorula son hembras. Y son muy fuertes. Por si acaso.'], 'Gabriela');
-    await say(['¡Gabi! ¿Estás bien? ¿No te hicieron nada? ...Te extrañé. Bueno, extrañé... la amistad. Tu amistad. Que es muy buena.', '{P}, gracias, causa. Sin ti seguiría dando vueltas a Raúl.'], 'Alessandro');
+    await say(['¡Bri, mi amor! ¿Estás bien? ¿No te hicieron nada? ...Te extrañé. Bueno, extrañé... la amistad. Tu amistad. Que es muy buena.', 'Mi {P}, gracias. Eres el mejor, mi {P}, ¡eres el mejor! Sin ti seguiría dando vueltas a Raúl.'], 'Alessandro');
     await say('Ale... yo también te extrañé. Como amiga, obvio. Ejem. ¡Vamos a casa!', 'Gabriela');
     void gab; void ale;
     await WORLD.warp('storyboard', 21, 14, 'left');
@@ -480,7 +480,7 @@ const S = {
     if (g) { await exclaim(g); face(g, P()); }
     await say(['¡{P}! ¡Te estaba esperando! Bueno, estaba practicando poses para el Rey. Pero también te esperaba.', 'Le escribí una carta a Navarrete. Me contestó "Ok". Solo "Ok". ¿Es bueno? ¿Me dejó en visto con educación? Creo que es buenísimo.', '¡Peleemos! Quiero ver cuánto creciste. ¡Y que tú veas cuánto crecí yo!'], 'Gabriela');
     const gid = G.flags.gabStarter;
-    const won = await trainerBattle({ def: { trainer: { id: 'gab2', name: 'Gabriela', team: [['palomiton', 13], ['zumbaflor', 13], [FINAL[gid][0], 15]], money: 800, intro: '¡Por el Rey! ¡Por Alessandro! ¡Por mí!', lose: 'Uf. Eres muy bueno. Igual te sigo. Digo, te sigo ganando. Algún día.' } }, look: 'gabriela' });
+    const won = await trainerBattle({ def: { trainer: { id: 'gab2', name: 'Gabriela', team: [['palomiton', 13], ['zumbaflor', 13], [FINAL[gid][0], 15]], money: 800, intro: '¡Por el Rey! ¡Por Ale! ¡Por mí!', lose: 'Uf. Eres muy bueno. Igual te sigo. Digo, te sigo ganando. Algún día.' } }, look: 'gabriela' });
     if (won) {
       await say('¡Me voy a Feria Última Toma! Dicen que hay un teatro. Voy a ensayar mi discurso para el Rey. ¡Chau, chau!', 'Gabriela');
       await giveItem('cafedoble', 2);
@@ -670,7 +670,7 @@ const S = {
     const g = npc('gab3');
     if (g) { await exclaim(g); face(g, P()); }
     await say(['{P}... Llegaste. Yo también. El castillo está ahí nomás.', 'Tengo miedo. ¿Y si el Rey me dice que no? ¿Y si me dice "Ok" otra vez y no sé qué significa?',
-      'Alessandro me dijo: "Si no te animas, pelea con {P}. Siempre te deja más valiente". Así que... ¡en guardia!'], 'Gabriela');
+      'Miguel... digo, Ale, me dijo: "Si no te animas, pelea con {P}. Siempre te deja más valiente". Así que... ¡en guardia!'], 'Gabriela');
     const gid = G.flags.gabStarter;
     const won = await trainerBattle({ def: { trainer: { id: 'gab3', name: 'Gabriela', team: [['palomaiz', 35], ['lucilente', 36], ['zumbaccino', 36], [FINAL[gid][1], 38]], money: 2400, intro: '¡Esta vez, con todo lo que tengo!', lose: 'Perdí... y no tengo miedo. Qué raro. Tenía razón Ale.' } }, look: 'gabriela' });
     if (won) {
