@@ -194,6 +194,7 @@ const NUEVAS = [
   ['mturila', 'Mturila', 'bug', null, 'bug', ['#3a2c40', '#d850b8', '#a83868'], [], 0.55, 's', 'tsurusula', 12, 'Pasa sus días puliendo sus garras y acumulando azúcares en su gáster. Aprendió a detectar el aroma de los Runanka, y donde hay uno, aparece una fila entera de Mturila.'],
   ['tsurusula', 'Tsurusula', 'bug', 'poison', 'bug', ['#3a2c40', '#e050c0', '#f0a070'], [], 0.8, 's', 'ginsorula', 25, 'Ágil y territorial. El veneno de su gáster ya está activo, así que no necesita robar para crecer: ahora pelea contra otros bichos por el liderazgo de la colonia.'],
   ['ginsorula', 'Ginsorula', 'bug', 'poison', 'bug', ['#3a2848', '#e040b0', '#88c838'], [], 1, 'a', null, 0, 'Cazadora experta, considerada la matriarca de la Amazonía. Protege a los bichos bebé y no deja que los suyos acaben con la población de los Runanka.'],
+  ['okukuma', 'Okukuma', 'fairy', 'dark', 'jelly', ['#2a2830', '#f0a0c8', '#90d050'], [], 1, 'd', null, 0, 'No es malvado: absorbe las energías negativas de la gente que lo rodea y las suelta bailando. Después de una buena danza, todo el barrio amanece de mejor humor.'],
   ['nebulon', 'Nebulón', 'psychic', 'ghost', 'jelly', ['#5838a0', '#b8a8f0', '#f8e070'], ['crown'], 1, 'r', null, 0, 'Criatura de las estrellas. Dicen que ya vio todas las películas que todavía no se filman.'],
 ];
 const RARAS = new Set(['nebulon', 'amaru', 'garsawx']);
@@ -219,5 +220,15 @@ SPECIES.ginsorula.b = [70, 118, 60, 108];  // ataque sobresaliente, muy rápida,
 SPECIES.tsurusula.evoSexo = { m: null, h: ['ginsorula', 25, 'fighting'] };
 SPECIES.tsurusula.ls.push([20, 'patadabaja']); SPECIES.tsurusula.ls.sort((a, b) => a[0] - b[0]);
 SPECIES.chiunki.evoSexo = { m: ['tunkinti', 21], h: ['tunkintih', 21] };
+// Okukuma: lento pero muy resistente, y se sabe todos los bailes
+Object.assign(MOVES, {
+  marinera: { n: 'Marinera', t: 'normal', p: 0, a: 0, pp: 20, e: { me: [['def', 1], ['atk', 1]] }, d: 'Baile elegante con pañuelo: sube ataque y defensa.' },
+  huaylas: { n: 'Huaylas', t: 'fighting', p: 65, a: 100, pp: 15, d: 'Zapateo fuerte de la sierra.' },
+  danzafestiva: { n: 'Danza Festiva', t: 'fairy', p: 75, a: 100, pp: 15, e: { foe: [['atk', -1], 30] }, d: 'Baile tan alegre que al rival se le pasa la cólera.' },
+  danzasombria: { n: 'Danza Sombría', t: 'dark', p: 80, a: 100, pp: 15, d: 'Suelta bailando la mala vibra que absorbió.' },
+  danzatijeras: { n: 'Danza de Tijeras', t: 'steel', p: 85, a: 90, pp: 10, d: 'El baile andino de las tijeras, con mucho filo.' },
+});
+SPECIES.okukuma.b = [82, 62, 108, 38];  // lento, pero con muy buena defensa
+SPECIES.okukuma.ls = [[1, 'placaje'], [1, 'encanto'], [6, 'marinera'], [12, 'huaylas'], [18, 'danzafestiva'], [25, 'danzasombria'], [32, 'danzatijeras'], [40, 'danzadragon'], [46, 'fuerzalunar']];
 // el criaturario: primero las de antes, después las nuevas en su orden
 for (const [id] of NUEVAS) if (!DEX_ORDER.includes(id)) DEX_ORDER.push(id);
