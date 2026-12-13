@@ -251,7 +251,7 @@ registerMap('senda', {
     'TTTTTTTTTTTTTTTTTTTTTTTT'
   ],
   links: { w: { to: 'storyboard', d: 0 } },
-  enc: { grass: [['mturila', 10, 13, 10], ['chiunki', 10, 12, 3], ['salamandro', 10, 12, 2], ['hedroca', 10, 12, 2]] },
+  enc: { grass: [['inkolin', 10, 13, 9], ['mturila', 10, 13, 10], ['tsurusula', 12, 13, 2], ['tijerito', 10, 12, 4], ['bombillin', 10, 12, 4], ['lucierlaga', 10, 12, 3], ['polillux', 10, 12, 3], ['tripodin', 11, 13, 2]] }, // solo Runanka y bichos
   npcs: [
     { id: 'ale_senda', look: 'alessandro', name: 'Alessandro', x: 11, y: 10, dir: 'left', cond: () => flag('rapto') && !flag('ale_unido'), talk: () => S.aleSenda() },
     { id: 'ale_sigue', look: 'alessandro', name: 'Alessandro', x: 0, y: 14, follow: true, cond: () => flag('ale_unido') && !flag('runanka_ok'), talk: () => S.aleSigue() },
