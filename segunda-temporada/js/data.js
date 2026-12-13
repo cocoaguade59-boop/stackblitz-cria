@@ -290,6 +290,8 @@ const DIPLOMAS = [
 // ---------- CRIATURA (instancia) ----------
 const xpFor = (lv) => Math.floor(0.8 * lv * lv * lv);
 const STAGE_MUL = (s) => (s >= 0 ? (2 + s) / 2 : 2 / (2 - s));
+// criaturas retiradas del juego: en partidas viejas se convierten en otra
+const SPECIES_RENOMBRADAS = { ukukito: 'okukuma', ukukazo: 'okukuma', grajin: 'chiunki', grajeador: 'chiunki', pulpirata: 'chevipez' };
 class Mon {
   constructor(id, lv, o = {}) {
     if (id == null) return; // deserialización
@@ -330,5 +332,5 @@ class Mon {
   get fainted() { return this.hp <= 0; }
   movesAt(lv) { return this.sp.ls.filter(([l]) => l === lv).map(([, m]) => m); }
   toJSON() { return { id: this.id, lv: this.lv, xp: this.xp, iv: this.iv, nick: this.nick, sexo: this.sexo, hp: this.hp, status: this.status, slp: this.slp, moves: this.moves }; }
-  static from(o) { const m = new Mon(); Object.assign(m, o); if (!m.sexo) m.sexo = Math.random() < 0.5 ? 'm' : 'h'; m.moves = o.moves.map((x) => ({ ...x })); m.calc(); m.hp = clamp(o.hp, 0, m.maxhp); return m; }
+  static from(o) { const m = new Mon(); if (typeof SPECIES !== 'undefined' && !SPECIES[o.id]) o = { ...o, id: SPECIES_RENOMBRADAS[o.id] || 'cuyin', moves: o.moves.filter((x) => MOVES[x.id]) }; if (o.moves && !o.moves.length) o.moves = [{ id: 'placaje', pp: 35 }]; Object.assign(m, o); if (!m.sexo) m.sexo = Math.random() < 0.5 ? 'm' : 'h'; m.moves = o.moves.map((x) => ({ ...x })); m.calc(); m.hp = clamp(o.hp, 0, m.maxhp); return m; }
 }

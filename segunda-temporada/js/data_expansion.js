@@ -139,8 +139,6 @@ const NUEVAS = [
   ['relampagon', 'Relampagón', 'electric', 'fighting', 'dog', ['#e8a820', '#fff0b0', '#c83838'], ['band', 'jacket'], 0.9, 'a', null, 0, 'Perro relámpago de las escenas de persecución. Ladra en cámara lenta.'],
   ['vicunita', 'Vicuñita', 'ice', null, 'fox', ['#d8a868', '#fff4e0', '#80c8f0'], [], 0.6, 's', 'vicunieve', 30, 'Vicuñita de las alturas. Tiene la lana más fina del Reino y lo sabe. Posa en cada foto.'],
   ['vicunieve', 'Vicuñieve', 'ice', 'fairy', 'fox', ['#e8c090', '#ffffff', '#a8e0ff'], ['halo'], 0.9, 's', null, 0, 'Su lana atrapa la nieve de los apus. El Rey le pidió una chompa y ella le dijo que no.'],
-  ['ukukito', 'Ukukito', 'ice', null, 'ape', ['#3a3030', '#f0e0c0', '#e8e8f8'], ['scarf'], 0.6, 't', 'ukukazo', 30, 'Osito de anteojos que sueña con bailar en la nieve como los ukukus. Practica con un pasamontañas.'],
-  ['ukukazo', 'Ukukazo', 'ice', 'fighting', 'ape', ['#2a2424', '#f0e0c0', '#d8e8ff'], ['scarf', 'crown'], 0.95, 't', null, 0, 'Guardián de los nevados. Baila toda la noche en el Qoyllur Riti y al amanecer pelea como nadie.'],
   ['mukicito', 'Mukicito', 'ground', 'dark', 'imp', ['#a07040', '#e8c8a0', '#f0c040'], ['hat'], 0.55, 's', 'mukiron', 28, 'Duende de las minas. Si le invitas hojas de coca, te dice dónde está el oro. Si no, te esconde las herramientas.'],
   ['mukiron', 'Mukirón', 'ground', 'steel', 'imp', ['#806040', '#e0c098', '#a8b0c0'], ['hat'], 0.85, 'a', null, 0, 'Patrón de los socavones. Su casco brilla en la oscuridad y su risa se oye a tres túneles de distancia.'],
   ['cuyin', 'Cuyín', 'normal', null, 'hamster', ['#e8a060', '#fff4e0', '#704020'], [], 0.55, 't', 'cuyazo', 26, 'Cuy de la casa. Chilla cuando tiene hambre, o sea, todo el día. Es la mascota más querida del set.'],
