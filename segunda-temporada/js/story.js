@@ -370,10 +370,10 @@ const S = {
     await say('¡¿Ah?! ¡Algo me jala del pie! ¡AAAH!', 'Gabriela');
     await say('¡SON LOS MTURILA!', 'Alessandro');
     await say('¡A mí ni siquiera me gusta el jugo de Runanka!', 'Gabriela');
-    if (gab) { await walk(gab, 'rr', 3.2); WORLD.ents = WORLD.ents.filter((e) => e !== gab); }
+    if (gab) { await walk(gab, 'r', 3.2); WORLD.ents = WORLD.ents.filter((e) => e !== gab); }
     setFlag('rapto');
     await say('¡¡GABIII!! ¡Aguanta, voy por ti!', 'Alessandro');
-    if (ale) { await walk(ale, 'rrrr', 3.2); WORLD.ents = WORLD.ents.filter((e) => e !== ale); }
+    if (ale) { await walk(ale, 'r', 3.2); WORLD.ents = WORLD.ents.filter((e) => e !== ale); }
     WORLD.refreshNpcs();
     await say('Alessandro se metió corriendo al sendero del este, detrás de Gabriela. ¡Tienes que ir a ayudarlos!');
   },

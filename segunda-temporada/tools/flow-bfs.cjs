@@ -8,6 +8,7 @@ module.exports = async (p) => {
       // semillas: bordes abiertos, entrada, salida
       const seeds = [];
       for (let x = 0; x < m.w; x++) { if (ok(x, 0)) seeds.push([x, 0, 'N']); if (ok(x, m.h - 1)) seeds.push([x, m.h - 1, 'S']); }
+      for (let y = 0; y < m.h; y++) if (m.links && (m.links.w || m.links.e)) { if (ok(0, y)) seeds.push([0, y, 'W']); if (ok(m.w - 1, y)) seeds.push([m.w - 1, y, 'E']); }
       if (m.entry) seeds.push([m.entry.x, m.entry.y, 'entry']);
       if (!seeds.length) { probs.push(id + ': sin semillas'); continue; }
       const seen = new Set([seeds[0][0] + ',' + seeds[0][1]]); const q = [seeds[0]];

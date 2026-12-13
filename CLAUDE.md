@@ -70,3 +70,11 @@
 3. Publicar en el mismo enlace del usuario: artifact https://claude.ai/artifact/4a3Lyg1jZuLpxkC9Hz3K2w
    (actualizarlo con `url`, no crear uno nuevo).
 4. Commit y push a la rama `claude/gallant-thompson-4t35ro`.
+
+## Misión de los Runanka (hecha)
+- Paulo (herrero, Villa Storyboard x20 y8) → avisar a Alessandro (su casa en Pitch) → secuestro de Gabriela
+  al volver a Storyboard → **Sendero de los Runanka** (laberinto, mapa `senda`, salida este de Storyboard) →
+  Alessandro te sigue y cura tras cada pelea (frases tiernas + "cariño de amigos") → 3 Tsurusula sin curar
+  y sin huir → Ginsorula Alfa (no capturable) → Gabriela explica → regreso a Storyboard.
+- Sin la misión Tamara no pelea (flag `runanka_ok`). Equipo de Tamara subido a Nv13-15.
+- Flags: paulo_pide, ale_alerta, rapto, ale_unido, runanka_ok. Prueba: `tools/flow-runanka.cjs`.
