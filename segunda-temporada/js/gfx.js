@@ -432,7 +432,7 @@ const SPR_CACHE = {};
 const USER_MON = {};
 // tamaño en combate de algunas criaturas dibujadas (1 = tal cual); se dibujan abajo al centro
 // tamaño solo de la espalda (la que se ve cuando la criatura es tuya)
-const ESCALA_ESPALDA = { mturila: 0.6 };
+const ESCALA_ESPALDA = { mturila: 0.6, tsurusula: 0.7 };
 const ESCALA_USUARIO = { chiunki: 0.5, tunkintih: 0.75, chevipez: 0.75 };
 function userMonCanvas(id, back) {
   const im = USER_MON[id] && USER_MON[id][back ? 'espalda' : 'frente'];
