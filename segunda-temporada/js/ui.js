@@ -313,8 +313,10 @@ async function dexMenu() {
     return { label: String(i + 1).padStart(3, '0') + ' ' + (seen ? SPECIES[id].n : '-----'), sub: caught ? '●' : seen ? '○' : '', subCol: caught ? '#f87070' : '#c0c0c0' };
   });
   const nSeen = Object.keys(G.dex.seen).length, nCaught = Object.keys(G.dex.caught).length;
-  await listMenu({
-    title: 'CRIATURARIO', items, headerRight: () => nCaught + '/' + DEX_ORDER.length,
+  let start = 0;
+  for (;;) {
+  const k = await listMenu({
+    title: 'CRIATURARIO', items, start, headerRight: () => nCaught + '/' + DEX_ORDER.length,
     top: (ctx, it, k) => {
       const id = DEX_ORDER[k], seen = Debug.on || G.dex.seen[id], caught = Debug.on || G.dex.caught[id];
       ctx.fillStyle = '#e83848'; ctx.fillRect(0, 0, W, H); ctx.fillStyle = '#f8f0f0'; ctx.fillRect(6, 24, W - 12, H - 30);
@@ -328,8 +330,92 @@ async function dexMenu() {
       if (seen) { typeBadge(ctx, SPECIES[id].t, 104, 76); if (SPECIES[id].t2) typeBadge(ctx, SPECIES[id].t2, 148, 76); }
       if (caught) wrapText(SPECIES[id].d, 29).slice(0, 4).forEach((l, i) => txt(ctx, l, 12, 136 + i * 12, COL.ink, null));
       else txt(ctx, seen ? 'Crea un vínculo para saber más.' : 'Todavía no la viste.', 12, 140, COL.dim, null);
+      txt(ctx, seen ? 'A: ver ficha' : '', W - 10, 30, '#c03040', null, 'right');
     },
   });
+  if (k < 0) return;
+  start = k;
+  const id = DEX_ORDER[k];
+  if (!(Debug.on || G.dex.seen[id])) { sfx('wrong'); continue; }
+  await open(new DexEntryScene(k));
+  }
+}
+
+// ---------- FICHA DEL CRIATURARIO: descripción / hábitat / línea evolutiva ----------
+function evoTargets(id) { const sp = SPECIES[id]; if (sp.evoSexo) return [sp.evoSexo.m, sp.evoSexo.h].filter(Boolean).map((e) => [e[0], e[1], sp.evoSexo.m && sp.evoSexo.m[0] === e[0] && sp.evoSexo.h && sp.evoSexo.h[0] === e[0] ? '' : e === sp.evoSexo.m ? 'macho' : 'hembra']); return sp.evo ? [[sp.evo[0], sp.evo[1], '']] : []; }
+function evoRoot(id) { for (let g = 0; g < 5; g++) { const par = Object.keys(SPECIES).find((q) => evoTargets(q).some((t) => t[0] === id)); if (!par) return id; id = par; } return id; }
+function dexHabitat(id) {
+  const out = [];
+  for (const m of Object.values(MAPS)) {
+    if (!m.enc) continue;
+    for (const [kind, tbl] of Object.entries(m.enc)) for (const r of tbl || []) if (r[0] === id) out.push({ map: m.name || m.id, lv: r[1] === r[2] ? 'Nv' + r[1] : 'Nv' + r[1] + '-' + r[2], kind: kind === 'cave' ? 'cueva' : 'pasto' });
+  }
+  const seenNames = new Set(); return out.filter((o) => (seenNames.has(o.map + o.kind) ? false : seenNames.add(o.map + o.kind)));
+}
+class DexEntryScene {
+  constructor(k) { this.k = k; this.id = DEX_ORDER[k]; this.tab = 0; this.opaque = true; }
+  get caught() { return Debug.on || G.dex.caught[this.id]; }
+  update() {
+    if (Input.rep.left) { this.tab = (this.tab + 2) % 3; sfx('blip'); }
+    if (Input.rep.right) { this.tab = (this.tab + 1) % 3; sfx('blip'); }
+    if (Input.B || Input.A) { sfx('back'); return this.done(); }
+    if (Input.tap) {
+      for (let i = 0; i < 3; i++) if (hit({ x: 6 + i * 82, y: 40, w: 78, h: 30 })) { this.tab = i; sfx('blip'); }
+      if (hit({ x: 168, y: 170, w: 84, h: 20 })) { sfx('back'); return this.done(); }
+    }
+  }
+  monPic(ctx, id, x, y, size) {
+    const seen = Debug.on || G.dex.seen[id], caught = Debug.on || G.dex.caught[id];
+    ctx.fillStyle = '#dde4ee'; ctx.fillRect(x, y, size, size);
+    if (seen) ctx.drawImage(caught ? creatureSprite(id) : silhouette(id), x + 1, y + 1, size - 2, size - 2);
+    else txt(ctx, '?', x + size / 2, y + size / 2 - 4, '#a0a8b8', null, 'center');
+  }
+  drawTop(ctx) {
+    const id = this.id, sp = SPECIES[id];
+    ctx.fillStyle = '#e83848'; ctx.fillRect(0, 0, W, H); ctx.fillStyle = '#f8f0f0'; ctx.fillRect(6, 24, W - 12, H - 30);
+    txt(ctx, '#' + String(this.k + 1).padStart(3, '0') + ' ' + sp.n, 8, 8, '#fff', '#801828');
+    txt(ctx, ['Descripción', 'Hábitat', 'Evolución'][this.tab], W - 8, 8, '#ffe0a0', '#801828', 'right');
+    if (this.tab === 0) {
+      this.monPic(ctx, id, 12, 30, 70);
+      typeBadge(ctx, sp.t, 90, 34); if (sp.t2) typeBadge(ctx, sp.t2, 134, 34);
+      if (this.caught) {
+        const b = sp.b; txt(ctx, 'PS ' + b[0] + ' Atq ' + b[1], 90, 52, COL.dim, null); txt(ctx, 'Def ' + b[2] + ' Vel ' + b[3], 90, 64, COL.dim, null);
+        wrapText(sp.d, 29).slice(0, 7).forEach((l, i) => txt(ctx, l, 12, 106 + i * 11, COL.ink, null));
+      } else txt(ctx, 'Crea un vínculo para leer su ficha.', 12, 110, COL.dim, null);
+    } else if (this.tab === 1) {
+      const h = dexHabitat(id);
+      if (!h.length) {
+        const pre = Object.keys(SPECIES).some((q) => evoTargets(q).some((t) => t[0] === id));
+        wrapText(pre ? 'No vive en estado salvaje. Solo aparece cuando su forma anterior evoluciona.' : 'No se la ha visto en estado salvaje. Dicen que se consigue de otra manera...', 29).forEach((l, i) => txt(ctx, l, 12, 40 + i * 12, COL.dim, null));
+      } else h.slice(0, 8).forEach((o, i) => {
+        const y = 32 + i * 19; ctx.fillStyle = i % 2 ? '#ece4e4' : '#f4e8d8'; ctx.fillRect(10, y, W - 20, 17);
+        txt(ctx, o.map.slice(0, 20), 14, y + 5, COL.ink, null); txt(ctx, o.lv, W - 14, y + 5, '#c03040', null, 'right');
+      });
+    } else {
+      // línea evolutiva: columnas por etapa, ramas una debajo de otra
+      const root = evoRoot(id), cols = [];
+      const walk = (q, d, cond) => { (cols[d] = cols[d] || []).push({ id: q, cond }); for (const t of evoTargets(q)) walk(t[0], d + 1, { lv: 'Nv' + t[1], sx: t[2] }); };
+      walk(root, 0, null);
+      const nc = cols.length, cw = Math.floor((W - 12) / nc);
+      cols.forEach((col, d) => col.forEach((e, j) => {
+        const size = col.length > 1 ? 42 : 64, step = size + 36, cx = 6 + d * cw + cw / 2;
+        const top = 28 + (H - 34) / 2 - (col.length * step) / 2 + j * step;
+        this.monPic(ctx, e.id, cx - size / 2, top + 10, size);
+        if (e.id === id) { ctx.strokeStyle = '#e83848'; ctx.lineWidth = 2; ctx.strokeRect(cx - size / 2 - 1, top + 9, size + 2, size + 2); }
+        const seen = Debug.on || G.dex.seen[e.id];
+        txt(ctx, (seen ? SPECIES[e.id].n : '?????').slice(0, 10), cx, top + size + 13, COL.ink, null, 'center');
+        if (e.cond) { txt(ctx, '→' + e.cond.lv, cx, top + 1, '#c03040', null, 'center'); if (e.cond.sx) txt(ctx, '(' + e.cond.sx + ')', cx, top + size + 24, '#c03040', null, 'center'); }
+      }));
+      if (nc === 1) txt(ctx, 'No evoluciona.', W / 2, H - 16, COL.dim, null, 'center');
+    }
+  }
+  drawBot(ctx) {
+    botBackdrop(ctx);
+    ctx.fillStyle = '#1c2238'; ctx.fillRect(0, 0, W, 18);
+    txt(ctx, 'FICHA', 6, 5, '#f8f8f8', '#000'); txt(ctx, '◄ ► cambiar apartado', W - 6, 5, COL.gold, '#000', 'right');
+    ['Info', 'Hábitat', 'Evolución'].forEach((n, i) => pill(ctx, 6 + i * 82, 40, 78, 30, i === this.tab ? '#e83848' : '#46507a', n, { sel: i === this.tab }));
+    pill(ctx, 168, 170, 84, 20, '#c05050', 'VOLVER');
+  }
 }
 
 // ---------- PROA (almacén) ----------
