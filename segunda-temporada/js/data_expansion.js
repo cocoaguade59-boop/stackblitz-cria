@@ -210,6 +210,10 @@ for (const [id, n, t, t2, a, c, f, s, perf, evo, evoLv, d] of NUEVAS) {
 // estadísticas a mano [PS, Ataque, Defensa, Velocidad] (el juego tiene un solo Ataque y una sola Defensa)
 SPECIES.tunkinti.b = [66, 92, 50, 104];   // macho: rapidísimo y pega fuerte con fuego, pero es frágil
 SPECIES.tunkintih.b = [82, 58, 124, 38];  // hembra: lenta, pero una muralla de piedra
+// línea de las hormigas: las primeras etapas son modestas para que la evolución final se sienta como premio
+SPECIES.mturila.b = [44, 50, 42, 56];
+SPECIES.tsurusula.b = [56, 62, 56, 70];
+SPECIES.ginsorula.b = [70, 118, 60, 108];  // ataque sobresaliente, muy rápida, defensa casi igual a Tsurusula
 // líneas que evolucionan distinto según sea macho o hembra
 // Tsurusula: el macho no evoluciona; la hembra sí al Nv25, pero solo si sabe un ataque de tipo Lucha
 SPECIES.tsurusula.evoSexo = { m: null, h: ['ginsorula', 25, 'fighting'] };
