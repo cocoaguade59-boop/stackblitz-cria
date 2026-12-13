@@ -178,7 +178,6 @@ const NUEVAS = [
   ['llamita', 'Llamita', 'normal', null, 'goat', ['#f8f0e0', '#c86048', '#e8c040'], [], 0.6, 't', 'alpacon', 30, 'Llama del Qhapaq Ñan. Escupe a quien no la saluda. Así son las reglas.'],
   ['alpacon', 'Alpacón', 'normal', 'fairy', 'goat', ['#fff8f0', '#e870a0', '#f0c040'], [], 0.9, 't', null, 0, 'Alpaca esponjosa. Su lana es tan suave que el Rey la usa de almohada.'],
   ['kuntur', 'Kúntur', 'flying', 'psychic', 'bird', ['#202028', '#f8f8f8', '#e85848'], ['crest'], 0.95, 'a', null, 0, 'Cóndor mensajero de los apus. Lleva los deseos de la gente hasta las montañas. Los tuyos también, si son sinceros.'],
-  ['pulpirata', 'Pulpirata', 'water', 'dark', 'jelly', ['#c85060', '#f8c8d0', '#303038'], [], 0.8, 'a', null, 0, 'Pulpo pirata. Copia películas y las vende en el mercado. No lo denuncies: tiene ocho brazos.'],
   ['amaru', 'Amaru', 'dragon', 'water', 'serpent', ['#3aa078', '#f0d060', '#e84848'], ['whiskers'], 1, 'a', null, 0, 'Serpiente sagrada entre dos mundos. Cuando se mueve bajo tierra, los ríos cambian de rumbo. Respétala y te trae lluvia.'],
   ['anguilin', 'Anguilín', 'electric', 'water', 'serpent', ['#5a7090', '#f0e060', '#f8f8a0'], ['whiskers'], 0.6, 's', 'anguilazo', 30, 'Anguila del Amazonas. Da toquecitos de cariño. Los toquecitos son de trescientos voltios.'],
   ['anguilazo', 'Anguilazo', 'electric', 'water', 'serpent', ['#3a5070', '#f8e040', '#ffffff'], ['whiskers'], 0.95, 'a', null, 0, 'Cuando se enoja, se va la luz en toda la feria. Siempre le echan la culpa al generador.'],
@@ -191,6 +190,7 @@ const NUEVAS = [
   ['chiunki', 'Chiunki', 'normal', 'flying', 'bird', ['#d06850', '#c0bcb8', '#f0a040'], [], 0.55, 'd', 'tunkinti', 21, 'Pichón de gallito de las rocas. Es asustadizo y llora cuando se separa de su mamá, pero su huevo de piedra lo protege hasta que madura.'],
   ['tunkinti', 'Tunkinti', 'fire', 'flying', 'bird', ['#d83828', '#282830', '#f0c020'], [], 1, 'a', null, 0, 'Gallito de las rocas macho, ya adulto. Su cresta arde como el sol del amanecer en la selva alta y baila en las peñas para impresionar. Nadie le dice que no.'],
   ['tunkintih', 'Tunkinti', 'rock', 'flying', 'bird', ['#c8a068', '#302c30', '#58c8d8'], [], 1, 'd', null, 0, 'Gallito de las rocas hembra. Sus plumas pardas la esconden entre las peñas, donde construye su nido de barro. Cuida a sus pichones con garras de piedra y una mirada que no perdona.'],
+  ['chevipez', 'Chevipez', 'water', 'plant', 'jelly', ['#f090a8', '#90d040', '#e86830'], [], 0.6, 't', null, 0, 'Pececito de cebiche fresquito: cuerpo de pescado, rodajita de camote y su limón de compañero. Dicen que su jugo es leche de tigre y que levanta a cualquiera después de una noche larga.'],
   ['nebulon', 'Nebulón', 'psychic', 'ghost', 'jelly', ['#5838a0', '#b8a8f0', '#f8e070'], ['crown'], 1, 'r', null, 0, 'Criatura de las estrellas. Dicen que ya vio todas las películas que todavía no se filman.'],
 ];
 const RARAS = new Set(['nebulon', 'amaru', 'garsawx']);
