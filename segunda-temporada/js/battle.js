@@ -245,6 +245,7 @@ class Battle {
       }
       if (c === 'run') {
         if (!this.wild) { await msgB(this.o.rehearsal ? '¿Abandonar el ensayo? ¡El show debe continuar!' : '¡No se huye de un combate entre personas! Sería de muy mala educación.'); if (this.o.rehearsal && (await ask('¿Salir del ensayo?', ['Sí', 'No'])) === 0) return 'run'; continue; }
+        if (this.o.noRun) { await msgB('¡Están rodeando a Gabriela! No puedes huir ahora.'); continue; }
         this.runTries++;
         if (this.me.spe >= this.foe.spe || chance(0.5 + this.runTries * 0.15)) { sfx('run'); await msgB('¡Escapaste sin problemas!'); return 'run'; }
         await msgB('¡No pudiste escapar!');

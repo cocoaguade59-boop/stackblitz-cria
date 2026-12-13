@@ -82,7 +82,7 @@ registerMap('pitch', {
 registerMap('pitch_ale', {
   name: 'Casa-estudio de Alessandro', inside: true, music: 'town', rows: houseRows(), entry: HOUSE_ENTRY,
   npcs: [
-    { id: 'ale', look: 'alessandro', name: 'Alessandro', x: 3, y: 1, dir: 'down', cond: () => flag('intro') && !POST(), talk: () => S.alessandroHouse() },
+    { id: 'ale', look: 'alessandro', name: 'Alessandro', x: 3, y: 1, dir: 'down', cond: () => flag('intro') && !POST() && !(flag('ale_alerta') && !flag('runanka_ok')), talk: () => S.alessandroHouse() },
     { id: 'gab', look: 'gabriela', name: 'Gabriela', x: 6, y: 1, dir: 'down', cond: () => !flag('gabLeft'), talk: () => S.gabrielaHouse() },
   ],
 });
@@ -175,15 +175,16 @@ registerMap('storyboard', {
     'TE.........++........J.T',
     'T.f.....S..++......f...T',
     'T..........++..........T',
-    'T..........::..........T',
-    'T..........::..........T',
-    'T..........::..........T',
+    'T..........::.......::::',
+    'T..........::.......::::',
+    'T..........::.......::::',
     'T....:.....::.....:....T',
     'T....:::::::::::::::...T',
     'T.ff.......::.......ff.T',
     'TTTTTTTTTTT::TTTTTTTTTTT',
   ],
-  links: { s: { to: 'ruta1', d: -4 }, n: { to: 'ruta2', d: -3 } },
+  links: { s: { to: 'ruta1', d: -4 }, n: { to: 'ruta2', d: -3 }, e: { to: 'senda', d: 0 } },
+  onEnter: () => S.raptoCheck(),
   buildings: [
     { x: 2, y: 3, w: 7, h: 5, kind: 'studio', to: 'sb_studio' },
     { x: 16, y: 3, w: 5, h: 4, kind: 'house', roof: '#d05858', to: 'sb_casa' },
@@ -197,14 +198,18 @@ registerMap('storyboard', {
     { id: 'sb2', look: 'vikingo2', name: 'Don Ernesto', x: 6, y: 18, dir: 'up', text: 'Las criaturas de Fuego, Agua y Planta se cuidan entre ellas como una familia rara. Se pelean, pero se quieren. Como cualquier familia.' },
     { id: 'fabiana_sb', look: 'fabiana', name: 'Fabiana', x: 9, y: 13, dir: 'down', cond: () => G.host === 'luis', talk: () => S.fabiana() },
     { id: 'edison', look: 'edison', name: 'Edison', x: 13, y: 11, dir: 'down', cond: POST, talk: () => S.edison() },
+    { id: 'paulo', look: 'paulo', name: 'Paulo', x: 20, y: 8, dir: 'down', talk: () => S.paulo() },
+    { id: 'ale_sb', look: 'alessandro', name: 'Alessandro', x: 19, y: 13, dir: 'right', cond: () => flag('ale_alerta') && !flag('rapto'), talk: () => S.raptoCheck() },
+    { id: 'gab_sb', look: 'gabriela', name: 'Gabriela', x: 21, y: 14, dir: 'left', cond: () => flag('ale_alerta') && !flag('rapto'), talk: () => S.raptoCheck() },
   ],
+  events: [13, 14, 15].map((y) => ({ x: 22, y, cond: () => !flag('rapto'), run: () => S.sendaCerrada() })),
   finds: [{ x: 22, y: 2, item: 'inc_plant' }, { x: 1, y: 13, item: 'fragmento', hidden: true }],
 });
 registerMap('sb_studio', {
   name: 'Estudio de Tamara', inside: true, music: 'town', rows: studioRows(), entry: STUDIO_ENTRY, bg: 'stage',
   npcs: [
     { id: 'tamara', look: 'tamara', name: 'Tamara', x: 5, y: 2, dir: 'down', talk: () => S.tamara() },
-    { id: 'sbaide', look: 'vikingo', name: 'Ayudante', x: 3, y: 6, dir: 'right', text: () => (flag('dip_foto') ? 'Tamara dijo que tu equipo tenía "buena composición". Es lo más lindo que le escuché decir. Y le escuché decir "qué lindo" a una piedra.' : 'Tamara te va a pedir equilibrio: una criatura de Fuego, una de Agua y una de Planta en tu equipo. En la Ruta 1 hay de todo si buscas en el pasto.') },
+    { id: 'sbaide', look: 'vikingo', name: 'Ayudante', x: 3, y: 6, dir: 'right', text: () => (!flag('runanka_ok') && !flag('dip_foto') ? 'Los Proas gastan mucha energía, por eso los Runanka los ayudan siempre con su jugo. Pero el Runanka de Tamara desapareció... Dicen que Paulo, el herrero de afuera, sabe algo.' : flag('dip_foto') ? 'Tamara dijo que tu equipo tenía "buena composición". Es lo más lindo que le escuché decir. Y le escuché decir "qué lindo" a una piedra.' : 'Tamara te va a pedir equilibrio: una criatura de Fuego, una de Agua y una de Planta en tu equipo. En la Ruta 1 hay de todo si buscas en el pasto.') },
   ],
 });
 registerMap('sb_casa', {
@@ -217,6 +222,45 @@ registerMap('sb_casa2', {
   npcs: [{ id: 'sbc2', look: 'vikinga', name: 'Profe Inés', x: 3, y: 3, dir: 'down', talk: () => S.tablaTipos() }],
 });
 proaCenter('sb_proa', 'storyboard', STOCK2);
+
+// =====================================================================
+//  SENDERO DE LOS RUNANKA (laberinto, misión de Alessandro)
+// =====================================================================
+registerMap('senda', {
+  name: 'Sendero de los Runanka', music: 'route', bg: 'grass',
+  rows: [
+    'TTTTTTTTTTTTTTTTTTTTTTTT',
+    'T,,,,,,T.......TTT...f.T',
+    'T,TTTT,T.TTTTT.TTT.....T',
+    'T,T..T,T.T,,,T.TTT.....T',
+    'T,T..T...T,T,T...T.....T',
+    'T,TT.TTTTT,T,TTT.TTT.TTT',
+    'T...........T....,,T.T.T',
+    'TTTTTT.TTTT.T.TTTT.T.T.T',
+    'T,,,,T.T,,T...T..T.T...T',
+    'T,TT,T.T,,TTTTT.TTTTTT.T',
+    'T,T..T...........,,T...T',
+    'T,T.TTTTTT.TTTTT,,,TTT.T',
+    'T...T,,,,T.T...TTT.....T',
+    '....T,TT,T.T.T.....TTT.T',
+    '......T,,..T.TTTTT.T...T',
+    '....T.TTTTTT.....T...T.T',
+    'TTT.T.......TTT.TTTT.T.T',
+    'T,,.TTTTT.T.T,,.....T..T',
+    'T,,.......T...,,TT.....T',
+    'TTTTTTTTTTTTTTTTTTTTTTTT'
+  ],
+  links: { w: { to: 'storyboard', d: 0 } },
+  enc: { grass: [['mturila', 10, 13, 10], ['chiunki', 10, 12, 3], ['salamandro', 10, 12, 2], ['hedroca', 10, 12, 2]] },
+  npcs: [
+    { id: 'ale_senda', look: 'alessandro', name: 'Alessandro', x: 11, y: 10, dir: 'left', cond: () => flag('rapto') && !flag('ale_unido'), talk: () => S.aleSenda() },
+    { id: 'ale_sigue', look: 'alessandro', name: 'Alessandro', x: 0, y: 14, follow: true, cond: () => flag('ale_unido') && !flag('runanka_ok'), talk: () => S.aleSigue() },
+    { id: 'gab_senda', look: 'gabriela', name: 'Gabriela', x: 20, y: 2, dir: 'down', cond: () => flag('rapto') && !flag('runanka_ok'), talk: () => S.alfa() },
+  ],
+  events: [{ x: 20, y: 5, cond: () => flag('rapto') && !flag('runanka_ok'), run: () => S.alfa() }],
+  afterBattle: () => S.aleCura(),
+  finds: [{ x: 1, y: 8, item: 'cafe', n: 2 }, { x: 13, y: 17, item: 'cristal', n: 3 }, { x: 22, y: 1, item: 'tecito', hidden: true }],
+});
 
 // =====================================================================
 //  RUTA 2

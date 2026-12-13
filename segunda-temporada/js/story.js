@@ -15,6 +15,13 @@ function currentObjective() {
   if (!flag('dip_foto')) {
     const has = (t) => G.party.some((m) => hasType(m, t));
     if (!flag('tamaraMet')) return 'Viaja al norte por la Ruta 1 hasta Villa Storyboard.';
+    if (flag('paulo_pide') && !flag('runanka_ok')) {
+      if (!flag('ale_alerta')) return 'Avísale a Alessandro, en Aldea Pitch, que los Runanka están desapareciendo.';
+      if (!flag('rapto')) return 'Vuelve a Villa Storyboard: Alessandro y Gabriela te esperan al lado derecho.';
+      if (!flag('ale_unido')) return '¡Se llevaron a Gabriela! Entra al Sendero de los Runanka (este de Storyboard) y busca a Alessandro.';
+      return 'Llega al fondo del Sendero de los Runanka y rescata a Gabriela.';
+    }
+    if (flag('tamaraCansada') && !flag('runanka_ok')) return 'Tamara no tiene energía. Habla con Paulo, el herrero de Villa Storyboard.';
     return 'Tamara pide Fuego, Agua y Planta en tu equipo. Tienes: ' + ['fire', 'water', 'plant'].map((t) => (has(t) ? '✓' : '✗') + TYPES[t].n).join(' ');
   }
   if (!flag('tr_gab2')) return 'Gabriela te espera en la Ruta 2, al norte de Storyboard.';
@@ -165,6 +172,17 @@ const S = {
       G.lastHeal = { map: 'pitch_nicole', x: 6, y: 1 };
       return;
     }
+    if (flag('paulo_pide') && !flag('ale_alerta')) {
+      const ale = npc('ale'); if (ale) await exclaim(ale);
+      await say(['¿¡QUÉ!? ¿¡Runanka desaparecidos!? No, no, no, no. Eso no puede ser, causa.',
+        'Los Runanka son mi familia. Bueno, mi familia es mi familia, pero los Runanka también. Desde chiquito los cuido. En la tienda de mis papás vendemos su jugo y todo el reino viene a comprarlo.',
+        'Si les pasa algo... ¡Ya fue! Voy para Storyboard ahorita mismo.',
+        '(Alessandro saca su teléfono con las manos temblando.)',
+        'Aló, ¿Gabi? Sí, soy yo. Oye, ¿me acompañas a Storyboard? Desaparecen los Runanka. ...Ya sé que no te gusta su jugo. Pero me gustas tú. O sea... me gusta que me acompañes. Como amiga. ¡Chau!',
+        'Listo, Gabriela viene. Nos vemos en Villa Storyboard, al lado derecho del pueblo, {P}. ¡Rápido!'], 'Alessandro');
+      setFlag('ale_alerta'); WORLD.refreshNpcs();
+      return;
+    }
     const hints = [
       'La Proa es la terminal de los Centros: ahí dejas criaturas descansando y fabricas cristales. Luaz te cura al equipo gratis. Bueno, a cambio de buena onda.',
       'Si una criatura te gana siempre, cambia de tipo, pe. No es ser cobarde, es estrategia. Ser cobarde es otra cosa. La conozco bien, ja.',
@@ -313,6 +331,125 @@ const S = {
       'Y ojo: si una criatura tiene dos tipos, la efectividad se multiplica. Un golpe puede ser súper superefectivo... o no hacerle nada.'], 'Profe Inés');
   },
 
+  // ---------- MISIÓN: LOS RUNANKA DESAPARECIDOS ----------
+  async paulo() {
+    if (!flag('paulo_pide')) {
+      await say(['Hola. Soy Paulo, el herrero. Antes andaba siempre con los de Entretres... últimamente ando más por mi cuenta. Buscando lo mío, ¿sabes?',
+        'Pero eso no importa ahora. Hay un problema: están desapareciendo los Runanka. Los del pueblo, los de la ruta... hasta el mío.',
+        'Su jugo es lo que nos da energía a todos. A los Proas sobre todo. Tamara ya no puede ni pelear sin el suyo.',
+        '¿Puedes hacerme un favor? Avísale a Alessandro, en Aldea Pitch. Él protege a los Runanka desde siempre. Si alguien sabe qué hacer, es él.'], 'Paulo');
+      setFlag('paulo_pide');
+      return;
+    }
+    if (!flag('runanka_ok')) {
+      if (!flag('ale_alerta')) return say('Alessandro vive en Aldea Pitch, al sur. Por favor, apúrate. Mi Runanka es medio despistado, pero es mío.', 'Paulo');
+      if (!flag('rapto')) return say('¿Alessandro viene en camino? Bien. Dile que el rastro va hacia el este del pueblo. Huele a azúcar por ahí.', 'Paulo');
+      return say('Se llevaron a Gabriela por el sendero del este... Ten cuidado. Lo que sea que esté ahí tiene garras y le gusta lo dulce.', 'Paulo');
+    }
+    if (!flag('paulo_gracias')) {
+      setFlag('paulo_gracias');
+      await say(['¡Mi Runanka volvió! Llegó solito, con la tapita chueca y cara de haberse divertido. Gracias, de verdad.',
+        'Soy herrero. Estoy preparando unos aditamentos para enseñarles ataques nuevos a las criaturas. Todavía no están listos... pero tú vas a ser el primero en verlos.',
+        'Por ahora, toma esto.'], 'Paulo');
+      await giveItem('cafedoble', 2); await giveItem('cristal', 3);
+      return;
+    }
+    return say(pick(['Ve donde Tamara. Ya tomó su jugo de Runanka y anda con toda la energía del mundo. Prepárate.', 'Sé lo mismo que un Proa, pero no soy Proa. A veces pienso que es mejor así. A veces no.']), 'Paulo');
+  },
+  async sendaCerrada() {
+    await say('Unas ramas tupidas cierran el paso al este. Del otro lado se escuchan zumbidos... y huele a dulce.');
+    await walk(P(), 'l');
+  },
+  async raptoCheck() {
+    if (!flag('ale_alerta') || flag('rapto') || WORLD.map.id !== 'storyboard') return;
+    const ale = npc('ale_sb'), gab = npc('gab_sb');
+    if (ale) await exclaim(ale);
+    await say('¡{P}! ¡Aquí, aquí! Gabi encontró unas huellitas raras por el lado derecho del pueblo.', 'Alessandro');
+    await say('Huellitas con garras. Y huele a azúcar. ¿Por qué todo huele a azúcar acá? ...Oigan, ¿qué es ese zumbido?', 'Gabriela');
+    if (gab) { await exclaim(gab); gab.dir = 'right'; }
+    await say('¡¿Ah?! ¡Algo me jala del pie! ¡AAAH!', 'Gabriela');
+    await say('¡SON LOS MTURILA!', 'Alessandro');
+    await say('¡A mí ni siquiera me gusta el jugo de Runanka!', 'Gabriela');
+    if (gab) { await walk(gab, 'rr', 3.2); WORLD.ents = WORLD.ents.filter((e) => e !== gab); }
+    setFlag('rapto');
+    await say('¡¡GABIII!! ¡Aguanta, voy por ti!', 'Alessandro');
+    if (ale) { await walk(ale, 'rrrr', 3.2); WORLD.ents = WORLD.ents.filter((e) => e !== ale); }
+    WORLD.refreshNpcs();
+    await say('Alessandro se metió corriendo al sendero del este, detrás de Gabriela. ¡Tienes que ir a ayudarlos!');
+  },
+  async aleSenda() {
+    const ale = npc('ale_senda');
+    if (ale) { await exclaim(ale); face(ale, P()); }
+    await say(['¡{P}! ¡Viniste! Qué alivio, causa.',
+      'Te confieso algo: no tengo nada de sentido de la orientación. Llevo como veinte minutos dando vueltas al mismo árbol. Ya le puse nombre: Raúl.',
+      'Pero voy a encontrar a Gabi. Sí o sí. Te sigo, así llegamos más rápido.',
+      'Y mientras tanto yo cuido a tu equipo: después de cada pelea te los curo. Es lo menos que puedo hacer.'], 'Alessandro');
+    const pos = ale ? { x: ale.x, y: ale.y } : { x: P().x, y: P().y };
+    setFlag('ale_unido'); WORLD.refreshNpcs();
+    const f = npc('ale_sigue'); if (f) { f.x = pos.x; f.y = pos.y; f.dir = ale ? ale.dir : 'down'; }
+    await this.aleCura(true);
+  },
+  async aleCura(force) {
+    if (!flag('ale_unido') || flag('runanka_ok') || this._gauntlet || WORLD.map.id !== 'senda') return;
+    if (!force && G.party.every((m) => m.hp === m.maxhp && !m.status)) return;
+    const prev = G.lastHeal;
+    await healParty('Alessandro');
+    G.lastHeal = prev; // si pierdes, igual despiertas en el Centro Proa
+    const n = (G.flags.aleCuraN || 0); G.flags.aleCuraN = n + 1;
+    const tiernas = [
+      ['¡Listo, equipo curadito! ...Gabi siempre me cura a mí cuando me raspo. Con curitas de gatitos. Tiene una sonrisa que cura más que las curitas.', '...O sea, como amiga, ¿ya? Cariño de amigos. Normal.'],
+      ['¡Ya están como nuevos! Ojalá Gabi esté bien... Si le pasa algo, no sé qué haría. Es la persona más bonita que conozco. Por dentro. Y por fuera. Y por los costados.', '...Bonita de amiga, ah. Así se dice entre amigos. Creo.'],
+      ['¡Curados! ¿Sabías que Gabi se ríe como un pajarito? Le cuento chistes malos solo para escucharla.', 'Los amigos se cuentan chistes. Es amistad. Pura amistad. No me mires así.'],
+      ['¡Listo! Cuando la encontremos le voy a dar un abrazo de esos largos. Bien largo.', 'Un abrazo de amigos. Largo de amigos. Ya, ya, sigamos caminando.'],
+      ['¡Equipo al cien! Gabi me dijo una vez que yo era su persona favorita. Yo le dije que ella también. Y luego nos quedamos callados como diez minutos.', '...Callados de amigos. Así nos quedamos los amigos. ¡Vamos!'],
+    ];
+    await say(tiernas[n % tiernas.length], 'Alessandro');
+  },
+  async aleSigue() {
+    await say(pick(['Tú guíame, {P}. Si yo guío, terminamos en Cantera Rodaje. O en el mar.', 'Gabi... aguanta. Ya vamos. (Lo dice bajito, pero lo escuchaste.)', 'Raúl, el árbol, me caía bien. Pero ya no lo quiero volver a ver.']), 'Alessandro');
+  },
+  async alfa() {
+    if (!flag('ale_unido')) {
+      await say('Zumbidos furiosos salen del claro de adelante. Sería mejor no entrar solo... Alessandro debe andar perdido por el laberinto. Búscalo primero.');
+      return walk(P(), 'd');
+    }
+    const gab = npc('gab_senda'), ale = npc('ale_sigue');
+    if (gab) await exclaim(gab);
+    await say('¡{P}! ¡ALE! ¡Aquí! ¡Estos bichos me tienen rodeada y no paran de oler mi casaca!', 'Gabriela');
+    await say('¡Gabi! ¡Mi amor...! ¡Mi amor por la amistad! ¡Mi amiga! ¡Ya vamos!', 'Alessandro');
+    await say(['¡Cuidado, {P}! ¡Vienen las Tsurusula, tres seguiditas!', 'No puedo curarte en medio de esto, están por todos lados. ¡Aguanta!'], 'Alessandro');
+    this._gauntlet = true;
+    try {
+      const lvs = [13, 14, 15];
+      for (let i = 0; i < lvs.length; i++) {
+        if (i > 0) await say(i === 1 ? '¡Ahí viene otra!' : '¡La última! ¡Es la más grande!', 'Alessandro');
+        const r = await doBattle({ wild: new Mon('tsurusula', lvs[i]), bg: 'grass', noRun: true });
+        if (r === 'lose') return;
+      }
+      sfx('exclaim'); await wait(20);
+      await say('De pronto, todo queda en silencio. Los árboles se mueven. Algo enorme baja desde las ramas...');
+      await say('¡Es una Ginsorula! Pero... es gigante. ¡Es la ALFA, la matriarca de la colonia!', 'Gabriela');
+      const alfa = new Mon('ginsorula', 17); alfa.sexo = 'h'; alfa.nick = 'Ginsorula Alfa';
+      alfa.maxhp = Math.floor(alfa.maxhp * 1.8); alfa.def = Math.floor(alfa.def * 1.15); alfa.hp = alfa.maxhp;
+      markSeen('ginsorula');
+      const r = await doBattle({ wild: alfa, bg: 'grass', noRun: true, noCatch: true });
+      if (r === 'lose') return;
+    } finally { this._gauntlet = false; }
+    setFlag('runanka_ok');
+    const prev = G.lastHeal; await healParty('Alessandro'); G.lastHeal = prev;
+    await say(['¡Ya, ya! ¡Paren! Escúchenme, ya entendí todo.',
+      'Nacieron nuevos Mturila hace poquito. Pero la Ginsorula estaba muy ocupada con otros asuntos de la colonia, y los bebés se distrajeron.',
+      'Olieron a los Runanka, que son dulcecitos, y se pusieron a jugar con ellos. Jugando, jugando, se los trajeron todos hasta acá.',
+      'Y a mí me jalaron porque... no sé, ¿huelo a Runanka? Nunca tomo su jugo. ¡NUNCA!',
+      'La Ginsorula va a buscar a sus bebés y los va a educar mejor. Ya la vi: tiene cara de mamá molesta. Los Runanka no deberían tardar en volver a sus casas.',
+      'Ah, sí, y por cierto: todas las Ginsorula son hembras. Y son muy fuertes. Por si acaso.'], 'Gabriela');
+    await say(['¡Gabi! ¿Estás bien? ¿No te hicieron nada? ...Te extrañé. Bueno, extrañé... la amistad. Tu amistad. Que es muy buena.', '{P}, gracias, causa. Sin ti seguiría dando vueltas a Raúl.'], 'Alessandro');
+    await say('Ale... yo también te extrañé. Como amiga, obvio. Ejem. ¡Vamos a casa!', 'Gabriela');
+    void gab; void ale;
+    await WORLD.warp('storyboard', 21, 14, 'left');
+    await say('Volviste a Villa Storyboard. Por todo el pueblo se ven Runanka regresando a sus casas, felices y con la tapita brillando.');
+  },
+
   async tamara() {
     if (flag('dip_foto')) return say(pick(['Tu equipo tiene buena composición, pe. Cada criatura en su lugar, con su luz. Así se ve una buena foto.', 'Los materializadores creamos con las manos. Tú creas con vínculos. Es parecido. Menos astillas.']), 'Tamara');
     const has = (t) => G.party.some((m) => hasType(m, t));
@@ -326,8 +463,12 @@ const S = {
       const miss = ['fire', 'water', 'plant'].filter((t) => !has(t)).map((t) => TYPES[t].n);
       return say('Todavía te falta: ' + miss.join(', ') + '. En la Ruta 1 hay Salamandros de Fuego, Pingüesones de Agua y Hedrocas de Planta. Busca en el pasto alto.', 'Tamara');
     }
+    if (!flag('runanka_ok')) {
+      setFlag('tamaraCansada');
+      return say(['Perdón, pero ahora no tengo energías para un combate.', '...Disculpa. Normalmente no soy así. Pregúntale a mi ayudante, él te explica.'], 'Tamara');
+    }
     await say(['Fuego, Agua y Planta. Juntos. ¡Esto es equilibrio, causa! Qué bonito. Casi me dan ganas de tomarte una foto.', 'Ahora veamos si también hay fuerza en esa armonía.'], 'Tamara');
-    const won = await trainerBattle({ def: { trainer: leader({ id: 'tamara', name: 'Tamara', team: [['hedroca', 11], ['salamandro', 11], ['pinguieson', 12], ['claquetin', 13]], money: 1300, bg: 'stage', intro: '¡Luz, cámara... composición!', lose: 'Perdí, pero qué buena toma fue. Te la ganaste.' }) }, look: 'tamara' });
+    const won = await trainerBattle({ def: { trainer: leader({ id: 'tamara', name: 'Tamara', team: [['hedroca', 13], ['salamandro', 13], ['pinguieson', 14], ['claquetin', 15]], money: 1300, bg: 'stage', intro: '¡Luz, cámara... composición!', lose: 'Perdí, pero qué buena toma fue. Te la ganaste.' }) }, look: 'tamara' });
     if (!won) return;
     setFlag('dip_foto'); sfx('caught');
     await say(['Esto es tuyo: el diploma de Fotografía Estética.', 'Con él, el asistente del norte te deja pasar a la Ruta 2. Ah, y toma estos inciensos: atraen criaturas de un tipo. Para que sigas buscando equilibrio.'], 'Tamara');

@@ -46,6 +46,7 @@ class World {
     G.pos = { map: id, x, y, dir };
     this.player = new Ent({ x, y, dir, look: G.look }); this.player.isPlayer = true;
     this.ents = m.npcs.filter((d) => !d.cond || d.cond()).map((d) => new Ent(d));
+    for (const e of this.ents) if (e.def.follow) { e.x = x; e.y = y; e.dir = dir || 'down'; } // acompañante: aparece contigo
     this.solidCache = null;
     Sound.play(mapMusic());
     if (m.name && !m.inside) showBanner(m.name);
@@ -62,7 +63,7 @@ class World {
     if (L[1]) { if (L[2] === 'lock' && hasItem('llave')) return false; return true; }
     const b = this.bldAt(x, y); if (b && !(b.door.x === x && b.door.y === y && b.to)) return true;
     if (this.finds().some((f) => !f.hidden && f.x === x && f.y === y)) return true;
-    const e = this.entAt(x, y); if (e && e !== forEnt) return true;
+    const e = this.ents.find((q) => q.x === x && q.y === y && !q.def.follow); if (e && e !== forEnt) return true;
     if (forEnt && forEnt !== this.player && this.player.x === x && this.player.y === y) return true;
     return false;
   }
@@ -132,9 +133,18 @@ class World {
       return this.bump();
     }
     this.lock++;
+    this.moveFollower(p.x, p.y, run ? 3.2 : 1.6);
     await this.beginMove(p, d, run ? 3.2 : 1.6);
     this.lock--;
     await this.afterStep();
+  }
+  // acompañante (como Alessandro en el Sendero): va a la casilla que dejas
+  moveFollower(px, py, speed) {
+    const f = this.ents.find((e) => e.def.follow); if (!f) return;
+    if (f.moving) { const g = f.onArrive; f.onArrive = null; f.moving = 0; f.ox = f.oy = 0; f.x = px; f.y = py; if (g) g(); return; }
+    const dx = px - f.x, dy = py - f.y;
+    if (Math.abs(dx) + Math.abs(dy) !== 1) { f.x = px; f.y = py; return; }
+    this.beginMove(f, dx > 0 ? 'right' : dx < 0 ? 'left' : dy > 0 ? 'down' : 'up', speed);
   }
   bump() { if (this.anim - (this.lastBump || 0) > 18) { sfx('bump'); this.lastBump = this.anim; } }
   async edgeTravel(L, d, nx, ny) {
