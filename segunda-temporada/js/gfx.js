@@ -431,11 +431,13 @@ const SPR_CACHE = {};
 // Criaturas dibujadas a mano (js/criaturas_usuario.js): frente y espalda reemplazan al dibujo por código
 const USER_MON = {};
 // tamaño en combate de algunas criaturas dibujadas (1 = tal cual); se dibujan abajo al centro
+// tamaño solo de la espalda (la que se ve cuando la criatura es tuya)
+const ESCALA_ESPALDA = { mturila: 0.6 };
 const ESCALA_USUARIO = { chiunki: 0.5, tunkintih: 0.75, chevipez: 0.75 };
 function userMonCanvas(id, back) {
   const im = USER_MON[id] && USER_MON[id][back ? 'espalda' : 'frente'];
   if (!im) return null;
-  const e = ESCALA_USUARIO[id] || 1, w = Math.round(im.width * e), h = Math.round(im.height * e);
+  const e = (back && ESCALA_ESPALDA[id]) || ESCALA_USUARIO[id] || 1, w = Math.round(im.width * e), h = Math.round(im.height * e);
   const c = mkCanvas(im.width, im.height), x = c.getContext('2d'); x.imageSmoothingEnabled = false;
   x.drawImage(im, Math.round((im.width - w) / 2), im.height - h, w, h);
   return c;
