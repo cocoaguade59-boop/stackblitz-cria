@@ -80,3 +80,6 @@
   y sin huir → Ginsorula Alfa (no capturable) → Gabriela explica → regreso a Storyboard.
 - Sin la misión Tamara no pelea (flag `runanka_ok`). Equipo de Tamara subido a Nv13-15. Los alfa nunca más fuertes que el Proa: Tsurusula Nv10-12, Alfa Nv13 (+30% PS).
 - Flags: paulo_pide, ale_alerta, rapto, ale_unido, runanka_ok. Prueba: `tools/flow-runanka.cjs`.
+
+## Dificultad
+- Tabla DIF al final de js/maps.js: sube niveles de salvajes y entrenadores por ruta y da una 3ra criatura a entrenadores de 2 (salvo Ruta 1). Salvajes atacan con cabeza 60% de las veces; experiencia dividida entre 7.

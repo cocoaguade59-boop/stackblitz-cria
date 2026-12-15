@@ -726,3 +726,26 @@ MAPS.ruta5.enc.grass.push(['felinoir', 31, 34, 10], ['volcarnero', 31, 34, 10], 
   TOWER[2].team.push(['vampirola', 49]);
   for (let i = 1; i <= 5; i++) MAPS['torre' + i].npcs[0].trainer.team = TOWER[i - 1].team;
 })();
+
+// =====================================================================
+//  DIFICULTAD DE LAS RUTAS: sube niveles de salvajes (w) y entrenadores (t),
+//  y da una tercera criatura a los entrenadores que solo tenían dos.
+//  Regla: nada en una ruta supera al Proa que viene después.
+// =====================================================================
+(() => {
+  const DIF = { ruta1: { w: 1, t: 1 }, ruta2: { w: 3, t: 2 }, cueva: { w: 1, t: 1 }, ruta4: { w: 2, t: 2 }, ruta5: { w: 2, t: 1 } };
+  for (const [id, d] of Object.entries(DIF)) {
+    const m = MAPS[id]; if (!m) continue;
+    for (const tbl of Object.values(m.enc || {})) for (const r of tbl) { r[1] += d.w; r[2] += d.w; }
+    const pool = (m.enc && (m.enc.grass || m.enc.cave)) || [];
+    for (const n of m.npcs) {
+      const tr = n.trainer; if (!tr || typeof tr !== 'object' || !Array.isArray(tr.team)) continue;
+      for (const q of tr.team) q[1] += d.t;
+      if (tr.team.length === 2 && pool.length && id !== 'ruta1') {
+        const opts = pool.filter((r) => !tr.team.some((q) => q[0] === r[0]));
+        const r = opts[(n.id.length * 7) % opts.length] || pool[0];
+        tr.team.splice(1, 0, [r[0], Math.min(...tr.team.map((q) => q[1]))]);
+      }
+    }
+  }
+})();

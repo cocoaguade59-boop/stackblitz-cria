@@ -256,7 +256,7 @@ class Battle {
   foeChoice() {
     const f = this.foe, usable = f.moves.map((m, i) => i).filter((i) => f.moves[i].pp > 0);
     if (!usable.length) return -1;
-    if (this.wild && !this.tr) return pick(usable);
+    if (this.wild && !this.tr && chance(0.4)) return pick(usable); // las salvajes a veces atacan al azar, pero casi siempre con cabeza
     let best = usable[0], bs = -1;
     for (const i of usable) {
       const M = MOVES[f.moves[i].id], e = M.e || {};
@@ -336,7 +336,7 @@ class Battle {
     return swapped;
   }
   async giveXp(foe) {
-    const base = Math.floor((foe.sp.xp * foe.lv) / 6 * (this.wild ? 1 : 1.5) * (this.o.rehearsal ? 0.7 : 1));
+    const base = Math.floor((foe.sp.xp * foe.lv) / 7 * (this.wild ? 1 : 1.5) * (this.o.rehearsal ? 0.7 : 1));
     for (const m of G.party) {
       if (m.fainted || m.lv >= 100) continue;
       const gain = this.part.has(m) ? base : Math.floor(base / 2);
