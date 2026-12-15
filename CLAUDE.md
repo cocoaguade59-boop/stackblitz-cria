@@ -18,7 +18,7 @@
     scripts clásicos (sin módulos ni build) para que `index.html` abra con doble clic.
   - Ver `segunda-temporada/README.md` para controles, recorrido y estructura de archivos.
   - Estilo visual: Pokémon HeartGold/SoulSilver (contornos oscuros, cabezas grandes, placas de PS claras).
-  - 18 tipos con tabla clásica, tipos dobles, estado veneno, 93 especies
+  - 18 tipos con tabla clásica, tipos dobles, estado veneno, 96 especies
     (`js/data.js` + `js/data_expansion.js`).
 
 ## Mundo y reparto (decisiones ya tomadas por el usuario)
@@ -44,6 +44,7 @@
 - **Chiunki** (normal/volador) evoluciona al Nv21 según sexo: macho → Tunkinti (fuego/volador,
   rápido y de ataque especial), hembra → Tunkilla (roca/volador, lenta y muy defensiva).
 - Retiradas por repetir concepto: Rollín, Wyvernito, Duendecillo, Sapotóx, Lobito, Bufeíto (y sus evoluciones), Ukukito. En partidas viejas se convierten en otra criatura (SPECIES_RENOMBRADAS en js/data.js).
+- **Vizcachilla** (eléctrico) → Nv15 **Vizkallpa** (eléctrico/hielo, dormilona) → Nv36 **Vizkallapu** (eléctrico/hielo). Vizcachilla sale en la Ruta 2.
 - Criaturas nuevas: inspiradas en cine y audiovisual, cultura peruana, mitología andina y amazónica,
   y fauna peruana, marina, de ciudad y rara. Primeras etapas tiernas, evoluciones imponentes.
 

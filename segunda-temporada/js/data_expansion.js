@@ -187,6 +187,9 @@ const NUEVAS = [
   ['tsurusula', 'Tsurusula', 'bug', 'poison', 'bug', ['#3a2c40', '#e050c0', '#f0a070'], [], 0.8, 's', 'ginsorula', 25, 'Ágil y territorial. El veneno de su gáster ya está activo, así que no necesita robar para crecer: ahora pelea contra otros bichos por el liderazgo de la colonia.'],
   ['ginsorula', 'Ginsorula', 'bug', 'poison', 'bug', ['#3a2848', '#e040b0', '#88c838'], [], 1, 'a', null, 0, 'Cazadora experta, considerada la matriarca de la Amazonía. Protege a los bichos bebé y no deja que los suyos acaben con la población de los Runanka.'],
   ['okukuma', 'Okukuma', 'fairy', 'dark', 'jelly', ['#2a2830', '#f0a0c8', '#90d050'], [], 1, 'd', null, 0, 'No es malvado: absorbe las energías negativas de la gente que lo rodea y las suelta bailando. Después de una buena danza, todo el barrio amanece de mejor humor.'],
+  ['vizcachilla', 'Vizcachilla', 'electric', null, 'hamster', ['#b87050', '#f8d070', '#f0a020'], [], 0.5, 's', 'vizkallpa', 15, 'Vizcachita de las peñas andinas. Es chiquita, pero no para nunca: salta, juega y suelta chispas por la punta de la cola cuando se emociona. O sea, siempre.'],
+  ['vizkallpa', 'Vizkallpa', 'electric', 'ice', 'hamster', ['#a86048', '#f8d070', '#70c0e8'], [], 0.8, 't', 'vizkallapu', 36, 'Después de evolucionar le entra un sueño de siglos. Duerme hecha bolita sobre la escarcha y ronca burbujas heladas. Si la despiertas, la descarga es tuya.'],
+  ['vizkallapu', 'Vizkallapu', 'electric', 'ice', 'hamster', ['#985040', '#d8ecf8', '#58b0e8'], [], 1, 'a', null, 0, 'Guardiana de las cumbres heladas. Su cola es un rayo congelado y los cristales de sus orejas anuncian tormenta. Ya no duerme tanto: ahora vigila.'],
   ['nebulon', 'Nebulón', 'psychic', 'ghost', 'jelly', ['#5838a0', '#b8a8f0', '#f8e070'], ['crown'], 1, 'r', null, 0, 'Criatura de las estrellas. Dicen que ya vio todas las películas que todavía no se filman.'],
 ];
 const RARAS = new Set(['nebulon', 'amaru', 'garsawx']);
@@ -222,5 +225,8 @@ Object.assign(MOVES, {
 });
 SPECIES.okukuma.b = [82, 62, 108, 38];  // lento, pero con muy buena defensa
 SPECIES.okukuma.ls = [[1, 'placaje'], [1, 'encanto'], [6, 'marinera'], [12, 'huaylas'], [18, 'danzafestiva'], [25, 'danzasombria'], [32, 'danzatijeras'], [40, 'danzadragon'], [46, 'fuerzalunar']];
+SPECIES.vizcachilla.b = [40, 48, 36, 66];  // chiquita, juguetona y rapidísima
+SPECIES.vizkallpa.b = [78, 62, 72, 44];    // dormilona y resistente
+SPECIES.vizkallapu.b = [88, 96, 78, 72];   // la etapa final, imponente
 // el criaturario: primero las de antes, después las nuevas en su orden
 for (const [id] of NUEVAS) if (!DEX_ORDER.includes(id)) DEX_ORDER.push(id);

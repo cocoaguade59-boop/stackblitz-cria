@@ -134,7 +134,7 @@ def procesar(ruta, encerrado=False):
 
 datos = {}
 for nombre in sorted(os.listdir(ORIG)):
-    m = re.match(r'(.+)_(frente|espalda)\.(png|jpe?g)$', nombre, re.I)
+    m = re.match(r'(.+)_(frente|espalda)\.(png|jpe?g|webp)$', nombre, re.I)
     if not m: continue
     cid, lado = m.group(1), m.group(2)
     img, px, n = procesar(os.path.join(ORIG, nombre), cid in QUITAR_FONDO_ENCERRADO)
